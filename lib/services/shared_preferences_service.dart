@@ -216,10 +216,12 @@ class SharedPreferencesService {
   static String _directionKey(Type view) =>
       '${view.toString()}_sorting_direction';
 
-  static ({SortValue value, SortDirection direction}) getSorting(Type view) => (
-    value: SortValue.values.firstWhere(
+  static ({SortCriterion criterion, SortDirection direction}) getSorting(
+    Type view,
+  ) => (
+    criterion: SortCriterion.values.firstWhere(
       (v) => v.name == _instance.getString(_valueKey(view)),
-      orElse: () => SortValue.date,
+      orElse: () => SortCriterion.date,
     ),
     direction: SortDirection.values.firstWhere(
       (d) => d.name == _instance.getString(_directionKey(view)),
@@ -229,11 +231,11 @@ class SharedPreferencesService {
 
   static void setSorting(
     Type view, {
-    SortValue? value,
+    SortCriterion? criterion,
     SortDirection? direction,
   }) {
-    if (value != null) {
-      _instance.setString(_valueKey(view), value.name);
+    if (criterion != null) {
+      _instance.setString(_valueKey(view), criterion.name);
     }
     if (direction != null) {
       _instance.setString(_directionKey(view), direction.name);

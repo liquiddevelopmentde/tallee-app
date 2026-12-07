@@ -12,16 +12,19 @@ class SortingSheet extends StatefulWidget {
     super.key,
     required this.title,
     required this.description,
-    required this.initialValue,
+    required this.initialCriterion,
     required this.initialDirection,
     this.onSortingUpdated,
   });
 
   final String title;
   final String description;
-  final SortValue initialValue;
+  final SortCriterion initialCriterion;
   final SortDirection initialDirection;
-  final Function({required SortValue value, required SortDirection direction})?
+  final Function({
+    required SortCriterion criterion,
+    required SortDirection direction,
+  })?
   onSortingUpdated;
 
   @override
@@ -29,7 +32,7 @@ class SortingSheet extends StatefulWidget {
 }
 
 class _SortingSheetState extends State<SortingSheet> {
-  late SortValue selectedSortValue;
+  late SortCriterion selectedCriterion;
   late SortDirection selectedSortDirection;
 
   TextStyle get titleStyle =>
@@ -37,7 +40,7 @@ class _SortingSheetState extends State<SortingSheet> {
 
   @override
   void initState() {
-    selectedSortValue = widget.initialValue;
+    selectedCriterion = widget.initialCriterion;
     selectedSortDirection = widget.initialDirection;
     super.initState();
   }
@@ -53,21 +56,21 @@ class _SortingSheetState extends State<SortingSheet> {
         crossAxisAlignment: CrossAxisAlignment.start,
         spacing: 10,
         children: [
-          // Sort Value
-          Text(loc.sort_value, style: titleStyle),
-          RadioGroup<SortValue>(
-            groupValue: selectedSortValue,
-            onChanged: handleValueSelection,
+          // Sort Criterion
+          Text(loc.sort_by, style: titleStyle),
+          RadioGroup<SortCriterion>(
+            groupValue: selectedCriterion,
+            onChanged: handleCriterionSelection,
             child: ListView.separated(
               shrinkWrap: true,
               physics: const NeverScrollableScrollPhysics(),
               separatorBuilder: (_, _) => const SizedBox(height: 12),
-              itemCount: SortValue.values.length,
+              itemCount: SortCriterion.values.length,
               itemBuilder: (BuildContext context, int index) {
-                final item = SortValue.values[index];
+                final item = SortCriterion.values[index];
                 return GestureDetector(
                   behavior: HitTestBehavior.opaque,
-                  onTap: () => handleValueSelection(item),
+                  onTap: () => handleCriterionSelection(item),
                   child: Container(
                     padding: const EdgeInsets.symmetric(
                       vertical: 9,
@@ -100,7 +103,7 @@ class _SortingSheetState extends State<SortingSheet> {
                         ),
 
                         // Radio
-                        Radio<SortValue>(
+                        Radio<SortCriterion>(
                           fillColor: WidgetStateProperty.resolveWith<Color>((
                             states,
                           ) {
@@ -195,13 +198,13 @@ class _SortingSheetState extends State<SortingSheet> {
     );
   }
 
-  Future<void> handleValueSelection(SortValue? value) async {
+  Future<void> handleCriterionSelection(SortCriterion? criterion) async {
     Haptics.selectionClick();
-    if (value == selectedSortValue) return;
+    if (criterion == selectedCriterion) return;
 
-    setState(() => selectedSortValue = value!);
+    setState(() => selectedCriterion = criterion!);
     widget.onSortingUpdated?.call(
-      value: selectedSortValue,
+      criterion: selectedCriterion,
       direction: selectedSortDirection,
     );
 
@@ -217,7 +220,7 @@ class _SortingSheetState extends State<SortingSheet> {
 
     setState(() => selectedSortDirection = value!);
     widget.onSortingUpdated?.call(
-      value: selectedSortValue,
+      criterion: selectedCriterion,
       direction: selectedSortDirection,
     );
 

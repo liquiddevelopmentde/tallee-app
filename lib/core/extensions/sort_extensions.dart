@@ -2,12 +2,12 @@ import 'package:material_ui/material_ui.dart';
 import 'package:tallee/core/enums.dart';
 import 'package:tallee/l10n/generated/app_localizations.dart';
 
-extension SortItemExtension on SortValue {
+extension SortCriterionExtension on SortCriterion {
   IconData get icon {
     switch (this) {
-      case SortValue.date:
+      case SortCriterion.date:
         return Icons.calendar_month;
-      case SortValue.name:
+      case SortCriterion.name:
         return Icons.abc;
     }
   }
@@ -15,9 +15,9 @@ extension SortItemExtension on SortValue {
   String toLocalizedString(BuildContext context) {
     final loc = AppLocalizations.of(context);
     switch (this) {
-      case SortValue.date:
+      case SortCriterion.date:
         return loc.creation_date;
-      case SortValue.name:
+      case SortCriterion.name:
         return loc.name;
     }
   }
@@ -46,18 +46,18 @@ extension SortDirectionExtension on SortDirection {
 
 extension SortListExtension<T> on List<T> {
   List<T> sortedBy({
-    required SortValue value,
+    required SortCriterion criterion,
     required SortDirection direction,
     required String Function(T) name,
     required DateTime Function(T) createdAt,
   }) {
     final sorted = [...this]
       ..sort((a, b) {
-        final result = switch (value) {
-          SortValue.name => name(
+        final result = switch (criterion) {
+          SortCriterion.name => name(
             a,
           ).toLowerCase().compareTo(name(b).toLowerCase()),
-          SortValue.date => createdAt(a).compareTo(createdAt(b)),
+          SortCriterion.date => createdAt(a).compareTo(createdAt(b)),
         };
         return direction == SortDirection.ascending ? result : -result;
       });

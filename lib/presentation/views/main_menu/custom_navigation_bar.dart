@@ -319,11 +319,11 @@ class _CustomNavigationBarState extends State<CustomNavigationBar>
       builder: (BuildContext ctx) => SortingSheet(
         title: loc.sorting,
         description: loc.sorting_sheet_description,
-        initialValue: sorting.value,
+        initialCriterion: sorting.criterion,
         initialDirection: sorting.direction,
-        onSortingUpdated: ({required direction, required value}) => context
+        onSortingUpdated: ({required criterion, required direction}) => context
             .read<SortProvider>()
-            .setSorting(view, value: value, direction: direction),
+            .setSorting(view, criterion: criterion, direction: direction),
       ),
       context: context,
     );
