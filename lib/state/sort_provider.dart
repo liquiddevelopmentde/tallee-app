@@ -13,7 +13,7 @@ class SortProvider extends ChangeNotifier {
   }) {
     final current = getSorting(view);
     SharedPreferencesService.setSorting(
-      view,
+      view: view,
       criterion: criterion ?? current.criterion,
       direction: direction ?? current.direction,
     );

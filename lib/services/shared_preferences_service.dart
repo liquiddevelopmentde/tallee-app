@@ -2,9 +2,6 @@ import 'package:collection/collection.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:tallee/data/models/models.dart';
-// TODO: remove
-import 'package:tallee/presentation/views/main_menu/game_view/game_view.dart';
-import 'package:tallee/presentation/views/main_menu/group_view/group_view.dart';
 
 class SharedPreferencesService {
   static SharedPreferences? _prefs;
@@ -45,10 +42,7 @@ class SharedPreferencesService {
     _instance.remove(showFavouritesKey);
     _instance.remove(sharingConsentKey);
     _instance.remove(matchFilterKey);
-    _instance.remove(_valueKey(GameView));
-    _instance.remove(_directionKey(GameView));
-    _instance.remove(_valueKey(GroupView));
-    _instance.remove(_directionKey(GroupView));
+    deleteAllSortingPreferences();
   }
 
   static void resetStatisticFilter({required bool includeFavourites}) {
@@ -209,18 +203,30 @@ class SharedPreferencesService {
   static void resetSeenShowcase() =>
       _instance.setStringList(showcaseSeenKey, []);
 
-  // ==================== View Sortinge ==================
+  // ==================== View Sorting ==================
 
-  static String _valueKey(Type view) => '${view.toString()}_sorting_value_';
+  static const String _sortingKeyMarker = 'sorting';
+
+  static String _criterionKey(Type view) =>
+      '${view}_${_sortingKeyMarker}_criterion';
 
   static String _directionKey(Type view) =>
-      '${view.toString()}_sorting_direction';
+      '${view}_${_sortingKeyMarker}_direction';
+
+  static void deleteAllSortingPreferences() {
+    final keys = _instance.getKeys().where(
+      (k) => k.contains(_sortingKeyMarker),
+    );
+    for (final key in keys.toList()) {
+      _instance.remove(key);
+    }
+  }
 
   static ({SortCriterion criterion, SortDirection direction}) getSorting(
     Type view,
   ) => (
     criterion: SortCriterion.values.firstWhere(
-      (v) => v.name == _instance.getString(_valueKey(view)),
+      (v) => v.name == _instance.getString(_criterionKey(view)),
       orElse: () => SortCriterion.date,
     ),
     direction: SortDirection.values.firstWhere(
@@ -229,16 +235,12 @@ class SharedPreferencesService {
     ),
   );
 
-  static void setSorting(
-    Type view, {
-    SortCriterion? criterion,
-    SortDirection? direction,
+  static void setSorting({
+    required Type view,
+    required SortCriterion criterion,
+    required SortDirection direction,
   }) {
-    if (criterion != null) {
-      _instance.setString(_valueKey(view), criterion.name);
-    }
-    if (direction != null) {
-      _instance.setString(_directionKey(view), direction.name);
-    }
+    _instance.setString(_criterionKey(view), criterion.name);
+    _instance.setString(_directionKey(view), direction.name);
   }
 }
