@@ -21,10 +21,7 @@ class SortingSheet extends StatefulWidget {
   final String description;
   final SortCriterion initialCriterion;
   final SortDirection initialDirection;
-  final Function({
-    required SortCriterion criterion,
-    required SortDirection direction,
-  })?
+  final void Function(SortCriterion criterion, SortDirection direction)?
   onSortingUpdated;
 
   @override
@@ -203,10 +200,7 @@ class _SortingSheetState extends State<SortingSheet> {
     if (criterion == selectedCriterion) return;
 
     setState(() => selectedCriterion = criterion!);
-    widget.onSortingUpdated?.call(
-      criterion: selectedCriterion,
-      direction: selectedSortDirection,
-    );
+    widget.onSortingUpdated?.call(selectedCriterion, selectedSortDirection);
 
     await Future.delayed(MINIMUM_SKELETON_DURATION).then((_) {
       if (!mounted) return;
@@ -219,10 +213,7 @@ class _SortingSheetState extends State<SortingSheet> {
     if (value == selectedSortDirection) return;
 
     setState(() => selectedSortDirection = value!);
-    widget.onSortingUpdated?.call(
-      criterion: selectedCriterion,
-      direction: selectedSortDirection,
-    );
+    widget.onSortingUpdated?.call(selectedCriterion, selectedSortDirection);
 
     await Future.delayed(MINIMUM_SKELETON_DURATION).then((_) {
       if (!mounted) return;
