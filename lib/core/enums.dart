@@ -142,7 +142,7 @@ enum StatisticType {
 
 enum StatisticScope { allPlayers, selectedGroups, selectedGames }
 
-enum SortDirection { ascending, descending }
+enum SortDirection { descending, ascending }
 
 enum SortCriterion { name, date }
 
