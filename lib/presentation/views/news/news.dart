@@ -4,27 +4,6 @@ import 'package:tallee/data/dto/news_item.dart';
 
 final news = {
   NewsItem(
-    icon: Icons.insights_rounded,
-    iconColor: AppColor.red,
-    localizedHeading: {'de': 'Spielprofil', 'en': 'Game Profile'},
-    localizedText: {
-      'de': 'Es gibt jetzt eine **neue Profil-Ansicht für Spiele**, um Statistiken und Verläufe übersichtlich einzusehen.',
-      'en': 'Added a **new profile view for games** to easily browse statistics and history for your games.',
-    },
-  ),
-  NewsItem(
-    icon: Icons.rule_rounded,
-    iconColor: AppColor.orange,
-    localizedHeading: {
-      'de': 'Anpassbare Regelwerke',
-      'en': 'Editable Rulesets',
-    },
-    localizedText: {
-      'de': 'Regelwerke können nun **nachträglich geändert** werden. Zudem helfen **neue Erklärungen** bei der Auswahl.',
-      'en': 'Rulesets can now be **edited afterwards**. Additionally, **new explanations** help you pick the right ruleset.',
-    },
-  ),
-  NewsItem(
     icon: Icons.auto_awesome_rounded,
     iconColor: AppColor.green,
     localizedHeading: {
@@ -32,8 +11,8 @@ final news = {
       'en': 'Improvements & Fixes',
     },
     localizedText: {
-      'de': 'Optimiertes **Scrollverhalten**, verbesserte **Filteranzeigen** sowie **Fehlerbehebungen** bei Gruppen, der Spielerauswahl und dem Empfangen von Spielen per Token.',
-      'en': 'Optimized **scrolling behavior**, improved **empty filter screens**, and **bug fixes** for groups, player selection and receiving games via token.',
+      'de': 'Fehlerbehebung für **unbeabsichtigte Kachel-Animationen** in der Spielübersicht sowie Korrektur von Problemen beim **Empfangen von Spielen**.',
+      'en': 'Fixed unwanted **tile animations** in the match list and resolved issues when **receiving shared matches**.',
     },
   ),
   NewsItem(

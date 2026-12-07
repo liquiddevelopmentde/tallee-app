@@ -1,4 +1,3 @@
-// ignore_for_file: deprecated_member_use
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';
@@ -696,6 +695,12 @@ abstract class AppLocalizations {
   /// **'Error while creating group, please try again'**
   String get error_creating_group;
 
+  /// No description provided for @error_creating_match.
+  ///
+  /// In en, this message translates to:
+  /// **'Error while creating match, please try again'**
+  String get error_creating_match;
+
   /// No description provided for @error_deleting_data.
   ///
   /// In en, this message translates to:
@@ -731,6 +736,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Error while editing group, please try again'**
   String get error_editing_group;
+
+  /// No description provided for @error_editing_match.
+  ///
+  /// In en, this message translates to:
+  /// **'Error while editing match, please try again'**
+  String get error_editing_match;
 
   /// No description provided for @error_editing_player.
   ///

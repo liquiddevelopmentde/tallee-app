@@ -296,6 +296,7 @@ class _MatchViewState extends State<MatchView> {
                                 padding: AppSpacing.listViewPadding(context),
                                 itemCount: displayedMatches.length,
                                 itemBuilder: (context, index) => MatchTile(
+                                  key: ValueKey(displayedMatches[index].id),
                                   width:
                                       MediaQuery.sizeOf(context).width *
                                       AppSpacing.contentWidthFactor,

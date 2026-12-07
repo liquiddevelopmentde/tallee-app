@@ -217,6 +217,7 @@ class _TalleeState extends State<Tallee> {
               ? RouteNames.onboarding
               : RouteNames.mainNavigation,
         ),
+        transitionDuration: FADE_TRANSITION_DURATION,
         pageBuilder: (context, animation, secondaryAnimation) => targetWidget,
         transitionsBuilder: (context, animation, secondaryAnimation, child) =>
             FadeTransition(opacity: animation, child: child),

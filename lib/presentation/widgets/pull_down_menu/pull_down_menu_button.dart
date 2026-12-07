@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:tallee/presentation/widgets/buttons/buttons.dart';
-import 'package:tallee/presentation/widgets/dropdown/pull_down_menu/pull_down_menu.dart';
-import 'package:tallee/presentation/widgets/dropdown/pull_down_menu/pull_down_menu_tile.dart';
+import 'package:tallee/presentation/widgets/pull_down_menu/pull_down_menu.dart';
+import 'package:tallee/presentation/widgets/pull_down_menu/pull_down_menu_tile.dart';
 
 export 'pull_down_menu_tile.dart';
 
