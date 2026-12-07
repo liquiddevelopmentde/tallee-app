@@ -21,19 +21,6 @@ class SharedPreferencesService {
     return prefs;
   }
 
-  static const String filteredGroupsKey = 'filtered_groups';
-  static const String filteredGamesKey = 'filtered_games';
-  static const String filteredTimeframesKey = 'filtered_timeframes';
-  static const String filteredStatisticTypesKey = 'filtered_statistic_types';
-  static const String showFavouritesKey = 'show_favourites';
-  static const String sharingConsentKey = 'share_consent';
-  static const String showcaseTourSkippedKey = 'showcase_tour_skipped';
-  static const String showcaseTourCompletedKey = 'showcase_tour_completed';
-  static const String showcaseSeenKey = 'showcase_seen';
-  static const String onboardingCompletedKey = 'onboarding_completed';
-  static const String matchFilterKey = 'match_filter';
-  static const String themeModeKey = 'theme_mode';
-
   static void deleteAllPreferences() {
     deleteAllStatisticFilterPreferences(includeFavourites: true);
     deleteAllSortingPreferences();
@@ -43,6 +30,8 @@ class SharedPreferencesService {
   }
 
   // ==================== Match filter ====================
+
+  static const String matchFilterKey = 'match_filter';
 
   /// The last selected match filter, `null` if none was stored yet.
   static MatchFilter? get matchFilter {
@@ -63,6 +52,8 @@ class SharedPreferencesService {
 
   // ==================== Theme ====================
 
+  static const String themeModeKey = 'theme_mode';
+
   static ThemeMode get themeMode {
     final storedMode = _instance.getString(themeModeKey);
     return ThemeMode.values.firstWhere(
@@ -75,6 +66,8 @@ class SharedPreferencesService {
       _instance.setString(themeModeKey, mode.name);
 
   // ==================== Sharing consent ====================
+
+  static const String sharingConsentKey = 'share_consent';
 
   /// `null` when the user wasn't asked yet.
   static bool? get sharingConsent => _instance.getBool(sharingConsentKey);
@@ -89,6 +82,12 @@ class SharedPreferencesService {
   }
 
   // ==================== Statistic filters ====================
+
+  static const String filteredGroupsKey = 'filtered_groups';
+  static const String filteredGamesKey = 'filtered_games';
+  static const String filteredTimeframesKey = 'filtered_timeframes';
+  static const String filteredStatisticTypesKey = 'filtered_statistic_types';
+  static const String showFavouritesKey = 'show_favourites';
 
   static bool get showFavourites =>
       _instance.getBool(showFavouritesKey) ?? false;
@@ -159,6 +158,11 @@ class SharedPreferencesService {
   }
 
   // ==================== Onboarding & showcase ====================
+
+  static const String showcaseTourSkippedKey = 'showcase_tour_skipped';
+  static const String showcaseTourCompletedKey = 'showcase_tour_completed';
+  static const String showcaseSeenKey = 'showcase_seen';
+  static const String onboardingCompletedKey = 'onboarding_completed';
 
   static bool get onboardingCompleted =>
       _instance.getBool(onboardingCompletedKey) ?? false;
