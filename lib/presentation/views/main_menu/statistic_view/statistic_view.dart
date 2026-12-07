@@ -623,7 +623,7 @@ class _StatisticsViewState extends State<StatisticsView> {
       filteredTimeframes = [];
       if (includeFavourites) showOnlyFavourites = false;
     });
-    SharedPreferencesService.resetStatisticFilter(
+    SharedPreferencesService.deleteAllStatisticFilterPreferences(
       includeFavourites: includeFavourites,
     );
     createStatisticTiles();

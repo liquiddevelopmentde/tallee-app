@@ -35,33 +35,11 @@ class SharedPreferencesService {
   static const String themeModeKey = 'theme_mode';
 
   static void deleteAllPreferences() {
-    _instance.remove(filteredGroupsKey);
-    _instance.remove(filteredGamesKey);
-    _instance.remove(filteredTimeframesKey);
-    _instance.remove(filteredStatisticTypesKey);
-    _instance.remove(showFavouritesKey);
+    deleteAllStatisticFilterPreferences(includeFavourites: true);
+    deleteAllSortingPreferences();
     _instance.remove(sharingConsentKey);
     _instance.remove(matchFilterKey);
-    deleteAllSortingPreferences();
-  }
-
-  static void resetStatisticFilter({required bool includeFavourites}) {
-    filteredGroupIds = [];
-    filteredGameIds = [];
-    filteredTimeframes = [];
-    filteredStatisticTypes = [];
-    if (includeFavourites) showFavourites = false;
-  }
-
-  static void deleteAllFilters({required bool includeFavourites}) {
-    final SharedPreferences prefs = _instance;
-    prefs.remove(filteredGroupsKey);
-    prefs.remove(filteredGamesKey);
-    prefs.remove(filteredTimeframesKey);
-    prefs.remove(filteredStatisticTypesKey);
-    if (includeFavourites) {
-      prefs.remove(showFavouritesKey);
-    }
+    _instance.remove(themeModeKey);
   }
 
   // ==================== Match filter ====================
@@ -167,6 +145,18 @@ class SharedPreferencesService {
         filteredStatisticTypesKey,
         types.map((type) => type.toString()).toList(),
       );
+
+  /// Removes the stored statistic filters, optionally including the
+  /// favourites filter.
+  static void deleteAllStatisticFilterPreferences({
+    required bool includeFavourites,
+  }) {
+    _instance.remove(filteredGroupsKey);
+    _instance.remove(filteredGamesKey);
+    _instance.remove(filteredTimeframesKey);
+    _instance.remove(filteredStatisticTypesKey);
+    if (includeFavourites) _instance.remove(showFavouritesKey);
+  }
 
   // ==================== Onboarding & showcase ====================
 
