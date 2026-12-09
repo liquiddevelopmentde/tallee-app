@@ -13,6 +13,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get active_matches => 'Active Matches';
 
   @override
+  String get add_player => 'Add player';
+
+  @override
   String get add_team => 'Add Team';
 
   @override
@@ -26,6 +29,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get all_players_associated => 'All players successfully associated';
+
+  @override
+  String get all_players_deselected => 'All players deselected';
 
   @override
   String get all_time => 'All time';
@@ -275,6 +281,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get deleted => 'Deleted';
+
+  @override
+  String get deselect_all => 'Deselect all';
 
   @override
   String get descending => 'Descending';
@@ -983,6 +992,17 @@ class AppLocalizationsEn extends AppLocalizations {
   String get selected_groups => 'Selected groups';
 
   @override
+  String selected_players_count(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count players selected',
+      one: '1 player selected',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get send_code_instruction =>
       'Send this code to a person who also has Tallee to share the current match.';
 
@@ -1206,6 +1226,9 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get type_filter_description =>
       'All statistics matching any of the selected types are displayed.';
+
+  @override
+  String get undo => 'Undo';
 
   @override
   String get unexpected_error => 'An unexpected error occurred.';

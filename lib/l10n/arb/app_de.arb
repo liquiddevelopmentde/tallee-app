@@ -1,11 +1,13 @@
 {
   "@@locale": "de",
   "active_matches": "Aktive Spiele",
+  "add_player": "Spieler:in hinzufügen",
   "add_team": "Team hinzufügen",
   "add_to_favourites": "Zu Favoriten hinzufügen",
   "all": "Alle",
   "all_players": "Alle Spieler:innen",
   "all_players_associated": "Alle Spieler:innen erfolgreich verknüpft",
+  "all_players_deselected": "Alle Spieler:innen abgewählt",
   "all_time": "Gesamter Zeitraum",
   "app_name": "Tallee",
   "ascending": "Aufsteigend",
@@ -103,6 +105,7 @@
   },
   "delete_statistic": "Statistik löschen",
   "deleted": "Gelöscht",
+  "deselect_all": "Alle abwählen",
   "descending": "Absteigend",
   "description": "Beschreibung",
   "do_you_like_the_app": "Gefällt dir die App?",
@@ -359,6 +362,14 @@
   "select_winners": "Gewinner:innen wählen",
   "selected_games": "Ausgewählte Spielvorlagen",
   "selected_groups": "Ausgewählte Gruppen",
+  "selected_players_count": "{count, plural, =1{1 Spieler:in ausgewählt} other{{count} Spieler:innen ausgewählt}}",
+  "@selected_players_count": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "send_code_instruction": "Sende diesen Token an eine Person, die ebenfalls Tallee hat, um das aktuelle Match zu teilen.",
   "send_feedback": "Feedback senden",
   "sending": "Wird gesendet...",
@@ -438,6 +449,7 @@
   "total_wins": "Siege insgesamt",
   "type": "Typ",
   "type_filter_description": "Es werden alle Statistiken angezeigt, die einem der ausgewählten Typen entsprechen.",
+  "undo": "Rückgängig",
   "unexpected_error": "Ein unerwarteter Fehler ist aufgetreten.",
   "unknown_exception": "Unbekannter Fehler (siehe Konsole)",
   "unsatisfied": "Unzufrieden?",

@@ -1,11 +1,13 @@
 {
   "@@locale": "en",
   "active_matches": "Active Matches",
+  "add_player": "Add player",
   "add_team": "Add Team",
   "add_to_favourites": "Add to favourites",
   "all": "All",
   "all_players": "All players",
   "all_players_associated": "All players successfully associated",
+  "all_players_deselected": "All players deselected",
   "all_time": "All time",
   "app_name": "Tallee",
   "ascending": "Ascending",
@@ -103,6 +105,7 @@
   },
   "delete_statistic": "Delete statistic",
   "deleted": "Deleted",
+  "deselect_all": "Deselect all",
   "descending": "Descending",
   "description": "Description",
   "do_you_like_the_app": "Do you like the app?",
@@ -359,6 +362,14 @@
   "select_winners": "Select Winners",
   "selected_games": "Selected games",
   "selected_groups": "Selected groups",
+  "selected_players_count": "{count, plural, =1{1 player selected} other{{count} players selected}}",
+  "@selected_players_count": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "send_code_instruction": "Send this code to a person who also has Tallee to share the current match.",
   "send_feedback": "Send Feedback",
   "sending": "Sending...",
@@ -447,6 +458,7 @@
   "total_wins": "Total wins",
   "type": "Type",
   "type_filter_description": "All statistics matching any of the selected types are displayed.",
+  "undo": "Undo",
   "unexpected_error": "An unexpected error occurred.",
   "unknown_exception": "Unknown Exception",
   "unsatisfied": "Unsatisfied?",

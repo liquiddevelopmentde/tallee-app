@@ -13,6 +13,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get active_matches => 'Aktive Spiele';
 
   @override
+  String get add_player => 'Spieler:in hinzufügen';
+
+  @override
   String get add_team => 'Team hinzufügen';
 
   @override
@@ -27,6 +30,9 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get all_players_associated =>
       'Alle Spieler:innen erfolgreich verknüpft';
+
+  @override
+  String get all_players_deselected => 'Alle Spieler:innen abgewählt';
 
   @override
   String get all_time => 'Gesamter Zeitraum';
@@ -280,6 +286,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get deleted => 'Gelöscht';
+
+  @override
+  String get deselect_all => 'Alle abwählen';
 
   @override
   String get descending => 'Absteigend';
@@ -997,6 +1006,17 @@ class AppLocalizationsDe extends AppLocalizations {
   String get selected_groups => 'Ausgewählte Gruppen';
 
   @override
+  String selected_players_count(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Spieler:innen ausgewählt',
+      one: '1 Spieler:in ausgewählt',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get send_code_instruction =>
       'Sende diesen Token an eine Person, die ebenfalls Tallee hat, um das aktuelle Match zu teilen.';
 
@@ -1223,6 +1243,9 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get type_filter_description =>
       'Es werden alle Statistiken angezeigt, die einem der ausgewählten Typen entsprechen.';
+
+  @override
+  String get undo => 'Rückgängig';
 
   @override
   String get unexpected_error => 'Ein unerwarteter Fehler ist aufgetreten.';

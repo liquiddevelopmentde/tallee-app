@@ -101,6 +101,12 @@ abstract class AppLocalizations {
   /// **'Active Matches'**
   String get active_matches;
 
+  /// No description provided for @add_player.
+  ///
+  /// In en, this message translates to:
+  /// **'Add player'**
+  String get add_player;
+
   /// No description provided for @add_team.
   ///
   /// In en, this message translates to:
@@ -130,6 +136,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'All players successfully associated'**
   String get all_players_associated;
+
+  /// No description provided for @all_players_deselected.
+  ///
+  /// In en, this message translates to:
+  /// **'All players deselected'**
+  String get all_players_deselected;
 
   /// No description provided for @all_time.
   ///
@@ -568,6 +580,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Deleted'**
   String get deleted;
+
+  /// No description provided for @deselect_all.
+  ///
+  /// In en, this message translates to:
+  /// **'Deselect all'**
+  String get deselect_all;
 
   /// No description provided for @descending.
   ///
@@ -1811,6 +1829,12 @@ abstract class AppLocalizations {
   /// **'Selected groups'**
   String get selected_groups;
 
+  /// No description provided for @selected_players_count.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 player selected} other{{count} players selected}}'**
+  String selected_players_count(int count);
+
   /// No description provided for @send_code_instruction.
   ///
   /// In en, this message translates to:
@@ -2200,6 +2224,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'All statistics matching any of the selected types are displayed.'**
   String get type_filter_description;
+
+  /// No description provided for @undo.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get undo;
 
   /// No description provided for @unexpected_error.
   ///
