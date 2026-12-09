@@ -25,14 +25,16 @@ extension DateTimeExtension on DateTime {
 
   bool get isToday => isSameDay(clock.now());
 
-  bool get isYesterday =>
-      isSameDay(clock.now().subtract(const Duration(days: 1)));
+  bool get isYesterday {
+    final now = clock.now();
+    return isSameDay(DateTime(now.year, now.month, now.day - 1));
+  }
 
   /// Number of calendar days between this date and today
   int get daysAgo {
     final now = clock.now();
-    final today = DateTime(now.year, now.month, now.day);
-    final date = DateTime(year, month, day);
+    final today = DateTime.utc(now.year, now.month, now.day);
+    final date = DateTime.utc(year, month, day);
     return today.difference(date).inDays;
   }
 }
