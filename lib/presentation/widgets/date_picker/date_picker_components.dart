@@ -100,7 +100,7 @@ class _DatePickerNavigationButton extends StatelessWidget {
   Widget build(BuildContext context) => InkWell(
     borderRadius: BorderRadius.circular(20),
     onTap: () {
-      HapticFeedback.lightImpact();
+      HapticFeedback.selectionClick();
       onTap();
     },
     child: Padding(
@@ -494,7 +494,7 @@ class DatePickerYearPicker extends StatelessWidget {
           return InkWell(
             borderRadius: BorderRadius.circular(10),
             onTap: () {
-              HapticFeedback.lightImpact();
+              HapticFeedback.selectionClick();
               onYearSelected(year);
             },
             child: Container(

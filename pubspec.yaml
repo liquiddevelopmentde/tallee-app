@@ -1,7 +1,7 @@
 name: tallee
 description: "Tracking App for Card Games"
 publish_to: 'none'
-version: 0.3.1+785
+version: 0.3.1+786
 
 environment:
   sdk: ^3.13.5
@@ -24,7 +24,6 @@ dependencies:
   flutter_numeric_text: ^1.3.3
   fluttericon: ^2.0.0
   font_awesome_flutter: ^11.0.0
-  fuzzywuzzy: ^1.2.0
   http: ^1.6.0
   intl: any
   json_schema: ^5.2.2
@@ -40,6 +39,7 @@ dependencies:
   pinput: ^7.0.0
   pretty_qr_code: ^3.6.0
   provider: ^6.1.5
+  rapidfuzz: ^0.1.1
   rate_my_app: ^2.4.2
   sentry_flutter: ^10.7.0
   share_plus: ^13.3.1

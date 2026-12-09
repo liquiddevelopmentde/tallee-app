@@ -16,8 +16,8 @@ const String LIQUID_GITHUB_URL = 'https://github.com/liquiddevelopmentde';
 /// Email for contacting LIQUID
 const String LIQUID_CONTACT_EMAIL = 'hello@liquid-dev.de';
 
-/// Treshold for fuzzy search
-const int FUZZY_SEARCH_THRESHOLD = 50;
+/// Threshold for fuzzy search
+const double FUZZY_SEARCH_THRESHOLD = 60.0;
 
 const int _MINIMUM_SKELETON_MS = 250;
 
