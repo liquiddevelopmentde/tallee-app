@@ -101,12 +101,6 @@ abstract class AppLocalizations {
   /// **'Active Matches'**
   String get active_matches;
 
-  /// No description provided for @add_player.
-  ///
-  /// In en, this message translates to:
-  /// **'Add player'**
-  String get add_player;
-
   /// No description provided for @add_team.
   ///
   /// In en, this message translates to:

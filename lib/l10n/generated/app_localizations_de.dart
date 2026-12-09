@@ -13,9 +13,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get active_matches => 'Aktive Spiele';
 
   @override
-  String get add_player => 'Spieler:in hinzufügen';
-
-  @override
   String get add_team => 'Team hinzufügen';
 
   @override
