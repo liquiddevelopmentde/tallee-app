@@ -130,7 +130,7 @@ jobs:
           } > android/key.properties
 
       - name: Build AAB
-        run: flutter build appbundle --release
+        run: flutter build appbundle --release --flavor prod
 
       - name: Upload debug symbols to GlitchTip
         env:
@@ -142,7 +142,7 @@ jobs:
         run: |
           VERSION="${{ needs.meta.outputs.version }}"
           mkdir -p dist
-          cp build/app/outputs/bundle/release/app-release.aab "dist/tallee-${VERSION}.aab"
+          cp build/app/outputs/bundle/prodRelease/app-prod-release.aab "dist/tallee-${VERSION}.aab"
           ls -lh dist
 
       - name: Upload AAB

@@ -242,7 +242,6 @@ class _SettingsViewState extends State<SettingsView> {
                                 HapticIconButton(
                                   icon: const Icon(Icons.language),
                                   onPressed: () {
-                                    Haptics.lightImpact();
                                     launchUrl(Uri.parse(LIQUID_WEBSITE_URL));
                                   },
                                 ),
@@ -251,7 +250,6 @@ class _SettingsViewState extends State<SettingsView> {
                                 HapticIconButton(
                                   icon: const FaIcon(FontAwesomeIcons.github),
                                   onPressed: () {
-                                    Haptics.lightImpact();
                                     launchUrl(Uri.parse(LIQUID_GITHUB_URL));
                                   },
                                 ),
@@ -264,7 +262,6 @@ class _SettingsViewState extends State<SettingsView> {
                                         : Icons.email,
                                   ),
                                   onPressed: () {
-                                    Haptics.lightImpact();
                                     launchUrl(
                                       Uri.parse('mailto:$LIQUID_CONTACT_EMAIL'),
                                     );

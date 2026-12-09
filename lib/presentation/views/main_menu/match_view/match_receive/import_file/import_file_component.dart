@@ -26,26 +26,18 @@ class ImportFileCard extends StatefulWidget {
 }
 
 class _ImportFileCardState extends State<ImportFileCard> {
-  bool successfulImport = false;
-  ImportResult? lastResult;
-  String? fileName;
+  bool _wasImportSuccessful = false;
+  ImportResult? _lastResult;
+  String? _fileName;
 
-  late Color dottedBorderColor;
+  Color? _dottedBorderColor;
 
-  late ({ImportResult result, Match? match, String filePath}) data;
+  late ({ImportResult result, Match? match, String filePath}) _data;
 
   @override
   void initState() {
     super.initState();
-    if (widget.initialFilePath != null) {
-      loadInitialFile();
-    }
-
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      setState(() {
-        dottedBorderColor = context.talleeColors.boxBorderColor;
-      });
-    });
+    if (widget.initialFilePath != null) loadInitialFile();
   }
 
   @override
@@ -59,15 +51,16 @@ class _ImportFileCardState extends State<ImportFileCard> {
           child: GestureDetector(
             onTap: () async {
               Haptics.selectionClick();
-              data = await RemoteShareService().chooseFileToImport();
-              processFile(data);
+              _data = await RemoteShareService().chooseFileToImport();
+              processFile(_data);
             },
             child: DottedBorder(
               options: RoundedRectDottedBorderOptions(
                 radius: const Radius.circular(12),
                 dashPattern: [10, 5],
                 strokeWidth: 3,
-                color: dottedBorderColor,
+                color:
+                    _dottedBorderColor ?? context.talleeColors.boxBorderColor,
               ),
               child: Container(
                 width: MediaQuery.widthOf(context) * 0.9,
@@ -95,11 +88,11 @@ class _ImportFileCardState extends State<ImportFileCard> {
                               child: child,
                             ),
                           ),
-                  child: !successfulImport
-                      ? ChooseMatchFileWidget(loc: loc, lastResult: lastResult)
+                  child: !_wasImportSuccessful
+                      ? ChooseMatchFileWidget(loc: loc, lastResult: _lastResult)
                       : DisplaySelectedFileWidget(
-                          match: data.match!,
-                          fileName: fileName,
+                          match: _data.match!,
+                          fileName: _fileName,
                           showDetails: false,
                         ),
                 ),
@@ -130,7 +123,7 @@ class _ImportFileCardState extends State<ImportFileCard> {
               child: BottomAnimatedButton(
                 text: loc.import_match,
                 sizeRelativeToWidth: 0.9,
-                onPressed: successfulImport
+                onPressed: _wasImportSuccessful
                     ? () {
                         Navigator.push(
                           context,
@@ -139,7 +132,7 @@ class _ImportFileCardState extends State<ImportFileCard> {
                               name: RouteNames.previewMatchView,
                             ),
                             builder: (_) =>
-                                PreviewMatchView(match: data.match!),
+                                PreviewMatchView(match: _data.match!),
                             fullscreenDialog: true,
                           ),
                         );
@@ -164,28 +157,24 @@ class _ImportFileCardState extends State<ImportFileCard> {
   void processFile(
     ({ImportResult result, Match? match, String filePath}) data,
   ) {
-    lastResult = data.result;
+    _lastResult = data.result;
     if (data.result.isSuccess) {
+      _wasImportSuccessful = true;
+      setState(() => _dottedBorderColor = context.talleeColors.successColor);
       Haptics.successNotification();
-      setState(() {
-        successfulImport = true;
-        dottedBorderColor = Colors.green;
-      });
     } else {
+      _wasImportSuccessful = false;
+      setState(
+        () => _dottedBorderColor = data.result.isCanceled
+            ? null
+            : context.talleeColors.errorColor,
+      );
       if (!data.result.isCanceled) {
         Haptics.errorNotification();
       }
-      successfulImport = false;
-
-      setState(() {
-        if (!data.result.isCanceled) {
-          dottedBorderColor = Colors.red;
-        } else {
-          dottedBorderColor = context.talleeColors.boxBorderColor;
-        }
-      });
     }
+
     final path = data.filePath;
-    fileName = path.split('/').last;
+    _fileName = path.split('/').last;
   }
 }

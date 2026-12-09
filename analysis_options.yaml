@@ -14,7 +14,6 @@ analyzer:
 linter:
   rules:
     # Disabled rules from flutter_lints
-    avoid_print: false
     constant_identifier_names: false
 
     # Additional rules

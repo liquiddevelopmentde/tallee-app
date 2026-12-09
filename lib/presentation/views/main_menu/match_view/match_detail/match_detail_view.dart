@@ -13,7 +13,7 @@ import 'package:tallee/presentation/views/main_menu/match_view/match_result/matc
 import 'package:tallee/presentation/views/main_menu/match_view/match_share/match_share_view.dart';
 import 'package:tallee/presentation/views/main_menu/player_view/player_detail_view.dart';
 import 'package:tallee/presentation/widgets/dialog/custom_alert_dialog.dart';
-import 'package:tallee/presentation/widgets/dropdown/pull_down_menu/pull_down_menu_button.dart';
+import 'package:tallee/presentation/widgets/pull_down_menu/pull_down_menu_button.dart';
 
 class MatchDetailView extends StatefulWidget {
   /// A view that displays the profile of a match
@@ -230,7 +230,7 @@ class _MatchDetailViewState extends State<MatchDetailView> {
         fullscreenDialog: true,
         builder: (context) => CreateMatchView(
           matchToPrefill: match,
-          editMode: true,
+          isEditMode: true,
           onMatchUpdated: onMatchUpdated,
         ),
       ),

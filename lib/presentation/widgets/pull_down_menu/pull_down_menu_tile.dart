@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:tallee/core/extensions/extensions.dart';
 import 'package:tallee/core/haptics.dart';
-import 'package:tallee/presentation/widgets/dropdown/pull_down_menu/pull_down_menu.dart';
+import 'package:tallee/presentation/widgets/pull_down_menu/pull_down_menu.dart';
 
 class PullDownMenuTile extends StatefulWidget {
   /// A single selectable row inside a [PullDownMenu].

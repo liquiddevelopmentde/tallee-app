@@ -1,9 +1,9 @@
 import 'dart:math';
 
-import 'package:fuzzywuzzy/fuzzywuzzy.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tallee/core/constants/constants.dart';
 import 'package:tallee/core/extensions/extensions.dart';
+import 'package:tallee/core/search_score.dart';
 import 'package:tallee/data/models/models.dart';
 import 'package:tallee/l10n/generated/app_localizations.dart';
 import 'package:tallee/presentation/widgets/empty_message.dart';
@@ -192,17 +192,17 @@ class _ChooseGroupViewState extends State<ChooseGroupView> {
         filteredGroups.clear();
         filteredGroups.addAll(groups);
       } else {
-        final List<({Group group, int score})> scoredGroups = [];
+        final List<({Group group, double score})> scoredGroups = [];
 
         for (final group in groups) {
-          int maxScore = 0;
+          double maxScore = 0;
 
           // Check group name
-          maxScore = max(maxScore, weightedRatio(group.name, query));
+          maxScore = max(maxScore, searchScore(group.name, query));
 
           // Check member names
           for (final member in group.members) {
-            maxScore = max(maxScore, weightedRatio(member.name, query));
+            maxScore = max(maxScore, searchScore(member.name, query));
           }
 
           if (maxScore >= FUZZY_SEARCH_THRESHOLD) {
