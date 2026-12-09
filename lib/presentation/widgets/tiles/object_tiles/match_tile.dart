@@ -75,7 +75,7 @@ class _MatchTileState extends State<MatchTile> {
                   ),
                 ),
                 Text(
-                  formatDate(match.createdAt, context),
+                  getFormattedDate(),
                   style: const TextStyle(fontSize: 12, color: Colors.grey),
                 ),
               ],
@@ -207,21 +207,21 @@ class _MatchTileState extends State<MatchTile> {
     );
   }
 
-  /// Formats the given [dateTime] into a human-readable string based on its
-  /// difference from the current date.
-  String formatDate(DateTime dateTime, BuildContext context) {
-    final now = DateTime.now();
-    final difference = now.difference(dateTime);
+  /// Formats the createdAt [DateTime] of the [Match] into a human-readable
+  /// string based on its difference from the current date.
+  String getFormattedDate() {
     final loc = AppLocalizations.of(context);
+    final date = widget.match.createdAt;
+    final daysAgo = date.daysAgo;
 
-    if (difference.inDays == 0) {
-      return '${loc.today_at} ${dateTime.toTime(context)}';
-    } else if (difference.inDays == 1) {
-      return '${loc.yesterday_at} ${dateTime.toTime(context)}';
-    } else if (difference.inDays < 7) {
-      return loc.days_ago(difference.inDays);
+    if (date.isToday) {
+      return '${loc.today_at} ${date.toTime(context)}';
+    } else if (date.isYesterday) {
+      return '${loc.yesterday_at} ${date.toTime(context)}';
+    } else if (daysAgo < 7) {
+      return loc.days_ago(daysAgo);
     } else {
-      return '${loc.created_on} ${dateTime.toMediumDate(context)}';
+      return date.toShortDate(context);
     }
   }
 
