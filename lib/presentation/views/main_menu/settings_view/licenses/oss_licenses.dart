@@ -252,7 +252,6 @@ const dependencies = <Package>[
   _flutter_numeric_text,
   _fluttericon,
   _font_awesome_flutter,
-  _rapidfuzz,
   _http,
   _intl,
   _json_schema,
@@ -268,6 +267,7 @@ const dependencies = <Package>[
   _pinput,
   _pretty_qr_code,
   _provider,
+  _rapidfuzz,
   _rate_my_app,
   _sentry_flutter,
   _share_plus,
@@ -42444,16 +42444,16 @@ THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.''',
   );
 
-/// tallee 0.3.1+786
+/// tallee 0.3.1+787
 const _tallee = Package(
     name: 'tallee',
     description: 'Tracking App for Card Games',
     authors: [],
-    version: '0.3.1+786',
+    version: '0.3.1+787',
     spdxIdentifiers: [],
     isMarkdown: false,
     isSdk: false,
-    dependencies: [PackageRef('clock'), PackageRef('collection'), PackageRef('cupertino_icons'), PackageRef('cupertino_ui'), PackageRef('dotted_border'), PackageRef('drift'), PackageRef('drift_flutter'), PackageRef('file_picker'), PackageRef('flutter'), PackageRef('flutter_dotenv'), PackageRef('flutter_markdown_plus'), PackageRef('flutter_numeric_text'), PackageRef('fluttericon'), PackageRef('font_awesome_flutter'), PackageRef('rapidfuzz'), PackageRef('http'), PackageRef('intl'), PackageRef('json_schema'), PackageRef('lottie'), PackageRef('material_ui'), PackageRef('mobile_scanner'), PackageRef('new_version_plus'), PackageRef('once'), PackageRef('open_with_app'), PackageRef('package_info_plus'), PackageRef('path_provider'), PackageRef('permission_handler'), PackageRef('pinput'), PackageRef('pretty_qr_code'), PackageRef('provider'), PackageRef('rate_my_app'), PackageRef('sentry_flutter'), PackageRef('share_plus'), PackageRef('shared_preferences'), PackageRef('showcaseview'), PackageRef('skeletonizer'), PackageRef('url_launcher'), PackageRef('uuid')],
+    dependencies: [PackageRef('clock'), PackageRef('collection'), PackageRef('cupertino_icons'), PackageRef('cupertino_ui'), PackageRef('dotted_border'), PackageRef('drift'), PackageRef('drift_flutter'), PackageRef('file_picker'), PackageRef('flutter'), PackageRef('flutter_dotenv'), PackageRef('flutter_markdown_plus'), PackageRef('flutter_numeric_text'), PackageRef('fluttericon'), PackageRef('font_awesome_flutter'), PackageRef('http'), PackageRef('intl'), PackageRef('json_schema'), PackageRef('lottie'), PackageRef('material_ui'), PackageRef('mobile_scanner'), PackageRef('new_version_plus'), PackageRef('once'), PackageRef('open_with_app'), PackageRef('package_info_plus'), PackageRef('path_provider'), PackageRef('permission_handler'), PackageRef('pinput'), PackageRef('pretty_qr_code'), PackageRef('provider'), PackageRef('rapidfuzz'), PackageRef('rate_my_app'), PackageRef('sentry_flutter'), PackageRef('share_plus'), PackageRef('shared_preferences'), PackageRef('showcaseview'), PackageRef('skeletonizer'), PackageRef('url_launcher'), PackageRef('uuid')],
     devDependencies: [PackageRef('arb_utils'), PackageRef('build_runner'), PackageRef('dart_pubspec_licenses'), PackageRef('drift_dev'), PackageRef('flutter_lints'), PackageRef('flutter_test'), PackageRef('remove_unused_localizations'), PackageRef('sentry_dart_plugin'), PackageRef('sort_pubspec_dependencies')],
     license: '''# PolyForm Strict License 1.0.0
 
