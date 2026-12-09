@@ -31,6 +31,9 @@ const Duration OPEN_WITH_NAVIGATION_DELAY = Duration(
   milliseconds: _MINIMUM_SKELETON_MS + 200,
 );
 
+/// Delay before a newly selected player moves to the top of the player list
+const Duration PLAYER_REORDER_DELAY = Duration(milliseconds: 300);
+
 /// Maximum length for player names
 const int MAX_PLAYER_NAME_LENGTH = 32;
 
