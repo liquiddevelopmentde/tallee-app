@@ -12,7 +12,7 @@ import 'package:tallee/data/statistics/statistic_calculator.dart';
 import 'package:tallee/l10n/generated/app_localizations.dart';
 import 'package:tallee/presentation/widgets/buttons/buttons.dart';
 import 'package:tallee/presentation/widgets/dialog/custom_alert_dialog.dart';
-import 'package:tallee/presentation/widgets/dropdown/pull_down_menu/pull_down_menu_button.dart';
+import 'package:tallee/presentation/widgets/pull_down_menu/pull_down_menu_button.dart';
 import 'package:tallee/presentation/widgets/tiles/info_tile/info_tile.dart';
 import 'package:tallee/presentation/widgets/tiles/info_tile/statistics_tile.dart';
 

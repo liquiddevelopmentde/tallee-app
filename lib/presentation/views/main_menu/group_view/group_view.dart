@@ -185,6 +185,9 @@ class _GroupViewState extends State<GroupView> {
                                             BuildContext context,
                                             int index,
                                           ) => GroupTile(
+                                            key: ValueKey(
+                                              displayedGroups[index].id,
+                                            ),
                                             group: displayedGroups[index],
                                             onTap: () async => await Navigator.push(
                                               context,
