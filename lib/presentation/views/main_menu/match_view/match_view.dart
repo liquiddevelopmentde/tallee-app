@@ -469,7 +469,7 @@ class _MatchViewState extends State<MatchView> {
             }
           }
 
-          if (maxScore > 0) {
+          if (maxScore >= FUZZY_SEARCH_THRESHOLD) {
             scoredMatches.add((match: match, score: maxScore));
           }
         }

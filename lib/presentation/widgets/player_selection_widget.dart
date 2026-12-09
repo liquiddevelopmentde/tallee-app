@@ -276,7 +276,7 @@ class _PlayerSelectionWidgetState extends State<PlayerSelectionWidget> {
 
             if (isNotSelected) {
               final score = searchScore(player.name, value);
-              if (score > 0) {
+              if (score >= FUZZY_SEARCH_THRESHOLD) {
                 scoredPlayers.add((player: player, score: score));
               }
             }

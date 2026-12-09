@@ -265,7 +265,7 @@ class _GroupViewState extends State<GroupView> {
             maxScore = max(maxScore, searchScore(member.name, query));
           }
 
-          if (maxScore > 0) {
+          if (maxScore >= FUZZY_SEARCH_THRESHOLD) {
             scoredGroups.add((group: group, score: maxScore));
           }
         }

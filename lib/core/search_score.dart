@@ -25,8 +25,7 @@ double _fuzzyScore(String a, String b) {
   return max(ratio(s1, s2), max(tokenSortRatio(s1, s2), tokenSetRatio(s1, s2)));
 }
 
-/// Returns the sortable match score of [query] against [field], or 0 if the
-/// field does not match.
+/// Returns the sortable match score of [query] against [field].
 ///
 /// A correctly typed query always matches: exact, prefix, word prefix or substring. Only if none of
 /// those apply, a fuzzy score is used as a fallback for typos.
@@ -43,6 +42,5 @@ double searchScore(String field, String query) {
   }
   if (f.contains(q)) return _containsScore;
 
-  final score = _fuzzyScore(f, q);
-  return score >= FUZZY_SEARCH_THRESHOLD ? score : 0;
+  return _fuzzyScore(f, q);
 }

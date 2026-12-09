@@ -297,7 +297,7 @@ class _GameViewState extends State<GameView> with RouteAware {
             searchScore(game.ruleset.toLocalizedString(context), query),
           );
 
-          if (maxScore > 0) {
+          if (maxScore >= FUZZY_SEARCH_THRESHOLD) {
             scoredGames.add((game: game, score: maxScore));
           }
         }

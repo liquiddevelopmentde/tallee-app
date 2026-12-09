@@ -236,7 +236,7 @@ class _ChooseGameViewState extends State<ChooseGameView> {
         // Check description
         maxScore = max(maxScore, searchScore(game.description, query));
 
-        if (maxScore > 0) {
+        if (maxScore >= FUZZY_SEARCH_THRESHOLD) {
           scoredGames.add((game: game, score: maxScore));
         }
       }
