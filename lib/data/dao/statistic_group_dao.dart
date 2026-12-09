@@ -1,4 +1,7 @@
+import 'dart:async';
+
 import 'package:drift/drift.dart';
+import 'package:sentry_flutter/sentry_flutter.dart';
 import 'package:tallee/data/db/database.dart';
 import 'package:tallee/data/db/tables/group_table.dart';
 import 'package:tallee/data/db/tables/statistic_group_table.dart';
@@ -59,8 +62,16 @@ class StatisticGroupDao extends DatabaseAccessor<AppDatabase>
         entries,
         mode: InsertMode.insertOrReplace,
       );
-    }).then((_) => true).catchError((error) {
-      print('Error adding statistic groups: $error');
+    }).then((_) => true).catchError((Object error, StackTrace stack) {
+      unawaited(
+        Sentry.captureException(
+          error,
+          stackTrace: stack,
+          withScope: (scope) {
+            scope.level = SentryLevel.error;
+          },
+        ),
+      );
       return false;
     });
   }
