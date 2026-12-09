@@ -8,6 +8,7 @@
   "baseBranchPatterns": [
     "development"
   ],
+  "semanticCommits": "enabled",
   "prHourlyLimit": 0,
   "prConcurrentLimit": 0,
   "labels": [
@@ -27,7 +28,9 @@
       "matchManagers": [
         "pub"
       ],
-      "rangeStrategy": "bump"
+      "rangeStrategy": "bump",
+      "semanticCommitType": "build",
+      "semanticCommitScope": "deps"
     },
     {
       "matchManagers": [
