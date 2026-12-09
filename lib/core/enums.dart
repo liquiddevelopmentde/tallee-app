@@ -47,14 +47,6 @@ enum ButtonAccent { neutral, emphasized, destructive }
 /// - [MatchFilter.team]: Show all team matches
 enum MatchFilter { all, active, finished, team }
 
-/// Kind of match found by the search, ordered from most to least relevant.
-/// - [SearchHitType.exact]: The field equals the query.
-/// - [SearchHitType.prefix]: The field starts with the query.
-/// - [SearchHitType.wordPrefix]: A word in the field starts with the query.
-/// - [SearchHitType.contains]: The field contains the query.
-/// - [SearchHitType.fuzzy]: The field only matches fuzzily.
-enum SearchHitType { exact, prefix, wordPrefix, contains, fuzzy }
-
 /// States for the [ApiActionAnimatedButton] that triggers API calls
 /// - [ApiButtonState.idle]: Initial state, button is ready to be pressed.
 /// - [ApiButtonState.loading]: API call is in progress.
