@@ -236,7 +236,6 @@ class _CustomDatePickerState extends State<CustomDatePicker> {
 
   void handleSubmit() {
     if (!isSubmitEnabled) return;
-    HapticFeedback.selectionClick();
     if (widget.selectionMode == DatePickerSelectionMode.single) {
       widget.onDateSelected?.call(selectedDate!);
     } else {
@@ -301,10 +300,7 @@ class _CustomDatePickerState extends State<CustomDatePicker> {
           const SizedBox(height: 12),
           DatePickerActionButtons(
             isSubmitEnabled: isSubmitEnabled,
-            onCancel: () {
-              HapticFeedback.selectionClick();
-              widget.onCancel?.call();
-            },
+            onCancel: widget.onCancel,
             onSubmit: handleSubmit,
           ),
         ],
