@@ -13,6 +13,7 @@ import 'package:tallee/presentation/widgets/app_skeleton.dart';
 import 'package:tallee/presentation/widgets/text_input/custom_search_bar.dart';
 import 'package:tallee/presentation/widgets/tiles/match_result_view/custom_radio_list_tile.dart';
 import 'package:tallee/presentation/widgets/tiles/player_checkbox_tile.dart';
+import 'package:tallee/presentation/widgets/tiles/text_icon_list_tile.dart';
 import 'package:tallee/presentation/widgets/top_centered_message.dart';
 
 class PlayerSelectionWidget extends StatefulWidget {
@@ -91,16 +92,34 @@ class _PlayerSelectionWidgetState extends State<PlayerSelectionWidget> {
   // --- Multiple Selection State ---
   List<Team> selectedUnits = [];
 
+  /// Ids of the units displayed above the alphabetical list. Units are added
+  /// here after [PLAYER_REORDER_DELAY] or right away, e.g. after pairing.
+  final List<String> movedToTopUnitIds = [];
+
   List<Player> get selectedPlayers =>
       selectedUnits.expand((u) => u.members).toList();
-  bool isPairingMode = false;
+
+  int get selectedPlayerCount => selectedPlayers.length;
+
+  bool get isPairingMode => pairingSelection.isNotEmpty;
   final Set<String> pairingSelection = {};
 
   final TextEditingController searchBarController = TextEditingController();
 
-  late final List<Player> skeletonData = List.filled(
+  /// Whether the add player tile is shown below the player list.
+  bool get showsAddPlayerTile => searchBarController.text.trim().isNotEmpty;
+
+  /// Approximate height of a player list item including its bottom spacing.
+  /// Used to animate players that move to or from the top of the list.
+  static const double _listItemExtent = 55;
+
+  static const String _addPlayerTileKey = 'add-player-tile';
+
+  // Every skeleton entry needs its own player id, otherwise the list rows would
+  // share keys while the player list is loading.
+  late final List<Player> skeletonData = List.generate(
     widget.mode == SelectionMode.single ? 5 : 7,
-    Player(name: 'Player 0'),
+    (_) => Player(name: 'Player 0'),
   );
 
   @override
@@ -158,16 +177,14 @@ class _PlayerSelectionWidgetState extends State<PlayerSelectionWidget> {
           widget.initialSelectedUnits != null) {
         setState(() {
           selectedUnits = [...widget.initialSelectedUnits!];
+          pinAllSelectedUnits();
           updateSuggestedPlayers();
         });
       }
 
       // If pairing was disabled, ensure we are not in pairing mode
       if (oldWidget.pairingEnabled && !widget.pairingEnabled) {
-        setState(() {
-          isPairingMode = false;
-          pairingSelection.clear();
-        });
+        setState(pairingSelection.clear);
       }
     }
   }
@@ -197,15 +214,10 @@ class _PlayerSelectionWidgetState extends State<PlayerSelectionWidget> {
                   if (widget.mode == SelectionMode.multiple)
                     buildPairingHint(loc),
 
-                  Expanded(
-                    child: Visibility(
-                      visible: suggestedPlayers.isNotEmpty,
-                      replacement: getMessageWidget(loc),
-                      child: widget.mode == SelectionMode.single
-                          ? buildSingleSelectionList()
-                          : buildMultipleSelectionList(),
-                    ),
-                  ),
+                  if (widget.mode == SelectionMode.multiple)
+                    buildSelectionHeader(loc),
+
+                  Expanded(child: buildSelectionArea(loc)),
                 ],
               ),
             ),
@@ -220,11 +232,57 @@ class _PlayerSelectionWidgetState extends State<PlayerSelectionWidget> {
     controller: searchBarController,
     constraints: const BoxConstraints(maxHeight: 45, minHeight: 45),
     hintText: loc.search_for_players,
-    trailingButtonShown: true,
-    trailingButtonicon: Icons.add_circle,
-    trailingButtonEnabled: searchBarController.text.trim().isNotEmpty,
-    onTrailingButtonPressed: () => addNewPlayerFromSearch(context: context),
     onChanged: applySearchValue,
+  );
+
+  Widget buildSelectionArea(AppLocalizations loc) {
+    // Show the add player tile above the "no results" message so a player can
+    // still be created while searching.
+    if (suggestedPlayers.isEmpty && showsAddPlayerTile) {
+      return Column(
+        children: [
+          buildAddPlayerTile(),
+          Expanded(child: getMessageWidget(loc)),
+        ],
+      );
+    }
+
+    return Visibility(
+      visible: suggestedPlayers.isNotEmpty,
+      replacement: getMessageWidget(loc),
+      child: widget.mode == SelectionMode.single
+          ? buildSingleSelectionList()
+          : buildMultipleSelectionList(),
+    );
+  }
+
+  /// Builds the amount of selected players and the deselect all action.
+  Widget buildSelectionHeader(AppLocalizations loc) => Padding(
+    padding: const EdgeInsets.only(bottom: 10),
+    child: Row(
+      children: [
+        Expanded(
+          child: Text(
+            loc.selected_players_count(selectedPlayerCount),
+            style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w500),
+          ),
+        ),
+        if (selectedPlayerCount > 0)
+          TextButton(
+            style: TextButton.styleFrom(
+              padding: EdgeInsets.zero,
+              minimumSize: Size.zero,
+              tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+              foregroundColor: AppColors.primaryColor,
+            ),
+            onPressed: deselectAll,
+            child: Text(
+              loc.deselect_all,
+              style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600),
+            ),
+          ),
+      ],
+    ),
   );
 
   /// Applies the search bar [value] to suggested players
@@ -288,78 +346,125 @@ class _PlayerSelectionWidgetState extends State<PlayerSelectionWidget> {
     ),
   );
 
-  Widget buildSingleSelectionList() => RadioGroup<Player?>(
-    groupValue: selectedPlayer,
-    onChanged: (value) {
-      Haptics.selectionClick();
-      setState(() => selectedPlayer = value);
-      widget.onSingleChanged?.call(value);
-    },
-    child: ListView.builder(
-      itemCount: suggestedPlayers.length,
-      itemBuilder: (context, index) {
-        final player = suggestedPlayers[index];
-        return CustomRadioListTile<Player?>(
-          content: Padding(
-            padding: const EdgeInsets.symmetric(vertical: 10),
-            child: buildUnitNameWidget(
-              context,
-              player,
-              mainStyle: const TextStyle(
-                fontSize: 18,
-                fontWeight: FontWeight.w500,
-              ),
-              countStyle: TextStyle(
-                fontSize: 16,
-                color: context.talleeColors.textColor.withAlpha(100),
+  Widget buildSingleSelectionList() {
+    final showAddPlayerTile = showsAddPlayerTile;
+    final itemCount = suggestedPlayers.length + (showAddPlayerTile ? 1 : 0);
+
+    return RadioGroup<Player?>(
+      groupValue: selectedPlayer,
+      onChanged: (value) {
+        Haptics.selectionClick();
+        setState(() => selectedPlayer = value);
+        widget.onSingleChanged?.call(value);
+      },
+      child: ListView.builder(
+        itemCount: itemCount,
+        itemBuilder: (context, index) {
+          if (index >= suggestedPlayers.length) return buildAddPlayerTile();
+
+          final player = suggestedPlayers[index];
+          return CustomRadioListTile<Player?>(
+            content: Padding(
+              padding: const EdgeInsets.symmetric(vertical: 10),
+              child: buildUnitNameWidget(
+                context,
+                player,
+                mainStyle: const TextStyle(
+                  fontSize: 18,
+                  fontWeight: FontWeight.w500,
+                ),
+                countStyle: TextStyle(
+                  fontSize: 16,
+                  color: context.talleeColors.textColor.withAlpha(100),
+                ),
               ),
             ),
-          ),
-          value: player,
-          onContainerTap: (value) {
-            setState(() {
-              if (selectedPlayer == value) {
-                selectedPlayer = null;
-              } else {
-                selectedPlayer = value;
-              }
-            });
-            widget.onSingleChanged?.call(selectedPlayer);
-          },
-        );
-      },
-    ),
-  );
+            value: player,
+            onContainerTap: (value) {
+              setState(() {
+                if (selectedPlayer == value) {
+                  selectedPlayer = null;
+                } else {
+                  selectedPlayer = value;
+                }
+              });
+              widget.onSingleChanged?.call(selectedPlayer);
+            },
+          );
+        },
+      ),
+    );
+  }
 
   Widget buildMultipleSelectionList() {
     final rows = selectionRows;
-    return ListView.separated(
-      itemCount: rows.length,
-      separatorBuilder: (BuildContext context, int index) =>
-          const SizedBox(height: 10),
-      itemBuilder: (BuildContext context, int index) {
+    final showAddPlayerTile = showsAddPlayerTile;
+    final itemCount = rows.length + (showAddPlayerTile ? 1 : 0);
+
+    return ListView.builder(
+      itemCount: itemCount,
+      findChildIndexCallback: (key) {
+        if (key is! ValueKey<String>) return null;
+        if (key.value == _addPlayerTileKey) {
+          return showAddPlayerTile ? rows.length : null;
+        }
+        final index = rows.indexWhere(
+          (row) => rowKeyFor(row.unit) == key.value,
+        );
+        return index == -1 ? null : index;
+      },
+      itemBuilder: (context, index) {
+        if (index >= rows.length) return buildAddPlayerTile();
+
         final row = rows[index];
         final unit = row.unit;
         final isPair = unit.members.length > 1;
         final isPairingSelected = pairingSelection.contains(unit.id);
 
-        return PlayerCheckboxTile(
-          unit: unit,
-          checked: row.isSelected,
-          highlighted: isPairingSelected,
-          showLinkIcon: isPairingMode && !isPair && !isPairingSelected,
-          onTileTap: () => onUnitTap(unit),
-          onCheckboxChanged: (value) => onUnitCheckedChanged(unit, value),
-          onLongPress: widget.pairingEnabled
-              ? () => onUnitLongPressed(unit)
-              : null,
+        return _AnimatedReorderItem(
+          key: ValueKey(rowKeyFor(unit)),
+          index: index,
+          itemExtent: _listItemExtent,
+          animate: !showsAddPlayerTile,
+          child: Padding(
+            padding: const EdgeInsets.only(bottom: 10),
+            child: PlayerCheckboxTile(
+              unit: unit,
+              checked: row.isSelected,
+              highlighted: isPairingSelected,
+              showLinkIcon: isPairingMode && !isPair && !isPairingSelected,
+              onTileTap: () => onUnitTap(unit),
+              onCheckboxChanged: (value) => onUnitCheckedChanged(unit, value),
+              onLongPress: widget.pairingEnabled
+                  ? () => onUnitLongPressed(unit)
+                  : null,
+            ),
+          ),
         );
       },
     );
   }
 
+  /// The add player tile shown while a player name is entered in the search.
+  Widget buildAddPlayerTile() => Padding(
+    key: const ValueKey(_addPlayerTileKey),
+    padding: const EdgeInsets.only(bottom: 10),
+    child: TextIconListTile(
+      text: searchBarController.text.trim(),
+      icon: Icons.add,
+      onTileTap: () => addNewPlayerFromSearch(context: context),
+    ),
+  );
+
+  /// A stable key for the row of [unit]. Single players are keyed by player id
+  /// so their tile keeps its identity and animates when it moves between the
+  /// selected and the alphabetical area.
+  String rowKeyFor(Team unit) =>
+      unit.members.length > 1 ? unit.id : 'single-${unit.members.first.id}';
+
   /// All units of the current list. Pairs replace their members and every
-  /// player that is not part of a pair is shown as a single unit.
+  /// player that is not part of a pair is shown as a single unit. Units that
+  /// were moved to the top are shown above the alphabetical list.
   List<({Team unit, bool isSelected})> get selectionRows {
     final rows = <({Team unit, bool isSelected})>[];
     final shownPairIds = <String>{};
@@ -399,6 +504,30 @@ class _PlayerSelectionWidgetState extends State<PlayerSelectionWidget> {
       if (!isPartOfPlayerList) rows.add((unit: unit, isSelected: true));
     }
 
+    if (movedToTopUnitIds.isEmpty) return rows;
+
+    final movedToTopIndex = {
+      for (var index = 0; index < movedToTopUnitIds.length; index++)
+        movedToTopUnitIds[index]: index,
+    };
+    final originalIndex = {
+      for (var index = 0; index < rows.length; index++)
+        rows[index].unit.id: index,
+    };
+
+    rows.sort((a, b) {
+      final aMovedToTop = movedToTopIndex[a.unit.id];
+      final bMovedToTop = movedToTopIndex[b.unit.id];
+
+      if (aMovedToTop != null && bMovedToTop != null) {
+        return aMovedToTop.compareTo(bMovedToTop);
+      }
+      if (aMovedToTop != null) return -1;
+      if (bMovedToTop != null) return 1;
+
+      return originalIndex[a.unit.id]!.compareTo(originalIndex[b.unit.id]!);
+    });
+
     return rows;
   }
 
@@ -410,6 +539,35 @@ class _PlayerSelectionWidgetState extends State<PlayerSelectionWidget> {
       }
     }
     return null;
+  }
+
+  /// Moves [unitId] to the top of the list after a short delay so the
+  /// checkmark is visible before the player slides up.
+  void moveUnitToTopAfterDelay(String unitId) {
+    Future.delayed(PLAYER_REORDER_DELAY, () {
+      if (!mounted) return;
+      if (movedToTopUnitIds.contains(unitId)) return;
+      if (!selectedUnits.any((unit) => unit.id == unitId)) return;
+      setState(() => movedToTopUnitIds.insert(0, unitId));
+    });
+  }
+
+  void moveUnitToTopNow(String unitId) {
+    movedToTopUnitIds
+      ..remove(unitId)
+      ..insert(0, unitId);
+  }
+
+  /// Removes ids of units that are no longer selected from the top area.
+  void pruneMovedToTopIds() {
+    final selectedUnitIds = selectedUnits.map((unit) => unit.id).toSet();
+    movedToTopUnitIds.removeWhere((id) => !selectedUnitIds.contains(id));
+  }
+
+  void pinAllSelectedUnits() {
+    movedToTopUnitIds
+      ..clear()
+      ..addAll(selectedUnits.map((unit) => unit.id));
   }
 
   /// Handles a tap on a tile. Tapping a pair unmerges it, tapping a selected
@@ -468,19 +626,20 @@ class _PlayerSelectionWidgetState extends State<PlayerSelectionWidget> {
   void selectPlayer(Player player) {
     if (selectedUnitFor(player) != null) return;
 
+    final unit = Team(name: '', members: [player]);
+
     Haptics.selectionClick();
     setState(() {
-      final unit = Team(name: '', members: [player]);
       selectedUnits.insert(0, unit);
 
       if (isPairingMode) {
         pairingSelection.add(unit.id);
         autoMergePairingSelection();
-        isPairingMode = pairingSelection.isNotEmpty;
       }
     });
 
     widget.onMultipleChanged?.call(selectedPlayers, selectedUnits);
+    moveUnitToTopAfterDelay(unit.id);
   }
 
   /// Deselects [unit]. Deselecting a pair removes both of its members.
@@ -488,19 +647,54 @@ class _PlayerSelectionWidgetState extends State<PlayerSelectionWidget> {
     Haptics.selectionClick();
     setState(() {
       selectedUnits.removeWhere((u) => u.id == unit.id);
+      movedToTopUnitIds.remove(unit.id);
       pairingSelection.remove(unit.id);
-      isPairingMode = pairingSelection.isNotEmpty;
     });
 
     widget.onMultipleChanged?.call(selectedPlayers, selectedUnits);
   }
 
+  /// Deselects all players and offers to undo this action.
+  void deselectAll() {
+    if (selectedUnits.isEmpty) return;
+
+    final previousUnits = [...selectedUnits];
+    final previousMovedToTopIds = [...movedToTopUnitIds];
+
+    Haptics.lightImpact();
+    setState(() {
+      selectedUnits.clear();
+      movedToTopUnitIds.clear();
+      pairingSelection.clear();
+    });
+    widget.onMultipleChanged?.call(selectedPlayers, selectedUnits);
+
+    final loc = AppLocalizations.of(context);
+    context.showSnackBar(
+      message: loc.all_players_deselected,
+      actionLabel: loc.undo,
+      onActionTap: () => restoreSelection(previousUnits, previousMovedToTopIds),
+    );
+  }
+
+  /// Restores a selection that was cleared by [deselectAll].
+  void restoreSelection(List<Team> units, List<String> movedToTopIds) {
+    if (!mounted) return;
+
+    Haptics.selectionClick();
+    setState(() {
+      selectedUnits = [...units];
+      movedToTopUnitIds
+        ..clear()
+        ..addAll(movedToTopIds);
+      pairingSelection.clear();
+    });
+    widget.onMultipleChanged?.call(selectedPlayers, selectedUnits);
+  }
+
   /// Resets the pairing mode
   void resetPairing() {
-    setState(() {
-      pairingSelection.clear();
-      isPairingMode = false;
-    });
+    setState(pairingSelection.clear);
   }
 
   void handleParingSelection(Team unit) {
@@ -512,11 +706,7 @@ class _PlayerSelectionWidgetState extends State<PlayerSelectionWidget> {
       if (!pairingSelection.remove(unit.id)) {
         pairingSelection.add(unit.id);
       }
-      isPairingMode = pairingSelection.isNotEmpty;
-      if (pairingSelection.length == 2) {
-        autoMergePairingSelection();
-        isPairingMode = pairingSelection.isNotEmpty;
-      }
+      if (pairingSelection.length == 2) autoMergePairingSelection();
     });
     widget.onMultipleChanged?.call(selectedPlayers, selectedUnits);
   }
@@ -534,16 +724,15 @@ class _PlayerSelectionWidgetState extends State<PlayerSelectionWidget> {
 
     selectedUnits.removeWhere((u) => pairingSelection.contains(u.id));
 
-    selectedUnits.insert(
-      0,
-      Team(
-        name: allMembers.take(2).map((m) => m.name).join(' & '),
-        members: allMembers.take(2).toList(),
-      ),
+    final pair = Team(
+      name: allMembers.take(2).map((m) => m.name).join(' & '),
+      members: allMembers.take(2).toList(),
     );
+    selectedUnits.insert(0, pair);
 
     pairingSelection.clear();
-    isPairingMode = pairingSelection.isNotEmpty;
+    pruneMovedToTopIds();
+    moveUnitToTopNow(pair.id);
     widget.onMultipleChanged?.call(selectedPlayers, selectedUnits);
   }
 
@@ -555,10 +744,16 @@ class _PlayerSelectionWidgetState extends State<PlayerSelectionWidget> {
       if (index == -1) return;
 
       selectedUnits.removeAt(index);
-      final newUnits = unit.members.map((p) => Team(name: '', members: [p]));
+      final newUnits = unit.members
+          .map((p) => Team(name: '', members: [p]))
+          .toList();
       selectedUnits.insertAll(index, newUnits);
       pairingSelection.remove(unit.id);
-      isPairingMode = pairingSelection.isNotEmpty;
+      pruneMovedToTopIds();
+      // Insert in reverse order to keep the members' order at the top.
+      for (final newUnit in newUnits.reversed) {
+        moveUnitToTopNow(newUnit.id);
+      }
 
       widget.onMultipleChanged?.call(selectedPlayers, selectedUnits);
     });
@@ -632,6 +827,7 @@ class _PlayerSelectionWidgetState extends State<PlayerSelectionWidget> {
         }
       }
     }
+    pinAllSelectedUnits();
     updateSuggestedPlayers();
   }
 
@@ -699,6 +895,7 @@ class _PlayerSelectionWidgetState extends State<PlayerSelectionWidget> {
     } else {
       final unit = Team(name: '', members: [player]);
       selectedUnits.insert(0, unit);
+      moveUnitToTopNow(unit.id);
       widget.onMultipleChanged?.call(selectedPlayers, selectedUnits);
     }
     allPlayers.add(player);
@@ -744,4 +941,77 @@ class _PlayerSelectionWidgetState extends State<PlayerSelectionWidget> {
       message: loc.no_players_found_with_that_name,
     );
   }
+}
+
+/// Animates a list item that changed its index, so it slides from its old
+/// position to the new one.
+class _AnimatedReorderItem extends StatefulWidget {
+  const _AnimatedReorderItem({
+    super.key,
+    required this.index,
+    required this.itemExtent,
+    required this.animate,
+    required this.child,
+  });
+
+  final int index;
+  final double itemExtent;
+  final bool animate;
+  final Widget child;
+
+  @override
+  State<_AnimatedReorderItem> createState() => _AnimatedReorderItemState();
+}
+
+class _AnimatedReorderItemState extends State<_AnimatedReorderItem>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _controller = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 300),
+  );
+  late final Animation<double> _animation = CurvedAnimation(
+    parent: _controller,
+    curve: Curves.easeOutCubic,
+  );
+
+  double _startOffset = 0;
+
+  @override
+  void didUpdateWidget(covariant _AnimatedReorderItem oldWidget) {
+    super.didUpdateWidget(oldWidget);
+
+    if (widget.animate &&
+        oldWidget.animate &&
+        oldWidget.index != widget.index) {
+      // Continue from the current visual position if the item is moved again
+      // before the previous animation finished.
+      final remainingOffset = _startOffset * (1 - _animation.value);
+      final renderBox = context.findRenderObject();
+      final itemExtent = renderBox is RenderBox && renderBox.hasSize
+          ? renderBox.size.height
+          : widget.itemExtent;
+      _startOffset =
+          remainingOffset + (oldWidget.index - widget.index) * itemExtent;
+      _controller.forward(from: 0);
+    }
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => AnimatedBuilder(
+    animation: _animation,
+    builder: (context, child) => Transform.translate(
+      offset: Offset(0, _startOffset * (1 - _animation.value)),
+      // Hit tests stay at the slot the item is animating to, so a tap while
+      // rows are sliding can never hit a tile that is only painted on top.
+      transformHitTests: false,
+      child: child,
+    ),
+    child: widget.child,
+  );
 }
