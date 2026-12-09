@@ -1,7 +1,6 @@
 import 'dart:math';
 
 import 'package:rapidfuzz/rapidfuzz.dart';
-import 'package:tallee/core/constants/constants.dart';
 
 /// Numeric scores for the deterministic match types.
 ///
