@@ -5,6 +5,7 @@ import 'package:showcaseview/showcaseview.dart';
 import 'package:tallee/core/common.dart';
 import 'package:tallee/core/constants/constants.dart';
 import 'package:tallee/core/extensions/extensions.dart';
+import 'package:tallee/core/haptics.dart';
 import 'package:tallee/core/theme/app_spacing.dart';
 import 'package:tallee/data/db/database.dart';
 import 'package:tallee/data/models/models.dart';
@@ -95,22 +96,37 @@ class _CreateMatchViewState extends State<CreateMatchView> {
 
   bool get isEditMode => widget.isEditMode;
 
-  /// Determines whether the "Create Match" button should be enabled.
+  /// Whether a new match can be created.
   ///
-  /// Returns `true` if:
-  /// - Currently in edit mode OR
-  /// - A game is selected AND
-  /// - There are at least two participating units (teams or single players).
-  bool get isSubmitButtonEnabled {
-    if (isEditMode) return true;
-
+  /// Returns true if:
+  /// - a game is selected AND
+  /// - there are at least two units (pairs or single players).
+  bool get canCreateMatch {
     if (selectedGame == null) return false;
 
-    final int unitsCount = selectedUnits.isNotEmpty
+    final int unitsLength = selectedUnits.isNotEmpty
         ? selectedUnits.where((u) => u.members.isNotEmpty).length
         : selectedPlayers.length;
 
-    return unitsCount > 1;
+    return unitsLength > 1;
+  }
+
+  /// The name the match will be saved with. Falls back to hintText
+  /// if no name was entered.
+  String get effectiveMatchName {
+    final name = matchNameController.text.trim();
+    return name.isEmpty ? hintText : name;
+  }
+
+  bool get hasChangedName => widget.matchToPrefill!.name != effectiveMatchName;
+
+  bool get hasChangedCreationDate =>
+      selectedCreationDate != nullIfToday(widget.matchToPrefill!.createdAt);
+
+  bool get hasChangedMatch {
+    if (hasChangedName) return true;
+    if (hasChangedCreationDate) return true;
+    return false;
   }
 
   String get hintText {
@@ -165,7 +181,6 @@ class _CreateMatchViewState extends State<CreateMatchView> {
   @override
   Widget build(BuildContext context) {
     final loc = AppLocalizations.of(context);
-    final buttonText = isEditMode ? loc.save_changes : loc.create_match;
     final viewTitle = isEditMode ? loc.edit_match : loc.create_new_match;
 
     return PopScope(
@@ -292,17 +307,27 @@ class _CreateMatchViewState extends State<CreateMatchView> {
                 else
                   const Spacer(),
 
-                // Create or save button.
-                CustomShowcaseWidget(
-                  showcaseKey: createMatchViewCreateMatchKey,
-                  description: loc.showcase_create_match_button,
-                  child: BottomAnimatedButton(
-                    onPressed: isSubmitButtonEnabled
-                        ? () => submitButtonNavigation(context)
-                        : null,
-                    text: buttonText,
+                if (isEditMode)
+                  // Edit match button
+                  BottomAnimatedButton(
+                    text: loc.save_changes,
+                    onPressed: hasChangedMatch ? saveMatch : null,
+                  )
+                else
+                  // Create match button
+                  CustomShowcaseWidget(
+                    showcaseKey: createMatchViewCreateMatchKey,
+                    description: loc.showcase_create_match_button,
+                    child: BottomAnimatedButton(
+                      text: loc.create_match,
+                      onPressed: canCreateMatch
+                          ? () {
+                              updateShowcase();
+                              saveMatch();
+                            }
+                          : null,
+                    ),
                   ),
-                ),
               ],
             ),
           ),
@@ -448,12 +473,8 @@ class _CreateMatchViewState extends State<CreateMatchView> {
     }
   }
 
-  /// Handles navigation when the create or save button is pressed.
-  ///
-  /// If a match is being edited, updates the match in the database.
-  /// Otherwise, creates a new match and navigates to the MatchResultView.
-  Future<void> submitButtonNavigation(BuildContext context) async {
-    // mark showcase as seen
+  /// Marks the identifiers as seen after the showcase is shown.
+  void updateShowcase() {
     if (showcaseProvider.shouldShowShowcase(
       createMatchViewMatchNameIdentifier,
     )) {
@@ -462,56 +483,107 @@ class _CreateMatchViewState extends State<CreateMatchView> {
       showcaseProvider.markAsSeen(createMatchViewSelectPlayersIdentifier);
       showcaseProvider.markAsSeen(createMatchViewCreateMatchIdentifier);
     }
+  }
+
+  /// Handles saving a new match or updating an existing match and shows an
+  /// error message if not successful.
+  ///
+  /// Returns true if all database operations are successful, false otherwise.
+  Future<bool> saveMatch() async {
+    Match newMatch;
+    bool success;
 
     if (isEditMode) {
-      await updateMatch();
-      if (context.mounted) {
-        Navigator.pop(context);
+      (newMatch: newMatch, success: success) = await handleMatchUpdate();
+    } else {
+      final hasPairs = selectedUnits.any((u) => u.isPair);
+      newMatch = Match(
+        name: effectiveMatchName,
+        createdAt: selectedCreationDate,
+        group: selectedGroup,
+        players: selectedPlayers,
+        isTeamMatch: isTeamMatch,
+        teams: hasPairs ? selectedUnits : null,
+        game: selectedGame!,
+      );
+
+      if (isTeamMatch) {
+        // Will be saved in CreateTeamsView
+        success = true;
+      } else {
+        success = await db.matchDao.addMatch(match: newMatch);
+      }
+    }
+
+    handleSaveNavigation(success, newMatch);
+    return success;
+  }
+
+  /// Handles navigation after saving a match.
+  ///
+  /// If the saving was successful, it triggers the callbacks and pops the view
+  /// (edit mode) or navigates to the next step (create mode).
+  /// If not, it shows a snackbar.
+  void handleSaveNavigation(bool success, Match newMatch) {
+    if (success) {
+      if (isEditMode) {
+        widget.onMatchUpdated?.call(newMatch);
+        if (mounted) Navigator.of(context).pop();
+      } else {
+        widget.onMatchesUpdated?.call();
+        if (mounted) navigateToNextView(newMatch);
       }
     } else {
-      final match = await createMatch();
-      widget.onMatchesUpdated?.call();
-
-      final hasPairs = selectedUnits.any((u) => u.isPair);
-
-      if (isTeamMatch && !hasPairs) {
-        if (context.mounted) {
-          Navigator.push(
-            context,
-            adaptivePageRoute(
-              settings: const RouteSettings(name: RouteNames.createTeamsView),
-              builder: (context) => CreateTeamsView(
-                match: match,
-                previousMatch: widget.matchToPrefill,
-                onWinnerChanged: widget.onWinnerChanged,
-              ),
-            ),
-          );
-        }
-      } else {
-        // If it has pairs, we treat it as a team match but the teams are already set
-        if (context.mounted) {
-          Navigator.pushAndRemoveUntil(
-            context,
-            adaptivePageRoute(
-              settings: const RouteSettings(name: RouteNames.matchResultView),
-              fullscreenDialog: true,
-              builder: (context) => MatchResultView(
-                match: match,
-                onWinnerChanged: widget.onWinnerChanged,
-                defaultLives: selectedLives,
-              ),
-            ),
-            (route) => route.isFirst,
-          );
-        }
-      }
+      Haptics.errorNotification();
+      if (!mounted) return;
+      final loc = AppLocalizations.of(context);
+      _scaffoldMessengerKey.showSnackBar(
+        message: isEditMode
+            ? loc.error_editing_match
+            : loc.error_creating_match,
+      );
     }
   }
 
-  /// Updates the existing match in the database.
-  Future<void> updateMatch() async {
-    final originalMatch = widget.matchToPrefill!;
+  /// Navigates to the next view after a match was created.
+  ///
+  /// Team matches continue to [CreateTeamsView],
+  /// all other matches go to [MatchResultView].
+  void navigateToNextView(Match match) {
+    if (isTeamMatch) {
+      Navigator.push(
+        context,
+        adaptivePageRoute(
+          settings: const RouteSettings(name: RouteNames.createTeamsView),
+          builder: (context) => CreateTeamsView(
+            match: match,
+            previousMatch: widget.matchToPrefill,
+            onWinnerChanged: widget.onWinnerChanged,
+          ),
+        ),
+      );
+    } else {
+      Navigator.pushAndRemoveUntil(
+        context,
+        adaptivePageRoute(
+          settings: const RouteSettings(name: RouteNames.matchResultView),
+          fullscreenDialog: true,
+          builder: (context) => MatchResultView(
+            match: match,
+            onWinnerChanged: widget.onWinnerChanged,
+            defaultLives: selectedLives,
+          ),
+        ),
+        (route) => route.isFirst,
+      );
+    }
+  }
+
+  /// Handles updating an existing match in the database.
+  /// Returns the success of the database operations and the new match.
+  Future<({bool success, Match newMatch})> handleMatchUpdate() async {
+    final oldMatch = widget.matchToPrefill!;
+    var success = true;
 
     // Determine the new creation date:
     // - If user selected a specific date via date picker -> use that date
@@ -521,75 +593,45 @@ class _CreateMatchViewState extends State<CreateMatchView> {
     final DateTime newCreatedAt;
     if (selectedCreationDate != null) {
       newCreatedAt = selectedCreationDate!;
-    } else if (isToday(originalMatch.createdAt)) {
-      newCreatedAt = originalMatch.createdAt;
+    } else if (isToday(oldMatch.createdAt)) {
+      newCreatedAt = oldMatch.createdAt;
     } else {
       newCreatedAt = clock.now();
     }
 
-    DateTime? newEndedAt = originalMatch.endedAt;
-
+    DateTime? newEndedAt = oldMatch.endedAt;
     if (newEndedAt != null && newEndedAt.isBefore(newCreatedAt)) {
       newEndedAt = newCreatedAt;
     }
 
-    final updatedMatch = originalMatch.copyWith(
-      name: matchNameController.text.isEmpty
-          ? hintText
-          : matchNameController.text.trim(),
+    final newMatch = oldMatch.copyWith(
+      name: effectiveMatchName,
       createdAt: newCreatedAt,
       endedAt: newEndedAt,
     );
 
-    if (originalMatch.name != updatedMatch.name) {
-      await db.matchDao.updateMatchName(
-        matchId: originalMatch.id,
-        name: updatedMatch.name,
+    if (hasChangedName) {
+      success &= await db.matchDao.updateMatchName(
+        matchId: oldMatch.id,
+        name: newMatch.name,
       );
     }
 
-    if (originalMatch.createdAt != updatedMatch.createdAt) {
-      await db.matchDao.updateMatchCreatedAt(
-        matchId: originalMatch.id,
-        createdAt: updatedMatch.createdAt,
+    if (oldMatch.createdAt != newMatch.createdAt) {
+      success &= await db.matchDao.updateMatchCreatedAt(
+        matchId: oldMatch.id,
+        createdAt: newMatch.createdAt,
       );
     }
 
-    if (originalMatch.endedAt != updatedMatch.endedAt) {
-      await db.matchDao.updateMatchEndedAt(
-        matchId: originalMatch.id,
-        endedAt: updatedMatch.endedAt!,
+    if (oldMatch.endedAt != newMatch.endedAt) {
+      success &= await db.matchDao.updateMatchEndedAt(
+        matchId: oldMatch.id,
+        endedAt: newMatch.endedAt!,
       );
     }
 
-    widget.onMatchUpdated?.call(updatedMatch);
-  }
-
-  // Creates a new match and adds it to the database.
-  // Returns the created match.
-  Future<Match> createMatch() async {
-    final hasPairs = selectedUnits.any((u) => u.isPair);
-    final effectivePairs = hasPairs ? selectedUnits : null;
-    final effectiveTitle = matchNameController.text.isEmpty
-        ? hintText
-        : matchNameController.text.trim();
-
-    Match match = Match(
-      name: effectiveTitle,
-      createdAt: selectedCreationDate,
-      group: selectedGroup,
-      players: selectedPlayers,
-      isTeamMatch: isTeamMatch,
-      teams: effectivePairs,
-      game: selectedGame!,
-    );
-
-    // Matches with pairs or regular matches are saved directly.
-    // Manual Team matches without pre-defined pairs are saved in OrganizeTeamsView
-    if (!isTeamMatch || hasPairs) {
-      await db.matchDao.addMatch(match: match);
-    }
-    return match;
+    return (success: success, newMatch: newMatch);
   }
 
   /// Returns true if the given [date] is today.
