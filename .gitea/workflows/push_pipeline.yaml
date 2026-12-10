@@ -37,7 +37,7 @@ jobs:
         run: |
           echo "Bumping ${{ steps.bump.outputs.old-version }} -> ${{ steps.bump.outputs.new-version }}"
           git config --global user.name "Gitea Actions [bot]"
-          git config --global user.email "actions@yannick-weigert.de"
+          git config --global user.email "actions@gelbeinhalb.com"
           git add pubspec.yaml
           git commit -m "Updated build number"
           git pull --rebase --autostash origin "$BRANCH_NAME"
@@ -90,7 +90,7 @@ jobs:
         run: |
           if [ -n "$(git status --porcelain lib test)" ]; then
             git config --global user.name "Gitea Actions [bot]"
-            git config --global user.email "actions@yannick-weigert.de"
+            git config --global user.email "actions@gelbeinhalb.com"
             git add lib test
             git commit -m "Updated licenses"
             git pull --rebase --autostash origin "$BRANCH_NAME"
@@ -170,7 +170,7 @@ jobs:
 
           if [ -n "$(git status --porcelain lib/l10n)" ]; then
             git config --global user.name "Gitea Actions [bot]"
-            git config --global user.email "actions@yannick-weigert.de"
+            git config --global user.email "actions@gelbeinhalb.com"
             git add lib/l10n
             git commit -m "Generated localizations"
             git pull --rebase --autostash origin "$BRANCH_NAME"
@@ -266,7 +266,7 @@ jobs:
 
           if [ -n "$(git status --porcelain lib test pubspec.yaml pubspec.lock)" ]; then
             git config --global user.name "Gitea Actions [bot]"
-            git config --global user.email "actions@yannick-weigert.de"
+            git config --global user.email "actions@gelbeinhalb.com"
             git add lib test pubspec.yaml pubspec.lock
             git commit -m "Auto-format code"
             git pull --rebase --autostash origin "$BRANCH_NAME"
