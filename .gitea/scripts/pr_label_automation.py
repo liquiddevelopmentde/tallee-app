@@ -257,7 +257,9 @@ def target_label(event: str, action: str, payload: Dict[str, Any]) -> Optional[s
     pull: Dict[str, Any] = payload["pull_request"]
     if event == "pull_request":
         if action == "opened":
-            return IN_PROGRESS if WIP_PREFIX.match(pull["title"]) else READY_FOR_REVIEW
+            # PRs opened with reviewers are handled as "review_requested" in main(), so
+            # nobody is asked to review yet: the PR is not ready for review, WIP or not.
+            return IN_PROGRESS
         if action == "review_requested":
             return READY_FOR_REVIEW
         if action == "review_request_removed":
