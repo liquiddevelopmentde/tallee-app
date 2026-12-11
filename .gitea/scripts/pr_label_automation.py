@@ -196,18 +196,22 @@ def latest_verdicts(pr: int, author: str) -> Dict[str, Dict[str, Any]]:
     return verdicts
 
 
-def valid_approvals(pr: int, author: str, head_sha: str) -> int:
+def valid_approvals(pr: int, author: str) -> int:
     """
-    Count the reviewers whose latest verdict is a valid approval for the current head commit.
+    Count the reviewers whose latest verdict is a valid approval for the current code.
 
     An approval counts only if it is official (the reviewer counts towards the required
-    approvals in Gitea), neither dismissed nor stale and was given on the current head
-    commit, so a push after the approval invalidates it even if Gitea has not dismissed
-    the review yet.
+    approvals in Gitea) and neither dismissed nor stale.
+
+    The head commit is deliberately not compared: on every push Gitea checks whether the
+    diff of the pull request against its merge base changed and only then marks the
+    reviews as stale (and dismisses them if the branch protection says so). This happens
+    before the "synchronize" event is sent, so the flags are already up to date here.
+    That way "Update branch by merge" (new head commit, same changes) keeps the approval,
+    while new own commits invalidate it.
 
     :param pr: The pull request number.
     :param author: The login of the pull request author.
-    :param head_sha: The SHA of the current head commit.
     :returns: The number of valid approvals.
     """
     return sum(
@@ -216,7 +220,6 @@ def valid_approvals(pr: int, author: str, head_sha: str) -> int:
         if review.get("state") == "APPROVED"
         and review.get("official", True)
         and not review.get("stale")
-        and review.get("commit_id") == head_sha
     )
 
 
@@ -240,7 +243,7 @@ def is_ready_for_merge(pr: int, pull: Dict[str, Any]) -> bool:
     :returns: True if enough valid approvals exist.
     """
     needed: int = required_approvals(pull["base"]["ref"])
-    have: int = valid_approvals(pr, pull["user"]["login"], pull["head"]["sha"])
+    have: int = valid_approvals(pr, pull["user"]["login"])
     print(f"approvals: {have}/{needed}")
     return have >= needed
 
@@ -322,10 +325,11 @@ def main() -> None:
     if target == READY_FOR_MERGE and not is_ready_for_merge(pr, api("GET", f"/repos/{REPO}/pulls/{pr}")):
         target = REVISION if has_change_requests(pr, pull["user"]["login"]) else READY_FOR_REVIEW
 
-    # New commits after an approval: the approval no longer covers the code and Gitea
-    # removes the approving reviewer. Unless enough valid approvals for the new head remain,
-    # the PR goes back to "Ready for Review" if other reviewers are still requested,
-    # otherwise to "In Progress".
+    # New commits after an approval: if they change the diff of the PR, Gitea marks the
+    # approval as stale. Unless enough valid approvals remain, the PR goes back to
+    # "Ready for Review" if other reviewers are still requested, otherwise to "In Progress".
+    # Updating the branch by merging the target branch leaves the diff (and the approval)
+    # untouched, so the PR stays "Ready for Merge".
     if event == "pull_request" and action in ("synchronize", "synchronized"):
         if READY_FOR_MERGE in pr_labels(pr) and not is_ready_for_merge(pr, pull):
             target = READY_FOR_REVIEW if has_open_review_requests(pr) else IN_PROGRESS
