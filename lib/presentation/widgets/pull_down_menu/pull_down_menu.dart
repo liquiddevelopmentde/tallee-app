@@ -6,20 +6,27 @@ class PullDownMenu extends PopupRoute<void> {
   /// The [PopupRoute] that positions, animates and renders the menu surface for a
   /// [PullDownMenu] relative to its trigger button.
   /// - [buttonRect]: The trigger button's rect in overlay coordinates.
-  /// - [overlaySize]: The size of the overlay the menu is placed in.
   /// - [items]: The tiles to render inside the menu.
-  /// - [menuWidth]: The width of the opened menu.
+  /// - [minMenuWidth]: The minimum width of the opened menu.
+  /// - [maxMenuWidth]: The maximum width of the opened menu. Within these bounds
+  ///   the menu is as wide as its widest tile; longer labels are truncated.
   PullDownMenu({
     required this.buttonRect,
-    required this.overlaySize,
     required this.items,
-    required this.menuWidth,
+    required this.minMenuWidth,
+    required this.maxMenuWidth,
   });
 
+  /// The distance the menu keeps to the edges of the screen.
+  static const double screenMargin = 8;
+
+  /// The gap between the trigger button and the menu.
+  static const double buttonGap = 4;
+
   final Rect buttonRect;
-  final Size overlaySize;
   final List<PullDownMenuTile> items;
-  final double menuWidth;
+  final double minMenuWidth;
+  final double maxMenuWidth;
 
   @override
   Color? get barrierColor => Colors.black.withValues(alpha: 0.35);
@@ -39,40 +46,33 @@ class PullDownMenu extends PopupRoute<void> {
     Animation<double> animation,
     Animation<double> secondaryAnimation,
   ) {
-    const margin = 8.0;
-    final top = buttonRect.bottom + 4;
-    final right = (overlaySize.width - buttonRect.right).clamp(
-      margin,
-      overlaySize.width - menuWidth - margin,
-    );
-
     final curved = CurvedAnimation(
       parent: animation,
       curve: Curves.easeOutCubic,
     );
 
-    return Stack(
-      children: [
-        Positioned(
-          top: top,
-          right: right,
-          child: FadeTransition(
-            opacity: curved,
-            child: ScaleTransition(
-              alignment: Alignment.topRight,
-              scale: Tween<double>(begin: 0.92, end: 1).animate(curved),
-              child: menuSurface(context),
-            ),
-          ),
+    // The menu width depends on its content, so it is positioned only after
+    // it has been measured (and again whenever a submenu changes its width).
+    return CustomSingleChildLayout(
+      delegate: _PullDownMenuLayout(buttonRect: buttonRect),
+      child: FadeTransition(
+        opacity: curved,
+        child: ScaleTransition(
+          alignment: Alignment.topRight,
+          scale: Tween<double>(begin: 0.92, end: 1).animate(curved),
+          child: menuSurface(context),
         ),
-      ],
+      ),
     );
   }
 
   Widget menuSurface(BuildContext context) => Material(
     color: Colors.transparent,
     child: Container(
-      width: menuWidth,
+      constraints: BoxConstraints(
+        minWidth: minMenuWidth,
+        maxWidth: maxMenuWidth,
+      ),
       decoration: BoxDecoration(
         color: context.talleeColors.boxColor,
         borderRadius: BorderRadius.circular(14),
@@ -90,7 +90,10 @@ class PullDownMenu extends PopupRoute<void> {
           duration: const Duration(milliseconds: 150),
           curve: Curves.easeOutCubic,
           alignment: Alignment.topRight,
-          child: _PullDownMenuContent(initialItems: items),
+          // Sizes the menu to its widest tile within the width bounds above.
+          child: IntrinsicWidth(
+            child: _PullDownMenuContent(initialItems: items),
+          ),
         ),
       ),
     ),
@@ -103,6 +106,35 @@ class PullDownMenu extends PopupRoute<void> {
     Animation<double> secondaryAnimation,
     Widget child,
   ) => child;
+}
+
+class _PullDownMenuLayout extends SingleChildLayoutDelegate {
+  _PullDownMenuLayout({required this.buttonRect});
+
+  final Rect buttonRect;
+
+  @override
+  BoxConstraints getConstraintsForChild(BoxConstraints constraints) =>
+      BoxConstraints.loose(
+        Size(
+          constraints.maxWidth - 2 * PullDownMenu.screenMargin,
+          constraints.maxHeight,
+        ),
+      );
+
+  @override
+  Offset getPositionForChild(Size size, Size childSize) {
+    const margin = PullDownMenu.screenMargin;
+    final left = (buttonRect.right - childSize.width).clamp(
+      margin,
+      size.width - childSize.width - margin,
+    );
+    return Offset(left, buttonRect.bottom + PullDownMenu.buttonGap);
+  }
+
+  @override
+  bool shouldRelayout(_PullDownMenuLayout oldDelegate) =>
+      buttonRect != oldDelegate.buttonRect;
 }
 
 class _PullDownMenuContent extends StatefulWidget {

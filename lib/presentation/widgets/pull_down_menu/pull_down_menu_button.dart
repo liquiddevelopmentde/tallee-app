@@ -9,18 +9,25 @@ class PullDownMenuButton extends StatelessWidget {
   /// A custom pull-down menu.
   /// - [items]: The tiles to display in the menu.
   /// - [icon]: The icon for the trigger button. Defaults to a vertical ellipsis.
-  /// - [menuWidth]: The width of the opened menu. Defaults to 220.
+  /// - [minMenuWidth]: The minimum width of the opened menu.
+  /// - [maxMenuWidth]: The maximum width of the opened menu.
   PullDownMenuButton({
     super.key,
     required this.items,
     this.icon = const Icon(Icons.more_vert),
-    this.menuWidth = 220,
-  }) : assert(menuWidth > 0, 'menuWidth must be greater than 0'),
+    this.minMenuWidth = 200,
+    this.maxMenuWidth = 300,
+  }) : assert(minMenuWidth > 0, 'minMenuWidth must be greater than 0'),
+       assert(
+         maxMenuWidth >= minMenuWidth,
+         'maxMenuWidth must not be smaller than minMenuWidth',
+       ),
        assert(items.isNotEmpty, 'items must not be empty');
 
   final List<PullDownMenuTile> items;
   final Widget icon;
-  final double menuWidth;
+  final double minMenuWidth;
+  final double maxMenuWidth;
 
   @override
   Widget build(BuildContext context) {
@@ -49,9 +56,9 @@ class PullDownMenuButton extends StatelessWidget {
     navigator.push(
       PullDownMenu(
         buttonRect: buttonRect,
-        overlaySize: overlay.size,
         items: items,
-        menuWidth: menuWidth,
+        minMenuWidth: minMenuWidth,
+        maxMenuWidth: maxMenuWidth,
       ),
     );
   }
