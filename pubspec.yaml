@@ -1,7 +1,7 @@
 name: tallee
 description: "Tracking App for Card Games"
 publish_to: 'none'
-version: 0.3.1+789
+version: 0.3.1+790
 
 environment:
   sdk: ^3.13.5
