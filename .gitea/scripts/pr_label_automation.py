@@ -37,10 +37,6 @@ REVISION: str = "Workflow/Revision"
 MERGED: str = "Workflow/Merged"
 ABANDONED: str = "Workflow/Abandoned"
 
-# Fallback if the branch protection rules cannot be read (the endpoint needs repo admin
-# rights): required approvals per target branch.
-DEFAULT_REQUIRED_APPROVALS: Dict[str, int] = {"main": 2, "development": 1}
-
 LABEL_COLOR: str = "#0E8A16"
 WIP_PREFIX: re.Pattern = re.compile(r"^WIP:\s*", re.IGNORECASE)
 
@@ -155,8 +151,9 @@ def required_approvals(branch: str) -> int:
     Determine how many approvals a pull request into the given branch needs.
 
     Reads the branch protection rules of the repository (exact rule names win over
-    glob patterns, as in Gitea). If they cannot be read, DEFAULT_REQUIRED_APPROVALS
-    is used. A pull request always needs at least one approval to be ready for merge.
+    glob patterns, as in Gitea). If they cannot be read (the endpoint needs repo admin
+    rights) or no rule matches, one approval is required. A pull request always needs at
+    least one approval to be ready for merge.
 
     :param branch: The target branch of the pull request.
     :returns: The number of required approvals.
@@ -164,8 +161,8 @@ def required_approvals(branch: str) -> int:
     try:
         rules: List[Dict[str, Any]] = api("GET", f"/repos/{REPO}/branch_protections") or []
     except HTTPError as error:
-        print(f"cannot read branch protections ({error.code}), using defaults")
-        return max(1, DEFAULT_REQUIRED_APPROVALS.get(branch, 1))
+        print(f"cannot read branch protections ({error.code}), requiring one approval")
+        return 1
     rules = sorted(rules, key=lambda rule: rule.get("priority") or 0)
     names: List[str] = [rule.get("rule_name") or rule.get("branch_name") or "" for rule in rules]
     for rule, name in zip(rules, names):
