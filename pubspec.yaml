@@ -14,7 +14,7 @@ dependencies:
   cupertino_icons: ^2.0.0
   cupertino_ui: ^1.1.8
   dotted_border: ^3.1.0
-  drift: ^2.35.4
+  drift: ^2.36.0
   drift_flutter: ^0.3.1
   file_picker: ^13.6.1
   flutter:
@@ -53,7 +53,7 @@ dev_dependencies:
   arb_utils: ^0.11.1
   build_runner: ^2.17.1
   dart_pubspec_licenses: ^3.2.0
-  drift_dev: ^2.35.3
+  drift_dev: ^2.36.0
   flutter_lints: ^6.0.0
   flutter_test:
     sdk: flutter
