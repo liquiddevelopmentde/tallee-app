@@ -81,7 +81,7 @@ class _PullDownMenuTileState extends State<PullDownMenuTile> {
             : context.talleeColors.boxColor,
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
         child: Row(
-          spacing: 10,
+          spacing: 15,
           children: [
             Expanded(
               child: Text(
