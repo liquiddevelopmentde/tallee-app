@@ -57,14 +57,22 @@ class _SettingsListTileState extends State<SettingsListTile> {
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      ColoredIconContainer(icon: widget.icon),
-                      const SizedBox(width: 16),
-                      Text(widget.title, style: const TextStyle(fontSize: 18)),
-                    ],
+                  Expanded(
+                    child: Row(
+                      children: [
+                        ColoredIconContainer(icon: widget.icon),
+                        const SizedBox(width: 16),
+                        Flexible(
+                          child: Text(
+                            overflow: TextOverflow.ellipsis,
+                            widget.title,
+                            style: const TextStyle(fontSize: 18),
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
+                  const SizedBox(width: 8),
                   Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
