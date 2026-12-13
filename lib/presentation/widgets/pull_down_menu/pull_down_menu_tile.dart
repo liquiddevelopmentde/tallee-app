@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:tallee/core/extensions/extensions.dart';
 import 'package:tallee/core/haptics.dart';
-import 'package:tallee/presentation/widgets/dropdown/pull_down_menu/pull_down_menu.dart';
+import 'package:tallee/presentation/widgets/pull_down_menu/pull_down_menu.dart';
 
 class PullDownMenuTile extends StatefulWidget {
   /// A single selectable row inside a [PullDownMenu].
@@ -81,7 +81,7 @@ class _PullDownMenuTileState extends State<PullDownMenuTile> {
             : context.talleeColors.boxColor,
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
         child: Row(
-          spacing: 10,
+          spacing: 15,
           children: [
             Expanded(
               child: Text(

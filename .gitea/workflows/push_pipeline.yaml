@@ -14,7 +14,7 @@ jobs:
   bump_build_number:
     name: "Bump build number"
     runs-on: ubuntu-latest
-    if: gitea.actor != 'actions'
+    if: gitea.actor != 'actions' && gitea.ref_name == 'development'
     env:
       BRANCH_NAME: ${{ gitea.ref_name }}
     steps:
@@ -37,7 +37,7 @@ jobs:
         run: |
           echo "Bumping ${{ steps.bump.outputs.old-version }} -> ${{ steps.bump.outputs.new-version }}"
           git config --global user.name "Gitea Actions [bot]"
-          git config --global user.email "actions@yannick-weigert.de"
+          git config --global user.email "actions@gelbeinhalb.com"
           git add pubspec.yaml
           git commit -m "Updated build number"
           git pull --rebase --autostash origin "$BRANCH_NAME"
@@ -69,7 +69,6 @@ jobs:
         uses: subosito/flutter-action@v2
         with:
           channel: stable
-          cache: "true"
 
       - name: Cache pub dependencies
         uses: actions/cache@v4
@@ -91,7 +90,7 @@ jobs:
         run: |
           if [ -n "$(git status --porcelain lib test)" ]; then
             git config --global user.name "Gitea Actions [bot]"
-            git config --global user.email "actions@yannick-weigert.de"
+            git config --global user.email "actions@gelbeinhalb.com"
             git add lib test
             git commit -m "Updated licenses"
             git pull --rebase --autostash origin "$BRANCH_NAME"
@@ -123,7 +122,6 @@ jobs:
         uses: subosito/flutter-action@v2
         with:
           channel: stable
-          cache: "true"
 
       - name: Cache pub dependencies
         uses: actions/cache@v4
@@ -172,7 +170,7 @@ jobs:
 
           if [ -n "$(git status --porcelain lib/l10n)" ]; then
             git config --global user.name "Gitea Actions [bot]"
-            git config --global user.email "actions@yannick-weigert.de"
+            git config --global user.email "actions@gelbeinhalb.com"
             git add lib/l10n
             git commit -m "Generated localizations"
             git pull --rebase --autostash origin "$BRANCH_NAME"
@@ -204,7 +202,6 @@ jobs:
         uses: subosito/flutter-action@v2
         with:
           channel: stable
-          cache: "true"
 
       - name: Cache pub dependencies
         uses: actions/cache@v4
@@ -269,7 +266,7 @@ jobs:
 
           if [ -n "$(git status --porcelain lib test pubspec.yaml pubspec.lock)" ]; then
             git config --global user.name "Gitea Actions [bot]"
-            git config --global user.email "actions@yannick-weigert.de"
+            git config --global user.email "actions@gelbeinhalb.com"
             git add lib test pubspec.yaml pubspec.lock
             git commit -m "Auto-format code"
             git pull --rebase --autostash origin "$BRANCH_NAME"
@@ -301,7 +298,6 @@ jobs:
         uses: subosito/flutter-action@v2
         with:
           channel: stable
-          cache: "true"
 
       - name: Cache pub dependencies
         uses: actions/cache@v4
@@ -365,7 +361,6 @@ jobs:
         uses: subosito/flutter-action@v2
         with:
           channel: stable
-          cache: "true"
 
       - name: Cache pub dependencies
         uses: actions/cache@v4
@@ -395,11 +390,11 @@ jobs:
 
       - name: Build APK
         run: |
-          flutter build apk --release
-          mv build/app/outputs/flutter-apk/app-release.apk build/app/outputs/flutter-apk/tallee-v${{ steps.get_version.outputs.version }}.apk
+          flutter build apk --release --flavor dev
+          mv build/app/outputs/flutter-apk/app-dev-release.apk build/app/outputs/flutter-apk/tallee-v${{ steps.get_version.outputs.version }}.apk
 
       - name: Upload APK artifact
-        uses: actions/upload-artifact@v3
+        uses: actions/upload-artifact@v4
         with:
           name: "tallee_android_v${{ steps.get_version.outputs.version }}"
           path: build/app/outputs/flutter-apk/tallee-v${{ steps.get_version.outputs.version }}.apk

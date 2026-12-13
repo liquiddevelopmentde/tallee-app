@@ -1,9 +1,9 @@
-import 'package:fuzzywuzzy/fuzzywuzzy.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:tallee/core/constants/constants.dart';
 import 'package:tallee/core/extensions/extensions.dart';
 import 'package:tallee/core/haptics.dart';
+import 'package:tallee/core/search_score.dart';
 import 'package:tallee/core/theme/app_colors.dart';
 import 'package:tallee/data/db/database.dart';
 import 'package:tallee/data/models/models.dart';
@@ -267,7 +267,7 @@ class _PlayerSelectionWidgetState extends State<PlayerSelectionWidget> {
         if (value.isEmpty) {
           updateSuggestedPlayers();
         } else {
-          final List<({Player player, int score})> scoredPlayers = [];
+          final List<({Player player, double score})> scoredPlayers = [];
 
           for (final player in allPlayers) {
             final bool isNotSelected =
@@ -275,7 +275,7 @@ class _PlayerSelectionWidgetState extends State<PlayerSelectionWidget> {
                 !selectedPlayers.any((p) => p.id == player.id);
 
             if (isNotSelected) {
-              final score = weightedRatio(player.name, value);
+              final score = searchScore(player.name, value);
               if (score >= FUZZY_SEARCH_THRESHOLD) {
                 scoredPlayers.add((player: player, score: score));
               }

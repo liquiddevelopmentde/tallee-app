@@ -23,7 +23,9 @@ from typing import Set
 from gitea_api import REPO
 from gitea_api import api
 from gitea_api import get_all
+from urllib.error import HTTPError
 
+import fnmatch
 import json
 import os
 import re
@@ -34,6 +36,10 @@ READY_FOR_MERGE: str = "Workflow/Ready for Merge"
 REVISION: str = "Workflow/Revision"
 MERGED: str = "Workflow/Merged"
 ABANDONED: str = "Workflow/Abandoned"
+
+# Fallback if the branch protection rules cannot be read (the endpoint needs repo admin
+# rights): required approvals per target branch.
+DEFAULT_REQUIRED_APPROVALS: Dict[str, int] = {"main": 2, "development": 1}
 
 LABEL_COLOR: str = "#0E8A16"
 WIP_PREFIX: re.Pattern = re.compile(r"^WIP:\s*", re.IGNORECASE)
@@ -144,25 +150,99 @@ def has_reviewers(pr: int, author: str) -> bool:
     )
 
 
-def has_valid_approval(pr: int, head_sha: str) -> bool:
+def required_approvals(branch: str) -> int:
     """
-    Check whether a pull request still has an approval for its current head commit.
+    Determine how many approvals a pull request into the given branch needs.
 
-    An approval counts only if it is neither dismissed nor stale and was given on
-    the current head commit, so a push after the approval invalidates it even if
-    Gitea has not dismissed the review yet.
+    Reads the branch protection rules of the repository (exact rule names win over
+    glob patterns, as in Gitea). If they cannot be read, DEFAULT_REQUIRED_APPROVALS
+    is used. A pull request always needs at least one approval to be ready for merge.
+
+    :param branch: The target branch of the pull request.
+    :returns: The number of required approvals.
+    """
+    try:
+        rules: List[Dict[str, Any]] = api("GET", f"/repos/{REPO}/branch_protections") or []
+    except HTTPError as error:
+        print(f"cannot read branch protections ({error.code}), using defaults")
+        return max(1, DEFAULT_REQUIRED_APPROVALS.get(branch, 1))
+    rules = sorted(rules, key=lambda rule: rule.get("priority") or 0)
+    names: List[str] = [rule.get("rule_name") or rule.get("branch_name") or "" for rule in rules]
+    for rule, name in zip(rules, names):
+        if name == branch:
+            return max(1, rule.get("required_approvals") or 0)
+    for rule, name in zip(rules, names):
+        if fnmatch.fnmatchcase(branch, name):
+            return max(1, rule.get("required_approvals") or 0)
+    return 1
+
+
+def latest_verdicts(pr: int, author: str) -> Dict[str, Dict[str, Any]]:
+    """
+    Collect the latest non-dismissed verdict (approval or change request) of every reviewer.
 
     :param pr: The pull request number.
-    :param head_sha: The SHA of the current head commit.
-    :returns: True if at least one valid approval remains.
+    :param author: The login of the pull request author, whose own reviews are ignored.
+    :returns: The latest verdict review per reviewer login.
     """
-    return any(
-        review.get("state") == "APPROVED"
-        and not review.get("dismissed")
+    verdicts: Dict[str, Dict[str, Any]] = {}
+    reviews: List[Dict[str, Any]] = get_all(f"/repos/{REPO}/pulls/{pr}/reviews")
+    for review in sorted(reviews, key=lambda r: r.get("id") or 0):
+        login: str = (review.get("user") or {}).get("login") or ""
+        if not login or login == author or review.get("dismissed"):
+            continue
+        if review.get("state") in ("APPROVED", "REQUEST_CHANGES"):
+            verdicts[login] = review
+    return verdicts
+
+
+def valid_approvals(pr: int, author: str, head_sha: str) -> int:
+    """
+    Count the reviewers whose latest verdict is a valid approval for the current head commit.
+
+    An approval counts only if it is official (the reviewer counts towards the required
+    approvals in Gitea), neither dismissed nor stale and was given on the current head
+    commit, so a push after the approval invalidates it even if Gitea has not dismissed
+    the review yet.
+
+    :param pr: The pull request number.
+    :param author: The login of the pull request author.
+    :param head_sha: The SHA of the current head commit.
+    :returns: The number of valid approvals.
+    """
+    return sum(
+        1
+        for review in latest_verdicts(pr, author).values()
+        if review.get("state") == "APPROVED"
+        and review.get("official", True)
         and not review.get("stale")
         and review.get("commit_id") == head_sha
-        for review in get_all(f"/repos/{REPO}/pulls/{pr}/reviews")
     )
+
+
+def has_change_requests(pr: int, author: str) -> bool:
+    """
+    Check whether any reviewer's latest verdict is still a change request.
+
+    :param pr: The pull request number.
+    :param author: The login of the pull request author.
+    :returns: True if changes are still requested.
+    """
+    return any(review.get("state") == "REQUEST_CHANGES" for review in latest_verdicts(pr, author).values())
+
+
+def is_ready_for_merge(pr: int, pull: Dict[str, Any]) -> bool:
+    """
+    Check whether a pull request has as many valid approvals as its target branch requires.
+
+    :param pr: The pull request number.
+    :param pull: The pull request object.
+    :returns: True if enough valid approvals exist.
+    """
+    needed: int = required_approvals(pull["base"]["ref"])
+    have: int = valid_approvals(pr, pull["user"]["login"], pull["head"]["sha"])
+    print(f"approvals: {have}/{needed}")
+    return have >= needed
 
 
 def target_label(event: str, action: str, payload: Dict[str, Any]) -> Optional[str]:
@@ -236,12 +316,18 @@ def main() -> None:
 
     target: Optional[str] = target_label(event, action, payload)
 
+    # An approval only makes the PR ready for merge once the target branch's required
+    # number of approvals is reached (e.g. two for "main"). Until then it stays in review,
+    # or in revision if another reviewer still requests changes.
+    if target == READY_FOR_MERGE and not is_ready_for_merge(pr, api("GET", f"/repos/{REPO}/pulls/{pr}")):
+        target = REVISION if has_change_requests(pr, pull["user"]["login"]) else READY_FOR_REVIEW
+
     # New commits after an approval: the approval no longer covers the code and Gitea
-    # removes the approving reviewer. Unless a valid approval for the new head remains,
+    # removes the approving reviewer. Unless enough valid approvals for the new head remain,
     # the PR goes back to "Ready for Review" if other reviewers are still requested,
     # otherwise to "In Progress".
     if event == "pull_request" and action in ("synchronize", "synchronized"):
-        if READY_FOR_MERGE in pr_labels(pr) and not has_valid_approval(pr, pull["head"]["sha"]):
+        if READY_FOR_MERGE in pr_labels(pr) and not is_ready_for_merge(pr, pull):
             target = READY_FOR_REVIEW if has_open_review_requests(pr) else IN_PROGRESS
 
     # A reviewer stepping out only sends the PR back to "In Progress" if nobody is left

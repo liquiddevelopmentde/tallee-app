@@ -1,4 +1,7 @@
+import 'dart:async';
+
 import 'package:drift/drift.dart';
+import 'package:sentry_flutter/sentry_flutter.dart';
 import 'package:tallee/core/enums.dart';
 import 'package:tallee/data/db/database.dart';
 import 'package:tallee/data/db/tables/statistic_scope_table.dart';
@@ -38,8 +41,16 @@ class StatisticScopeDao extends DatabaseAccessor<AppDatabase>
         entries,
         mode: InsertMode.insertOrReplace,
       );
-    }).then((_) => true).catchError((error) {
-      print('Error adding statistic scopes: $error');
+    }).then((_) => true).catchError((Object error, StackTrace stack) {
+      unawaited(
+        Sentry.captureException(
+          error,
+          stackTrace: stack,
+          withScope: (scope) {
+            scope.level = SentryLevel.error;
+          },
+        ),
+      );
       return false;
     });
   }

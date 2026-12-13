@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:pinput/pinput.dart';
@@ -28,6 +30,8 @@ class _EnterTokenComponentState extends State<EnterTokenComponent>
 
   bool? isTokenValid;
   bool? isMatchValid;
+  ApiButtonState buttonStatus = ApiButtonState.idle;
+  Timer? buttonStatusResetTimer;
   String errorMessage = '';
 
   @override
@@ -47,6 +51,7 @@ class _EnterTokenComponentState extends State<EnterTokenComponent>
 
   @override
   void dispose() {
+    buttonStatusResetTimer?.cancel();
     tokenInputFieldController.dispose();
     super.dispose();
   }
@@ -186,9 +191,10 @@ class _EnterTokenComponentState extends State<EnterTokenComponent>
         ApiActionAnimatedButton(
           text: loc.import_match,
           sizeRelativeToWidth: 0.9,
+          status: buttonStatus,
           onPressed: validateToken(tokenInputFieldController.text)
-              ? () async {
-                  await handleApiMatchRequest(tokenInputFieldController.text);
+              ? () {
+                  handleApiMatchRequest(tokenInputFieldController.text);
                 }
               : null,
         ),
@@ -206,33 +212,43 @@ class _EnterTokenComponentState extends State<EnterTokenComponent>
   }
 
   Future<void> handleApiMatchRequest(String token) async {
+    buttonStatusResetTimer?.cancel();
+    setState(() => buttonStatus = ApiButtonState.loading);
     final loc = AppLocalizations.of(context);
 
     try {
-      final response = await RemoteShareService().getMatchByToken(
-        tokenInputFieldController.text,
-      );
-      isTokenValid = true;
+      final response = await RemoteShareService().getMatchByToken(token);
 
-      // If an import error occured
-      if (!response.result.isSuccess && mounted) {
-        errorMessage = response.result.toLocalizedMatchImportString(context);
-      } else {
+      if (!mounted) return;
+
+      // If an import error occurred
+      if (!response.result.isSuccess) {
         setState(() {
-          isMatchValid = true;
-          match = response.match!;
+          isTokenValid = true;
+          isMatchValid = false;
+          errorMessage = response.result.toLocalizedMatchImportString(context);
         });
-        if (mounted) {
-          Navigator.of(context).push(
-            adaptivePageRoute(
-              settings: const RouteSettings(name: RouteNames.previewMatchView),
-              builder: (_) => PreviewMatchView(match: match),
-              fullscreenDialog: true,
-            ),
-          );
-        }
+        setButtonStatus(ApiButtonState.error);
+        return;
       }
+
+      setState(() {
+        isTokenValid = true;
+        isMatchValid = true;
+        match = response.match!;
+      });
+      setButtonStatus(ApiButtonState.success);
+
+      Navigator.of(context).push(
+        adaptivePageRoute(
+          settings: const RouteSettings(name: RouteNames.previewMatchView),
+          builder: (_) => PreviewMatchView(match: match),
+          fullscreenDialog: true,
+        ),
+      );
     } catch (error) {
+      if (!mounted) return;
+
       if (error is NetworkException) {
         errorMessage = loc.network_error;
         setState(() => isMatchValid = false);
@@ -254,8 +270,18 @@ class _EnterTokenComponentState extends State<EnterTokenComponent>
         setState(() => isMatchValid = false);
       }
 
-      rethrow; // redirect error to button
+      setButtonStatus(ApiButtonState.error);
     }
+  }
+
+  void setButtonStatus(ApiButtonState resultStatus) {
+    buttonStatusResetTimer?.cancel();
+    setState(() => buttonStatus = resultStatus);
+    buttonStatusResetTimer = Timer(const Duration(seconds: 2), () {
+      if (mounted) {
+        setState(() => buttonStatus = ApiButtonState.idle);
+      }
+    });
   }
 
   bool validateToken(String? token) =>

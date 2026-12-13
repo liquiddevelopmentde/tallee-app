@@ -187,7 +187,7 @@ class _CustomDatePickerState extends State<CustomDatePicker> {
   void onDayTapped(DateTime date) {
     if (isDateDisabled(date)) return;
 
-    HapticFeedback.lightImpact();
+    HapticFeedback.selectionClick();
 
     setState(() {
       if (widget.selectionMode == DatePickerSelectionMode.single) {
@@ -236,7 +236,6 @@ class _CustomDatePickerState extends State<CustomDatePicker> {
 
   void handleSubmit() {
     if (!isSubmitEnabled) return;
-    HapticFeedback.lightImpact();
     if (widget.selectionMode == DatePickerSelectionMode.single) {
       widget.onDateSelected?.call(selectedDate!);
     } else {
@@ -301,10 +300,7 @@ class _CustomDatePickerState extends State<CustomDatePicker> {
           const SizedBox(height: 12),
           DatePickerActionButtons(
             isSubmitEnabled: isSubmitEnabled,
-            onCancel: () {
-              HapticFeedback.lightImpact();
-              widget.onCancel?.call();
-            },
+            onCancel: widget.onCancel,
             onSubmit: handleSubmit,
           ),
         ],
@@ -313,7 +309,7 @@ class _CustomDatePickerState extends State<CustomDatePicker> {
   }
 
   void toggleYearPicker() {
-    HapticFeedback.lightImpact();
+    HapticFeedback.selectionClick();
     setState(() {
       isYearPickerOpen = !isYearPickerOpen;
     });

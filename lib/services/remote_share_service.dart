@@ -170,19 +170,13 @@ class RemoteShareService {
         match: Match.fromJson(decoded),
         filePath: filePath,
       );
-    } on FormatException catch (e, stack) {
-      print('[parseAndValidateMatch] FormatException');
-      print('[parseAndValidateMatch] $e');
-      print(stack);
+    } on FormatException {
       return (
         result: ImportResult.formatException,
         match: null,
         filePath: filePath,
       );
     } catch (e, stack) {
-      print('[parseAndValidateMatch] Exception');
-      print('[parseAndValidateMatch] $e');
-      print(stack);
       unawaited(
         Sentry.captureException(
           e,
@@ -218,9 +212,16 @@ class RemoteShareService {
       final jsonString = await file.readAsString();
       return await parseAndValidateMatch(jsonString, filePath);
     } on Exception catch (e, stack) {
-      print('[loadMatchFromFile] Exception reading file');
-      print('[loadMatchFromFile] $e');
-      print(stack);
+      unawaited(
+        Sentry.captureException(
+          e,
+          stackTrace: stack,
+          hint: Hint.withMap({'skipSnackBar': true}),
+          withScope: (scope) {
+            scope.level = SentryLevel.error;
+          },
+        ),
+      );
       return (
         result: ImportResult.fileReadError,
         match: null,
