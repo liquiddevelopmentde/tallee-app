@@ -776,7 +776,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get onboarding_rulesets_desc =>
-      'Create custom games and pick the ruleset that fits: highest score, lives, placement, and more.';
+      'Create custom games and pick the ruleset that fits: highest score, lives, placement and more.';
 
   @override
   String get onboarding_rulesets_title => 'Flexible Rulesets';
@@ -790,7 +790,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get onboarding_welcome_desc =>
-      'Your companion for game nights. Record matches, track winners, and manage your play history.';
+      'Your companion for game nights. Record matches, track winners and manage your play history.';
 
   @override
   String get onboarding_welcome_title => 'Welcome to Tallee';
