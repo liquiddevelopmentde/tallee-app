@@ -157,6 +157,13 @@ class AppLocalizationsDe extends AppLocalizations {
   String get continue_ => 'Weiter';
 
   @override
+  String get contribute => 'Mitwirken';
+
+  @override
+  String get contribute_description =>
+      'Tallee ist ein Open Source Projekt. Melde Bugs, schlage Features vor oder trage Code bei!';
+
+  @override
   String get copy_code => 'Code kopieren';
 
   @override
@@ -411,6 +418,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get favourites => 'Favoriten';
+
+  @override
+  String get feedback_and_contribution => 'Mitgestalten';
 
   @override
   String get feedback_hint => 'Deine Nachricht oder Kritik';
