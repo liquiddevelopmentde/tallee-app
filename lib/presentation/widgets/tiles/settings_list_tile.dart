@@ -64,8 +64,9 @@ class _SettingsListTileState extends State<SettingsListTile> {
                         const SizedBox(width: 16),
                         Flexible(
                           child: Text(
-                            overflow: TextOverflow.ellipsis,
                             widget.title,
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
                             style: const TextStyle(fontSize: 18),
                           ),
                         ),
