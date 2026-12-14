@@ -47,7 +47,7 @@
   "contact_us_through_mail": "Feel free to contact us via email directly so we can solve your problem!",
   "continue_": "Continue",
   "contribute": "Contribute",
-  "contribute_description": "Tallee is an open source project. Report bugs, suggest features or contribute code!",
+  "contribute_description": "Tallee is developed openly. Click here to go to the repository to report bugs, suggest features or contribute code yourself.",
   "copy_code": "Copy Code",
   "could_not_add_player": "Could not add player {playerName}",
   "@could_not_add_player": {

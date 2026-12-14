@@ -380,7 +380,7 @@ abstract class AppLocalizations {
   /// No description provided for @contribute_description.
   ///
   /// In en, this message translates to:
-  /// **'Tallee is an open source project. Report bugs, suggest features or contribute code!'**
+  /// **'Tallee is developed openly. Click here to go to the repository to report bugs, suggest features or contribute code yourself.'**
   String get contribute_description;
 
   /// No description provided for @copy_code.

@@ -161,7 +161,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get contribute_description =>
-      'Tallee ist ein Open Source Projekt. Melde Bugs, schlage Features vor oder trage Code bei!';
+      'Tallee wird offen entwickelt. Hier kommst du zum Repository um Bugs zu melden, Features vorzuschlagen oder selber Code beizutragen.';
 
   @override
   String get copy_code => 'Code kopieren';
