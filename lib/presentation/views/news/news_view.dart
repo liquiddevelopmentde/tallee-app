@@ -92,7 +92,6 @@ class NewsView extends StatelessWidget {
               ),
             ),
             SafeArea(
-              top: false,
               child: BottomAnimatedButton(
                 buttonConstraints: BoxConstraints(
                   minHeight: 50,
