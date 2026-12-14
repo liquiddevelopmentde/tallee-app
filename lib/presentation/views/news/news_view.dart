@@ -94,7 +94,10 @@ class NewsView extends StatelessWidget {
             SafeArea(
               top: false,
               child: BottomAnimatedButton(
-                buttonConstraints: const BoxConstraints(minWidth: 390),
+                buttonConstraints: BoxConstraints(
+                  minHeight: 50,
+                  minWidth: MediaQuery.sizeOf(context).width * 0.85,
+                ),
                 text: loc.continue_,
                 onPressed: () =>
                     Navigator.of(context, rootNavigator: true).pop(),
