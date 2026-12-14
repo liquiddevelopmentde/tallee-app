@@ -84,6 +84,9 @@ class NewsView extends StatelessWidget {
                         ],
                       ),
                     ),
+
+                    // Additional space at the end
+                    const SizedBox.shrink(),
                   ],
                 ),
               ),
