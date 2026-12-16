@@ -1478,7 +1478,7 @@ abstract class AppLocalizations {
   /// No description provided for @onboarding_rulesets_desc.
   ///
   /// In en, this message translates to:
-  /// **'Create custom games and pick the ruleset that fits: highest score, lives, placement, and more.'**
+  /// **'Create custom games and pick the ruleset that fits: highest score, lives, placement and more.'**
   String get onboarding_rulesets_desc;
 
   /// No description provided for @onboarding_rulesets_title.
@@ -1502,7 +1502,7 @@ abstract class AppLocalizations {
   /// No description provided for @onboarding_welcome_desc.
   ///
   /// In en, this message translates to:
-  /// **'Your companion for game nights. Record matches, track winners, and manage your play history.'**
+  /// **'Your companion for game nights. Record matches, track winners and manage your play history.'**
   String get onboarding_welcome_desc;
 
   /// No description provided for @onboarding_welcome_title.
