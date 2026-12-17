@@ -25,6 +25,8 @@ import 'package:tallee/presentation/widgets/empty_message.dart';
 import 'package:tallee/presentation/widgets/tiles/info_tile/statistics_tile.dart';
 import 'package:tallee/services/shared_preferences_service.dart';
 
+// test
+
 class StatisticsView extends StatefulWidget {
   /// A view that displays player statistics
   const StatisticsView({super.key});
