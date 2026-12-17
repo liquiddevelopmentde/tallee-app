@@ -103,30 +103,6 @@ class _SettingsViewState extends State<SettingsView> {
                     onPressed: () => showThemeModeSheet(loc),
                   ),
 
-                  // Send feedback tile
-                  SettingsListTile(
-                    title: loc.send_feedback,
-                    icon: Icons.chat_bubble_outline_rounded,
-                    suffixWidget: const Icon(Icons.arrow_forward_ios, size: 16),
-                    onPressed: () async {
-                      final result = await Navigator.push<bool>(
-                        context,
-                        adaptivePageRoute(
-                          settings: const RouteSettings(
-                            name: RouteNames.feedbackFormView,
-                          ),
-                          fullscreenDialog: true,
-                          builder: (context) => const FeedbackFormView(),
-                        ),
-                      );
-                      if (result == true && scaffoldMessengerContext.mounted) {
-                        scaffoldMessengerContext.showSnackBar(
-                          message: loc.thank_you_for_feedback,
-                        );
-                      }
-                    },
-                  ),
-
                   // Online sharing tile
                   SettingsListTile(
                     title: loc.online_sharing_title,
@@ -169,6 +145,59 @@ class _SettingsViewState extends State<SettingsView> {
                         ),
                       );
                     },
+                  ),
+
+                  // Feedback & contribution heading
+                  Padding(
+                    padding: const EdgeInsets.only(
+                      left: 16,
+                      top: 10,
+                      bottom: 10,
+                    ),
+                    child: Text(
+                      textAlign: TextAlign.start,
+                      loc.feedback_and_contribution,
+                      style: const TextStyle(
+                        fontSize: 22,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                  ),
+
+                  // Send feedback tile
+                  SettingsListTile(
+                    title: loc.send_feedback,
+                    icon: Icons.chat_bubble_outline_rounded,
+                    suffixWidget: const Icon(Icons.arrow_forward_ios, size: 16),
+                    onPressed: () async {
+                      final result = await Navigator.push<bool>(
+                        context,
+                        adaptivePageRoute(
+                          settings: const RouteSettings(
+                            name: RouteNames.feedbackFormView,
+                          ),
+                          fullscreenDialog: true,
+                          builder: (context) => const FeedbackFormView(),
+                        ),
+                      );
+                      if (result == true && scaffoldMessengerContext.mounted) {
+                        scaffoldMessengerContext.showSnackBar(
+                          message: loc.thank_you_for_feedback,
+                        );
+                      }
+                    },
+                  ),
+
+                  // Contribute tile
+                  SettingsListTile(
+                    title: loc.contribute,
+                    icon: Icons.code_rounded,
+                    description: loc.contribute_description,
+                    suffixWidget: const Icon(Icons.arrow_forward_ios, size: 16),
+                    onPressed: () async => await launchUrl(
+                      Uri.parse(TALLEE_GITHUB_REPO_URL),
+                      mode: LaunchMode.externalApplication,
+                    ),
                   ),
 
                   // Legal heading

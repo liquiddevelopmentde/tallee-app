@@ -152,6 +152,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get continue_ => 'Continue';
 
   @override
+  String get contribute => 'Contribute';
+
+  @override
+  String get contribute_description =>
+      'Tallee is developed openly. Click here to go to the repository to report bugs, suggest features or contribute code yourself.';
+
+  @override
   String get copy_code => 'Copy Code';
 
   @override
@@ -403,6 +410,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get favourites => 'Favourites';
+
+  @override
+  String get feedback_and_contribution => 'Shape Tallee';
 
   @override
   String get feedback_hint => 'Your message or feedback';

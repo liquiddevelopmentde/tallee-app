@@ -157,6 +157,13 @@ class AppLocalizationsDe extends AppLocalizations {
   String get continue_ => 'Weiter';
 
   @override
+  String get contribute => 'Mitwirken';
+
+  @override
+  String get contribute_description =>
+      'Tallee wird offen entwickelt. Hier kommst du zum Repository um Bugs zu melden, Features vorzuschlagen oder selber Code beizutragen.';
+
+  @override
   String get copy_code => 'Code kopieren';
 
   @override
@@ -411,6 +418,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get favourites => 'Favoriten';
+
+  @override
+  String get feedback_and_contribution => 'Mitgestalten';
 
   @override
   String get feedback_hint => 'Deine Nachricht oder Kritik';

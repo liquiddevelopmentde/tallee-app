@@ -371,6 +371,18 @@ abstract class AppLocalizations {
   /// **'Continue'**
   String get continue_;
 
+  /// No description provided for @contribute.
+  ///
+  /// In en, this message translates to:
+  /// **'Contribute'**
+  String get contribute;
+
+  /// No description provided for @contribute_description.
+  ///
+  /// In en, this message translates to:
+  /// **'Tallee is developed openly. Click here to go to the repository to report bugs, suggest features or contribute code yourself.'**
+  String get contribute_description;
+
   /// No description provided for @copy_code.
   ///
   /// In en, this message translates to:
@@ -790,6 +802,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Favourites'**
   String get favourites;
+
+  /// No description provided for @feedback_and_contribution.
+  ///
+  /// In en, this message translates to:
+  /// **'Shape Tallee'**
+  String get feedback_and_contribution;
 
   /// No description provided for @feedback_hint.
   ///
