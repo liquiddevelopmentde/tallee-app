@@ -13,10 +13,10 @@ class PlayerCheckboxTile extends StatelessWidget {
   /// - [onCheckboxChanged]: The callback invoked with the new value whenever
   ///   the checkbox is tapped.
   /// - [onLongPress]: An optional callback invoked when the tile is long
-  ///   pressed, e.g. to pair players.
-  /// - [highlighted]: Whether the tile is highlighted, e.g. while it is
+  ///   pressed, used. to pair players.
+  /// - [highlighted]: Whether the tile is highlighted, used while it is
   ///   selected for pairing.
-  /// - [showLinkIcon]: Whether a link icon should be shown, e.g. while
+  /// - [showLinkIcon]: Whether a link icon should be shown, used while
   ///   pairing mode is active.
   const PlayerCheckboxTile({
     super.key,
