@@ -86,14 +86,13 @@ class _PlayerSelectionWidgetState extends State<PlayerSelectionWidget> {
 
   List<Player> suggestedPlayers = [];
 
-  // --- Single Selection State ---
+  /// Single Selection
   Player? selectedPlayer;
 
-  // --- Multiple Selection State ---
+  /// Multiple Selection
   List<Team> selectedUnits = [];
 
-  /// Ids of the units displayed above the alphabetical list. Units are added
-  /// here after [PLAYER_REORDER_DELAY] or right away, e.g. after pairing.
+  /// Ids of the units displayed above the alphabetical list.
   final List<String> movedToTopUnitIds = [];
 
   List<Player> get selectedPlayers =>
@@ -109,14 +108,11 @@ class _PlayerSelectionWidgetState extends State<PlayerSelectionWidget> {
   /// Whether the add player tile is shown below the player list.
   bool get showsAddPlayerTile => searchBarController.text.trim().isNotEmpty;
 
-  /// Approximate height of a player list item including its bottom spacing.
-  /// Used to animate players that move to or from the top of the list.
+  /// Approximate height of a player list item
   static const double _listItemExtent = 55;
 
   static const String _addPlayerTileKey = 'add-player-tile';
 
-  // Every skeleton entry needs its own player id, otherwise the list rows would
-  // share keys while the player list is loading.
   late final List<Player> skeletonData = List.generate(
     widget.mode == SelectionMode.single ? 5 : 7,
     (_) => Player(name: 'Player 0'),
@@ -236,8 +232,6 @@ class _PlayerSelectionWidgetState extends State<PlayerSelectionWidget> {
   );
 
   Widget buildSelectionArea(AppLocalizations loc) {
-    // Show the add player tile above the "no results" message so a player can
-    // still be created while searching.
     if (suggestedPlayers.isEmpty && showsAddPlayerTile) {
       return Column(
         children: [
@@ -256,7 +250,6 @@ class _PlayerSelectionWidgetState extends State<PlayerSelectionWidget> {
     );
   }
 
-  /// Builds the amount of selected players and the deselect all action.
   Widget buildSelectionHeader(AppLocalizations loc) => Padding(
     padding: const EdgeInsets.only(bottom: 10),
     child: Row(
@@ -285,7 +278,6 @@ class _PlayerSelectionWidgetState extends State<PlayerSelectionWidget> {
     ),
   );
 
-  /// Applies the search bar [value] to suggested players
   void applySearchValue(String value) {
     if (value.isEmpty) {
       setState(updateSuggestedPlayers);
@@ -307,7 +299,6 @@ class _PlayerSelectionWidgetState extends State<PlayerSelectionWidget> {
     );
   }
 
-  /// Builds the hint shown while players are being paired.
   Widget buildPairingHint(AppLocalizations loc) => AnimatedSize(
     duration: const Duration(milliseconds: 250),
     curve: Curves.easeInOutCubicEmphasized,
@@ -445,7 +436,6 @@ class _PlayerSelectionWidgetState extends State<PlayerSelectionWidget> {
     );
   }
 
-  /// The add player tile shown while a player name is entered in the search.
   Widget buildAddPlayerTile() => Padding(
     key: const ValueKey(_addPlayerTileKey),
     padding: const EdgeInsets.only(bottom: 10),
@@ -462,9 +452,7 @@ class _PlayerSelectionWidgetState extends State<PlayerSelectionWidget> {
   String rowKeyFor(Team unit) =>
       unit.members.length > 1 ? unit.id : 'single-${unit.members.first.id}';
 
-  /// All units of the current list. Pairs replace their members and every
-  /// player that is not part of a pair is shown as a single unit. Units that
-  /// were moved to the top are shown above the alphabetical list.
+  /// All units of the current list.
   List<({Team unit, bool isSelected})> get selectionRows {
     final rows = <({Team unit, bool isSelected})>[];
     final shownPairIds = <String>{};
@@ -558,7 +546,6 @@ class _PlayerSelectionWidgetState extends State<PlayerSelectionWidget> {
       ..insert(0, unitId);
   }
 
-  /// Removes ids of units that are no longer selected from the top area.
   void pruneMovedToTopIds() {
     final selectedUnitIds = selectedUnits.map((unit) => unit.id).toSet();
     movedToTopUnitIds.removeWhere((id) => !selectedUnitIds.contains(id));
@@ -570,9 +557,6 @@ class _PlayerSelectionWidgetState extends State<PlayerSelectionWidget> {
       ..addAll(selectedUnits.map((unit) => unit.id));
   }
 
-  /// Handles a tap on a tile. Tapping a pair unmerges it, tapping a selected
-  /// player while pairing pairs it with the pairing selection and tapping any
-  /// other player toggles its selection.
   void onUnitTap(Team unit) {
     if (unit.members.length > 1) {
       unmergeUnit(unit);
@@ -592,7 +576,6 @@ class _PlayerSelectionWidgetState extends State<PlayerSelectionWidget> {
     togglePlayerSelection(player);
   }
 
-  /// Handles a tap on the checkbox of a tile.
   void onUnitCheckedChanged(Team unit, bool value) {
     if (!value) {
       deselectUnit(unit);
@@ -603,8 +586,7 @@ class _PlayerSelectionWidgetState extends State<PlayerSelectionWidget> {
     selectPlayer(unit.members.first);
   }
 
-  /// Handles a long press on a tile. Long pressing a pair unmerges it, long
-  /// pressing a player starts or cancels pairing.
+
   void onUnitLongPressed(Team unit) {
     if (unit.members.length > 1) {
       unmergeUnit(unit);
@@ -622,7 +604,6 @@ class _PlayerSelectionWidgetState extends State<PlayerSelectionWidget> {
     }
   }
 
-  /// Selects [player] and merges it with the current pairing selection.
   void selectPlayer(Player player) {
     if (selectedUnitFor(player) != null) return;
 
@@ -642,7 +623,6 @@ class _PlayerSelectionWidgetState extends State<PlayerSelectionWidget> {
     moveUnitToTopAfterDelay(unit.id);
   }
 
-  /// Deselects [unit]. Deselecting a pair removes both of its members.
   void deselectUnit(Team unit) {
     Haptics.selectionClick();
     setState(() {
@@ -654,7 +634,6 @@ class _PlayerSelectionWidgetState extends State<PlayerSelectionWidget> {
     widget.onMultipleChanged?.call(selectedPlayers, selectedUnits);
   }
 
-  /// Deselects all players and offers to undo this action.
   void deselectAll() {
     if (selectedUnits.isEmpty) return;
 
@@ -677,7 +656,6 @@ class _PlayerSelectionWidgetState extends State<PlayerSelectionWidget> {
     );
   }
 
-  /// Restores a selection that was cleared by [deselectAll].
   void restoreSelection(List<Team> units, List<String> movedToTopIds) {
     if (!mounted) return;
 
@@ -692,7 +670,6 @@ class _PlayerSelectionWidgetState extends State<PlayerSelectionWidget> {
     widget.onMultipleChanged?.call(selectedPlayers, selectedUnits);
   }
 
-  /// Resets the pairing mode
   void resetPairing() {
     setState(pairingSelection.clear);
   }
@@ -983,8 +960,7 @@ class _AnimatedReorderItemState extends State<_AnimatedReorderItem>
     if (widget.animate &&
         oldWidget.animate &&
         oldWidget.index != widget.index) {
-      // Continue from the current visual position if the item is moved again
-      // before the previous animation finished.
+      // Continue from the current visual position if moved before previous animation finished
       final remainingOffset = _startOffset * (1 - _animation.value);
       final renderBox = context.findRenderObject();
       final itemExtent = renderBox is RenderBox && renderBox.hasSize
@@ -1007,8 +983,7 @@ class _AnimatedReorderItemState extends State<_AnimatedReorderItem>
     animation: _animation,
     builder: (context, child) => Transform.translate(
       offset: Offset(0, _startOffset * (1 - _animation.value)),
-      // Hit tests stay at the slot the item is animating to, so a tap while
-      // rows are sliding can never hit a tile that is only painted on top.
+      // prevent tap on moving tile
       transformHitTests: false,
       child: child,
     ),
