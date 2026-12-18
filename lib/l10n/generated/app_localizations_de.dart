@@ -87,7 +87,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get choose_group => 'Gruppe wählen';
 
   @override
-  String get choose_match_file => 'Spiel-Datei auswählen';
+  String get choose_match_file => 'Spieldatei auswählen';
 
   @override
   String get choose_other_file => 'Bitte wähle eine andere Datei aus.';
@@ -435,7 +435,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get file_share_instruction =>
-      'Teile Spiel-Daten manuell in einer Datei für eine vollständig lokale Übertragung.';
+      'Teile Spieldaten manuell in einer Datei für eine vollständig lokale Übertragung.';
 
   @override
   String get filter => 'Filter';
@@ -516,7 +516,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get import_file_instruction =>
-      'Wähle eine Spiel-Datei (.tallee), die aus einer anderen Tallee-App exportiert wurde, um die Daten zu importieren.';
+      'Wähle eine Spieldatei (.tallee), die aus einer anderen Tallee-App exportiert wurde, um die Daten zu importieren.';
 
   @override
   String get import_match => 'Spiel importieren';
@@ -904,7 +904,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get qr_code_parsing_error =>
-      'Der gescannte Code enthält keine gültigen Spiel-Daten.';
+      'Der gescannte Code enthält keine gültigen Spieldaten.';
 
   @override
   String get random_color => 'Zufällige Farbe';
@@ -1044,7 +1044,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String share_match_text(String code) {
-    return 'Hier sind die Spiel-Daten für unser Spiel! Gib den Code $code in Tallee ein.';
+    return 'Hier sind die Spieldaten für unser Spiel! Gib den Code $code in Tallee ein.';
   }
 
   @override
