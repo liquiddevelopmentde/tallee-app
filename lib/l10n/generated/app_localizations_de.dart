@@ -375,7 +375,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get error_editing_player =>
-      'Fehler beim Bearbeiten des Spieler:in-Profils, bitte erneut versuchen';
+      'Fehler beim Bearbeiten des/der Spieler:in, bitte erneut versuchen';
 
   @override
   String error_loading_match(String error) {

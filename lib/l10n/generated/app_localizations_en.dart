@@ -219,7 +219,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get data_transfer_description =>
-      'Export and import all your matches, players, groups, game templates and statistics into a file. This serves as a backup or to transfer data to a new device. To share your matches with friends, open a match and select \"Share\".';
+      'Export and import all your matches, players, groups, games and statistics into a file. This serves as a backup or to transfer data to a new device. To share your matches with friends, open a match and select \"Share\".';
 
   @override
   String days_ago(Object count) {
@@ -255,7 +255,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get delete_group_warning_details =>
-      'This action cannot be undone. The group will be removed from all games, but members will remain assigned to the game.';
+      'This action cannot be undone. The group will be removed from all matches, but members will remain assigned to those matches.';
 
   @override
   String get delete_match => 'Delete Match';
@@ -449,7 +449,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get game_filter_description =>
-      'All statistics will be displayed that relate to one of the selected game templates.';
+      'All statistics will be displayed that relate to one of the selected games.';
 
   @override
   String get game_name => 'Game Name';
@@ -794,7 +794,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get onboarding_statistics_desc =>
-      'Get insights into your games with custom statistics scoped to your needs.';
+      'Get insights into your matches with custom statistics scoped to your needs.';
 
   @override
   String get onboarding_statistics_title => 'Game Statistics';
@@ -966,7 +966,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get select_a_scope_description =>
-      'Select the groups or game templates to limit your statistic to.';
+      'Select the groups or games to limit your statistic to.';
 
   @override
   String get select_a_theme_description => 'Select the app\'s displayed theme.';
@@ -1069,7 +1069,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get showcase_game_view_create =>
-      'Tap the button below to create a new game template.';
+      'Tap the button below to create a new game.';
 
   @override
   String get showcase_match_view_create =>

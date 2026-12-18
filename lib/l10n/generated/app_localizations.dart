@@ -500,7 +500,7 @@ abstract class AppLocalizations {
   /// No description provided for @data_transfer_description.
   ///
   /// In en, this message translates to:
-  /// **'Export and import all your matches, players, groups, game templates and statistics into a file. This serves as a backup or to transfer data to a new device. To share your matches with friends, open a match and select \"Share\".'**
+  /// **'Export and import all your matches, players, groups, games and statistics into a file. This serves as a backup or to transfer data to a new device. To share your matches with friends, open a match and select \"Share\".'**
   String get data_transfer_description;
 
   /// No description provided for @days_ago.
@@ -548,7 +548,7 @@ abstract class AppLocalizations {
   /// No description provided for @delete_group_warning_details.
   ///
   /// In en, this message translates to:
-  /// **'This action cannot be undone. The group will be removed from all games, but members will remain assigned to the game.'**
+  /// **'This action cannot be undone. The group will be removed from all matches, but members will remain assigned to those matches.'**
   String get delete_group_warning_details;
 
   /// No description provided for @delete_match.
@@ -872,7 +872,7 @@ abstract class AppLocalizations {
   /// No description provided for @game_filter_description.
   ///
   /// In en, this message translates to:
-  /// **'All statistics will be displayed that relate to one of the selected game templates.'**
+  /// **'All statistics will be displayed that relate to one of the selected games.'**
   String get game_filter_description;
 
   /// No description provided for @game_name.
@@ -1484,7 +1484,7 @@ abstract class AppLocalizations {
   /// No description provided for @onboarding_statistics_desc.
   ///
   /// In en, this message translates to:
-  /// **'Get insights into your games with custom statistics scoped to your needs.'**
+  /// **'Get insights into your matches with custom statistics scoped to your needs.'**
   String get onboarding_statistics_desc;
 
   /// No description provided for @onboarding_statistics_title.
@@ -1778,7 +1778,7 @@ abstract class AppLocalizations {
   /// No description provided for @select_a_scope_description.
   ///
   /// In en, this message translates to:
-  /// **'Select the groups or game templates to limit your statistic to.'**
+  /// **'Select the groups or games to limit your statistic to.'**
   String get select_a_scope_description;
 
   /// No description provided for @select_a_theme_description.
@@ -1958,7 +1958,7 @@ abstract class AppLocalizations {
   /// No description provided for @showcase_game_view_create.
   ///
   /// In en, this message translates to:
-  /// **'Tap the button below to create a new game template.'**
+  /// **'Tap the button below to create a new game.'**
   String get showcase_game_view_create;
 
   /// No description provided for @showcase_match_view_create.
