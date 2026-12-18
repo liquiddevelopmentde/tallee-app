@@ -447,7 +447,7 @@ class _PlayerSelectionWidgetState extends State<PlayerSelectionWidget> {
   );
 
   String rowKeyFor(Team unit) =>
-      unit.members.length > 1 ? unit.id : unit.members.first.id};
+      unit.members.length > 1 ? unit.id : unit.members.first.id;
 
   /// The rows currently displayed in the player list
   List<({Team unit, bool isSelected})> get displayedRows {
