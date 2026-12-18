@@ -98,13 +98,13 @@ abstract class AppLocalizations {
   /// No description provided for @active_matches.
   ///
   /// In en, this message translates to:
-  /// **'Active Matches'**
+  /// **'Active matches'**
   String get active_matches;
 
   /// No description provided for @add_team.
   ///
   /// In en, this message translates to:
-  /// **'Add Team'**
+  /// **'Add team'**
   String get add_team;
 
   /// No description provided for @add_to_favourites.
@@ -158,19 +158,19 @@ abstract class AppLocalizations {
   /// No description provided for @associate_game.
   ///
   /// In en, this message translates to:
-  /// **'Associate Game'**
+  /// **'Associate game'**
   String get associate_game;
 
   /// No description provided for @associate_group.
   ///
   /// In en, this message translates to:
-  /// **'Associate Group'**
+  /// **'Associate group'**
   String get associate_group;
 
   /// No description provided for @associate_players.
   ///
   /// In en, this message translates to:
-  /// **'Associate Players'**
+  /// **'Associate players'**
   String get associate_players;
 
   /// No description provided for @average_score.
@@ -182,7 +182,7 @@ abstract class AppLocalizations {
   /// No description provided for @best_player.
   ///
   /// In en, this message translates to:
-  /// **'Best Player'**
+  /// **'Best player'**
   String get best_player;
 
   /// No description provided for @best_score.
@@ -230,19 +230,19 @@ abstract class AppLocalizations {
   /// No description provided for @choose_game.
   ///
   /// In en, this message translates to:
-  /// **'Choose Game'**
+  /// **'Choose game'**
   String get choose_game;
 
   /// No description provided for @choose_group.
   ///
   /// In en, this message translates to:
-  /// **'Choose Group'**
+  /// **'Choose group'**
   String get choose_group;
 
   /// No description provided for @choose_match_file.
   ///
   /// In en, this message translates to:
-  /// **'Choose Match File'**
+  /// **'Choose match file'**
   String get choose_match_file;
 
   /// No description provided for @choose_other_file.
@@ -260,19 +260,19 @@ abstract class AppLocalizations {
   /// No description provided for @choose_scopes.
   ///
   /// In en, this message translates to:
-  /// **'Choose Scopes'**
+  /// **'Choose scopes'**
   String get choose_scopes;
 
   /// No description provided for @choose_timeframes.
   ///
   /// In en, this message translates to:
-  /// **'Choose Timeframes'**
+  /// **'Choose timeframes'**
   String get choose_timeframes;
 
   /// No description provided for @choose_types.
   ///
   /// In en, this message translates to:
-  /// **'Choose Types'**
+  /// **'Choose types'**
   String get choose_types;
 
   /// No description provided for @choose_where_to_save.
@@ -386,7 +386,7 @@ abstract class AppLocalizations {
   /// No description provided for @copy_code.
   ///
   /// In en, this message translates to:
-  /// **'Copy Code'**
+  /// **'Copy code'**
   String get copy_code;
 
   /// No description provided for @could_not_add_player.
@@ -404,19 +404,19 @@ abstract class AppLocalizations {
   /// No description provided for @create_game.
   ///
   /// In en, this message translates to:
-  /// **'Create Game'**
+  /// **'Create game'**
   String get create_game;
 
   /// No description provided for @create_group.
   ///
   /// In en, this message translates to:
-  /// **'Create Group'**
+  /// **'Create group'**
   String get create_group;
 
   /// No description provided for @create_match.
   ///
   /// In en, this message translates to:
-  /// **'Create Match'**
+  /// **'Create match'**
   String get create_match;
 
   /// No description provided for @create_new_group.
@@ -464,13 +464,13 @@ abstract class AppLocalizations {
   /// No description provided for @danger_zone.
   ///
   /// In en, this message translates to:
-  /// **'Danger Zone'**
+  /// **'Danger zone'**
   String get danger_zone;
 
   /// No description provided for @data_backup.
   ///
   /// In en, this message translates to:
-  /// **'Data & Backup'**
+  /// **'Data & backup'**
   String get data_backup;
 
   /// No description provided for @data_successfully_deleted.
@@ -494,7 +494,7 @@ abstract class AppLocalizations {
   /// No description provided for @data_transfer.
   ///
   /// In en, this message translates to:
-  /// **'Data Transfer'**
+  /// **'Data transfer'**
   String get data_transfer;
 
   /// No description provided for @data_transfer_description.
@@ -530,7 +530,7 @@ abstract class AppLocalizations {
   /// No description provided for @delete_game.
   ///
   /// In en, this message translates to:
-  /// **'Delete Game'**
+  /// **'Delete game'**
   String get delete_game;
 
   /// No description provided for @delete_game_with_matches_warning.
@@ -542,7 +542,7 @@ abstract class AppLocalizations {
   /// No description provided for @delete_group.
   ///
   /// In en, this message translates to:
-  /// **'Delete Group'**
+  /// **'Delete group'**
   String get delete_group;
 
   /// No description provided for @delete_group_warning_details.
@@ -554,7 +554,7 @@ abstract class AppLocalizations {
   /// No description provided for @delete_match.
   ///
   /// In en, this message translates to:
-  /// **'Delete Match'**
+  /// **'Delete match'**
   String get delete_match;
 
   /// No description provided for @delete_player.
@@ -626,19 +626,19 @@ abstract class AppLocalizations {
   /// No description provided for @edit_game.
   ///
   /// In en, this message translates to:
-  /// **'Edit Game'**
+  /// **'Edit game'**
   String get edit_game;
 
   /// No description provided for @edit_group.
   ///
   /// In en, this message translates to:
-  /// **'Edit Group'**
+  /// **'Edit group'**
   String get edit_group;
 
   /// No description provided for @edit_match.
   ///
   /// In en, this message translates to:
-  /// **'Edit Match'**
+  /// **'Edit match'**
   String get edit_match;
 
   /// No description provided for @edit_player.
@@ -662,13 +662,13 @@ abstract class AppLocalizations {
   /// No description provided for @end_match.
   ///
   /// In en, this message translates to:
-  /// **'End Match'**
+  /// **'End match'**
   String get end_match;
 
   /// No description provided for @enter_results.
   ///
   /// In en, this message translates to:
-  /// **'Enter Results'**
+  /// **'Enter results'**
   String get enter_results;
 
   /// No description provided for @error_creating_game.
@@ -842,13 +842,13 @@ abstract class AppLocalizations {
   /// No description provided for @finished_matches.
   ///
   /// In en, this message translates to:
-  /// **'Finished Matches'**
+  /// **'Finished matches'**
   String get finished_matches;
 
   /// No description provided for @format_exception.
   ///
   /// In en, this message translates to:
-  /// **'Format Exception'**
+  /// **'Format exception'**
   String get format_exception;
 
   /// No description provided for @game.
@@ -878,7 +878,7 @@ abstract class AppLocalizations {
   /// No description provided for @game_name.
   ///
   /// In en, this message translates to:
-  /// **'Game Name'**
+  /// **'Game name'**
   String get game_name;
 
   /// No description provided for @games.
@@ -926,7 +926,7 @@ abstract class AppLocalizations {
   /// No description provided for @group_members.
   ///
   /// In en, this message translates to:
-  /// **'Group Members'**
+  /// **'Group members'**
   String get group_members;
 
   /// No description provided for @group_name.
@@ -950,7 +950,7 @@ abstract class AppLocalizations {
   /// No description provided for @highest_score.
   ///
   /// In en, this message translates to:
-  /// **'Highest Score'**
+  /// **'Highest score'**
   String get highest_score;
 
   /// No description provided for @highest_score_description.
@@ -1040,7 +1040,7 @@ abstract class AppLocalizations {
   /// No description provided for @invalid_schema.
   ///
   /// In en, this message translates to:
-  /// **'Invalid Schema'**
+  /// **'Invalid schema'**
   String get invalid_schema;
 
   /// No description provided for @invalid_token.
@@ -1100,7 +1100,7 @@ abstract class AppLocalizations {
   /// No description provided for @legal_notice.
   ///
   /// In en, this message translates to:
-  /// **'Legal Notice'**
+  /// **'Legal notice'**
   String get legal_notice;
 
   /// No description provided for @licenses.
@@ -1148,7 +1148,7 @@ abstract class AppLocalizations {
   /// No description provided for @lowest_score.
   ///
   /// In en, this message translates to:
-  /// **'Lowest Score'**
+  /// **'Lowest score'**
   String get lowest_score;
 
   /// No description provided for @lowest_score_description.
@@ -1160,7 +1160,7 @@ abstract class AppLocalizations {
   /// No description provided for @manage_members.
   ///
   /// In en, this message translates to:
-  /// **'Manage Members'**
+  /// **'Manage members'**
   String get manage_members;
 
   /// No description provided for @match.
@@ -1196,13 +1196,13 @@ abstract class AppLocalizations {
   /// No description provided for @match_receive.
   ///
   /// In en, this message translates to:
-  /// **'Receive Match'**
+  /// **'Receive match'**
   String get match_receive;
 
   /// No description provided for @match_share.
   ///
   /// In en, this message translates to:
-  /// **'Share Match'**
+  /// **'Share match'**
   String get match_share;
 
   /// No description provided for @matches.
@@ -1292,7 +1292,7 @@ abstract class AppLocalizations {
   /// No description provided for @no_games.
   ///
   /// In en, this message translates to:
-  /// **'No Games'**
+  /// **'No games'**
   String get no_games;
 
   /// No description provided for @no_games_created_yet.
@@ -1304,7 +1304,7 @@ abstract class AppLocalizations {
   /// No description provided for @no_groups.
   ///
   /// In en, this message translates to:
-  /// **'No Groups'**
+  /// **'No groups'**
   String get no_groups;
 
   /// No description provided for @no_groups_created_yet.
@@ -1322,7 +1322,7 @@ abstract class AppLocalizations {
   /// No description provided for @no_matches.
   ///
   /// In en, this message translates to:
-  /// **'No Matches'**
+  /// **'No matches'**
   String get no_matches;
 
   /// No description provided for @no_matches_created_yet.
@@ -1352,7 +1352,7 @@ abstract class AppLocalizations {
   /// No description provided for @no_players.
   ///
   /// In en, this message translates to:
-  /// **'No Players'**
+  /// **'No players'**
   String get no_players;
 
   /// No description provided for @no_players_available.
@@ -1382,7 +1382,7 @@ abstract class AppLocalizations {
   /// No description provided for @no_results.
   ///
   /// In en, this message translates to:
-  /// **'No Results'**
+  /// **'No results'**
   String get no_results;
 
   /// No description provided for @no_results_entered_yet.
@@ -1394,7 +1394,7 @@ abstract class AppLocalizations {
   /// No description provided for @no_statistics.
   ///
   /// In en, this message translates to:
-  /// **'No Statistics'**
+  /// **'No statistics'**
   String get no_statistics;
 
   /// No description provided for @no_statistics_created_yet.
@@ -1454,7 +1454,7 @@ abstract class AppLocalizations {
   /// No description provided for @onboarding_groups_teams_title.
   ///
   /// In en, this message translates to:
-  /// **'Groups & Teams'**
+  /// **'Groups & teams'**
   String get onboarding_groups_teams_title;
 
   /// No description provided for @onboarding_privacy_desc.
@@ -1466,7 +1466,7 @@ abstract class AppLocalizations {
   /// No description provided for @onboarding_privacy_title.
   ///
   /// In en, this message translates to:
-  /// **'Sharing & Backup'**
+  /// **'Sharing & backup'**
   String get onboarding_privacy_title;
 
   /// No description provided for @onboarding_rulesets_desc.
@@ -1478,7 +1478,7 @@ abstract class AppLocalizations {
   /// No description provided for @onboarding_rulesets_title.
   ///
   /// In en, this message translates to:
-  /// **'Flexible Rulesets'**
+  /// **'Flexible rulesets'**
   String get onboarding_rulesets_title;
 
   /// No description provided for @onboarding_statistics_desc.
@@ -1490,7 +1490,7 @@ abstract class AppLocalizations {
   /// No description provided for @onboarding_statistics_title.
   ///
   /// In en, this message translates to:
-  /// **'Game Statistics'**
+  /// **'Game statistics'**
   String get onboarding_statistics_title;
 
   /// No description provided for @onboarding_welcome_desc.
@@ -1526,13 +1526,13 @@ abstract class AppLocalizations {
   /// No description provided for @online_sharing_title.
   ///
   /// In en, this message translates to:
-  /// **'Activate Online Sharing'**
+  /// **'Activate online sharing'**
   String get online_sharing_title;
 
   /// No description provided for @open_settings.
   ///
   /// In en, this message translates to:
-  /// **'Open Settings'**
+  /// **'Open settings'**
   String get open_settings;
 
   /// No description provided for @optional.
@@ -1544,7 +1544,7 @@ abstract class AppLocalizations {
   /// No description provided for @pair.
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, =1{Pair} other{Pairs}}'**
+  /// **'{count, plural, =1{pair} other{pairs}}'**
   String pair(int count);
 
   /// No description provided for @parsing_error.
@@ -1574,13 +1574,13 @@ abstract class AppLocalizations {
   /// No description provided for @played_matches.
   ///
   /// In en, this message translates to:
-  /// **'Played Matches'**
+  /// **'Played matches'**
   String get played_matches;
 
   /// No description provided for @player_count.
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, =1{1 Player} other{{count} Players}}'**
+  /// **'{count, plural, =1{1 player} other{{count} players}}'**
   String player_count(int count);
 
   /// No description provided for @player_name.
@@ -1592,7 +1592,7 @@ abstract class AppLocalizations {
   /// No description provided for @player_profile.
   ///
   /// In en, this message translates to:
-  /// **'Player Profile'**
+  /// **'Player profile'**
   String get player_profile;
 
   /// No description provided for @players.
@@ -1628,13 +1628,13 @@ abstract class AppLocalizations {
   /// No description provided for @privacy_policy.
   ///
   /// In en, this message translates to:
-  /// **'Privacy Policy'**
+  /// **'Privacy policy'**
   String get privacy_policy;
 
   /// No description provided for @qr_code_expired.
   ///
   /// In en, this message translates to:
-  /// **'QR Code expired'**
+  /// **'QR code expired'**
   String get qr_code_expired;
 
   /// No description provided for @qr_code_parsing_error.
@@ -1658,7 +1658,7 @@ abstract class AppLocalizations {
   /// No description provided for @report_error.
   ///
   /// In en, this message translates to:
-  /// **'Report Error'**
+  /// **'Report error'**
   String get report_error;
 
   /// No description provided for @required.
@@ -1670,7 +1670,7 @@ abstract class AppLocalizations {
   /// No description provided for @reset_filter.
   ///
   /// In en, this message translates to:
-  /// **'Reset Filter'**
+  /// **'Reset filter'**
   String get reset_filter;
 
   /// No description provided for @results.
@@ -1688,13 +1688,13 @@ abstract class AppLocalizations {
   /// No description provided for @save_changes.
   ///
   /// In en, this message translates to:
-  /// **'Save Changes'**
+  /// **'Save changes'**
   String get save_changes;
 
   /// No description provided for @save_file.
   ///
   /// In en, this message translates to:
-  /// **'Save File'**
+  /// **'Save file'**
   String get save_file;
 
   /// No description provided for @save_match.
@@ -1820,13 +1820,13 @@ abstract class AppLocalizations {
   /// No description provided for @select_loser.
   ///
   /// In en, this message translates to:
-  /// **'Select Loser'**
+  /// **'Select loser'**
   String get select_loser;
 
   /// No description provided for @select_winners.
   ///
   /// In en, this message translates to:
-  /// **'Select Winners'**
+  /// **'Select winners'**
   String get select_winners;
 
   /// No description provided for @selected_games.
@@ -1856,7 +1856,7 @@ abstract class AppLocalizations {
   /// No description provided for @send_feedback.
   ///
   /// In en, this message translates to:
-  /// **'Send Feedback'**
+  /// **'Send feedback'**
   String get send_feedback;
 
   /// No description provided for @sending.
@@ -1904,7 +1904,7 @@ abstract class AppLocalizations {
   /// No description provided for @share_match_title.
   ///
   /// In en, this message translates to:
-  /// **'Share Match'**
+  /// **'Share match'**
   String get share_match_title;
 
   /// No description provided for @share_token_format_info.
@@ -1916,7 +1916,7 @@ abstract class AppLocalizations {
   /// No description provided for @showcase_create_game_button.
   ///
   /// In en, this message translates to:
-  /// **'Tap \"Create Game\" once you\'re ready.'**
+  /// **'Tap \"Create game\" once you\'re ready.'**
   String get showcase_create_game_button;
 
   /// No description provided for @showcase_create_game_name.
@@ -1964,7 +1964,7 @@ abstract class AppLocalizations {
   /// No description provided for @showcase_match_view_create.
   ///
   /// In en, this message translates to:
-  /// **'Let\'s track your first match. Tap the \"Create Match\" button to get started.'**
+  /// **'Let\'s track your first match. Tap the \"Create match\" button to get started.'**
   String get showcase_match_view_create;
 
   /// No description provided for @showcase_nav_game.
@@ -2000,7 +2000,7 @@ abstract class AppLocalizations {
   /// No description provided for @start_onboarding.
   ///
   /// In en, this message translates to:
-  /// **'Start Onboarding'**
+  /// **'Start onboarding'**
   String get start_onboarding;
 
   /// No description provided for @statistic.
@@ -2072,13 +2072,13 @@ abstract class AppLocalizations {
   /// No description provided for @team_match.
   ///
   /// In en, this message translates to:
-  /// **'Team Match'**
+  /// **'Team match'**
   String get team_match;
 
   /// No description provided for @team_matches.
   ///
   /// In en, this message translates to:
-  /// **'Team Matches'**
+  /// **'Team matches'**
   String get team_matches;
 
   /// No description provided for @teams.
@@ -2246,7 +2246,7 @@ abstract class AppLocalizations {
   /// No description provided for @unknown_exception.
   ///
   /// In en, this message translates to:
-  /// **'Unknown Exception'**
+  /// **'Unknown exception'**
   String get unknown_exception;
 
   /// No description provided for @unsatisfied.
@@ -2276,7 +2276,7 @@ abstract class AppLocalizations {
   /// No description provided for @update_available.
   ///
   /// In en, this message translates to:
-  /// **'Update Available'**
+  /// **'Update available'**
   String get update_available;
 
   /// No description provided for @update_available_content.
@@ -2294,7 +2294,7 @@ abstract class AppLocalizations {
   /// No description provided for @update_now.
   ///
   /// In en, this message translates to:
-  /// **'Update Now'**
+  /// **'Update now'**
   String get update_now;
 
   /// No description provided for @version.
