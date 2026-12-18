@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:once/once.dart';
 import 'package:open_with_app/open_with_app.dart';
 import 'package:provider/provider.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
@@ -22,6 +23,7 @@ import 'package:tallee/presentation/views/main_menu/settings_view/feedback_form_
 import 'package:tallee/presentation/views/onboarding_view.dart';
 import 'package:tallee/presentation/views/preview_import_data_view.dart';
 import 'package:tallee/presentation/views/splash_screen.dart';
+import 'package:tallee/presentation/widgets/dialog/custom_alert_dialog.dart';
 import 'package:tallee/presentation/widgets/global_snack_bar.dart';
 import 'package:tallee/services/local_share_service.dart';
 import 'package:tallee/services/package_info_service.dart';
@@ -44,7 +46,52 @@ void main() async {
   if (IS_DEV_ENV) HttpOverrides.global = SelfSignedCertHttpOverrides();
   await SharedPreferencesService.init();
   await PackageInfoService.init();
-  ShowcaseView.register(blurValue: 0.4);
+
+  void showTourEndHint() {
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      final context = Tallee.navigatorKey.currentContext;
+      if (context == null) return;
+
+      Future.delayed(OPEN_WITH_NAVIGATION_DELAY, () {
+        Once.runOnce(
+          'tour-end-hint',
+          callback: () {
+            final loc = AppLocalizations.of(context);
+            showDialog(
+              context: context,
+              builder: (dialogContext) => CustomAlertDialog(
+                title: loc.tour_end_hint_title,
+                content: Text(
+                  loc.tour_end_hint_content,
+                  overflow: TextOverflow.visible,
+                ),
+                actions: [
+                  CustomDialogAction(
+                    text: loc.ok,
+                    onPressed: () => Navigator.of(dialogContext).pop(),
+                  ),
+                ],
+              ),
+            );
+          },
+        );
+      });
+    });
+    // Post-frame callbacks only run with a frame; an idle app schedules none.
+    WidgetsBinding.instance.ensureVisualUpdate();
+  }
+
+  ShowcaseView.register(
+    blurValue: 0.4,
+    onFinish: () {
+      // Shows hint dialog only after whole tour has ended
+      if (SharedPreferencesService.tourCompleted) showTourEndHint();
+    },
+    onDismiss: (_) {
+      // Shows hint dialog only after real skip
+      if (SharedPreferencesService.tourSkipped) showTourEndHint();
+    },
+  );
   await SentryFlutter.init(
     (options) {
       // error reporting & feedback is disabled in development

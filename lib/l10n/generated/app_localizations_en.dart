@@ -771,6 +771,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get not_part_of_any_group => 'Not part of any group yet';
 
   @override
+  String get ok => 'OK';
+
+  @override
   String get onboarding_groups_teams_desc =>
       'Organize your gaming circle into groups and split players into teams for any match.';
 
@@ -1218,6 +1221,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get total_wins => 'Total wins';
+
+  @override
+  String get tour_end_hint_content =>
+      'You can restart the tour at any time in the settings.';
+
+  @override
+  String get tour_end_hint_title => 'Didn\'t quite follow along?';
 
   @override
   String get type => 'Type';
