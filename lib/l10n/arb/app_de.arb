@@ -46,6 +46,8 @@
   "confirm": "Bestätigen",
   "contact_us_through_mail": "Kontaktiere uns gerne direkt per E-Mail, damit wir dein Problem lösen können!",
   "continue_": "Weiter",
+  "contribute": "Mitwirken",
+  "contribute_description": "Tallee wird offen entwickelt. Hier kommst du zum Repository um Bugs zu melden, Features vorzuschlagen oder selber Code beizutragen.",
   "copy_code": "Code kopieren",
   "could_not_add_player": "Spieler:in {playerName} konnte nicht hinzugefügt werden",
   "@could_not_add_player": {
@@ -158,6 +160,7 @@
   "export_canceled": "Export abgebrochen",
   "export_data": "Daten exportieren",
   "favourites": "Favoriten",
+  "feedback_and_contribution": "Mitgestalten",
   "feedback_hint": "Deine Nachricht oder Kritik",
   "feedback_info_text": "Dein Feedback hilft uns, Tallee stetig zu verbessern!",
   "file_couldnt_be_accessed": "Die Datei konnte nicht geöffnet werden",

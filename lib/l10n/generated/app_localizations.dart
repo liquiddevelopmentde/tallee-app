@@ -371,6 +371,18 @@ abstract class AppLocalizations {
   /// **'Continue'**
   String get continue_;
 
+  /// No description provided for @contribute.
+  ///
+  /// In en, this message translates to:
+  /// **'Contribute'**
+  String get contribute;
+
+  /// No description provided for @contribute_description.
+  ///
+  /// In en, this message translates to:
+  /// **'Tallee is developed openly. Click here to go to the repository to report bugs, suggest features or contribute code yourself.'**
+  String get contribute_description;
+
   /// No description provided for @copy_code.
   ///
   /// In en, this message translates to:
@@ -814,6 +826,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Favourites'**
   String get favourites;
+
+  /// No description provided for @feedback_and_contribution.
+  ///
+  /// In en, this message translates to:
+  /// **'Shape Tallee'**
+  String get feedback_and_contribution;
 
   /// No description provided for @feedback_hint.
   ///
@@ -1478,7 +1496,7 @@ abstract class AppLocalizations {
   /// No description provided for @onboarding_rulesets_desc.
   ///
   /// In en, this message translates to:
-  /// **'Create custom games and pick the ruleset that fits: highest score, lives, placement, and more.'**
+  /// **'Create custom games and pick the ruleset that fits: highest score, lives, placement and more.'**
   String get onboarding_rulesets_desc;
 
   /// No description provided for @onboarding_rulesets_title.
@@ -1502,7 +1520,7 @@ abstract class AppLocalizations {
   /// No description provided for @onboarding_welcome_desc.
   ///
   /// In en, this message translates to:
-  /// **'Your companion for game nights. Record matches, track winners, and manage your play history.'**
+  /// **'Your companion for game nights. Record matches, track winners and manage your play history.'**
   String get onboarding_welcome_desc;
 
   /// No description provided for @onboarding_welcome_title.

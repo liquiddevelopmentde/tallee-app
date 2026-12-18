@@ -13,11 +13,15 @@ const String LIQUID_WEBSITE_TALLEE_PRIVACY_POLICY_URL =
 /// URL to the LIQUID github organization profile
 const String LIQUID_GITHUB_URL = 'https://github.com/liquiddevelopmentde';
 
+/// URL to the public Tallee app repository on GitHub
+const String TALLEE_GITHUB_REPO_URL =
+    'https://github.com/liquiddevelopmentde/tallee-app';
+
 /// Email for contacting LIQUID
 const String LIQUID_CONTACT_EMAIL = 'hello@liquid-dev.de';
 
-/// Treshold for fuzzy search
-const int FUZZY_SEARCH_THRESHOLD = 50;
+/// Threshold for fuzzy search
+const double FUZZY_SEARCH_THRESHOLD = 60.0;
 
 const int _MINIMUM_SKELETON_MS = 250;
 

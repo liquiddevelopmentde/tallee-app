@@ -30,7 +30,7 @@ By submitting a Contribution to this repository, you agree to the following term
 
 ## Code of Conduct
 
-`// TODO`
+Everyone taking part in this project is expected to follow our [Code of Conduct](CODE_OF_CONDUCT.md).
 
 ## Code Style
 
