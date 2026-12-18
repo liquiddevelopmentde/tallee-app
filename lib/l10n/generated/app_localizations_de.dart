@@ -534,7 +534,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get input_token_instruction =>
-      'Gib einen Token ein, den eine andere Person mit Tallee erstellt hat, um das Spiel zu importieren.';
+      'Gib einen Code ein, den eine andere Person mit Tallee erstellt hat, um das Spiel zu importieren.';
 
   @override
   String get invalid_email => 'Bitte gib eine gültige E-Mail-Adresse ein.';
@@ -552,7 +552,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get invalid_schema => 'Ungültiges Schema';
 
   @override
-  String get invalid_token => 'Ungültiger Token';
+  String get invalid_token => 'Ungültiger Code';
 
   @override
   String get last_180_days => 'Letzte 180 Tage';
@@ -818,14 +818,14 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get online_sharing_consent_text =>
-      'Damit andere dein Spiel laden können, müssen die Spieldaten an unseren Server übertragen werden. Der Token ist nur vorübergehend gültig und die Daten werden nach 10 Minuten automatisch gelöscht. Möchtest du das Teilen über unsere Server aktivieren?';
+      'Damit andere dein Spiel laden können, müssen die Spieldaten an unseren Server übertragen werden. Der Code ist nur vorübergehend gültig und die Daten werden nach 10 Minuten automatisch gelöscht. Möchtest du das Teilen über unsere Server aktivieren?';
 
   @override
   String get online_sharing_disabled => 'Online-Teilen ist deaktiviert';
 
   @override
   String get online_sharing_info_text =>
-      'Für das Teilen von Spielen per QR-Code oder Token stellt die App eine Verbindung zu externen Servern her. Zum Schutz deiner Daten ist diese Funktion standardmäßig deaktiviert. Alle übertragenen Daten werden nach 10 Minuten automatisch gelöscht. Du kannst Spiele auch lokal als Datei teilen.';
+      'Für das Teilen von Spielen per QR-Code oder über einen Code stellt die App eine Verbindung zu externen Servern her. Zum Schutz deiner Daten ist diese Funktion standardmäßig deaktiviert. Alle übertragenen Daten werden nach 10 Minuten automatisch gelöscht. Du kannst Spiele auch lokal als Datei teilen.';
 
   @override
   String get online_sharing_title => 'Online-Teilen aktivieren';
@@ -1017,7 +1017,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get send_code_instruction =>
-      'Sende diesen Token an eine Person, die ebenfalls Tallee hat, um das aktuelle Spiel zu teilen.';
+      'Sende diesen Code an eine Person, die ebenfalls Tallee hat, um das aktuelle Spiel zu teilen.';
 
   @override
   String get send_feedback => 'Feedback senden';
@@ -1052,7 +1052,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get share_token_format_info =>
-      'Token bestehen aus 6 alphanumerischen Zeichen.';
+      'Codes bestehen aus 6 alphanumerischen Zeichen.';
 
   @override
   String get showcase_create_game_button =>
@@ -1217,7 +1217,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get today_at => 'Heute um';
 
   @override
-  String get token_expired => 'Token abgelaufen';
+  String get token_expired => 'Code abgelaufen';
 
   @override
   String top_n(int count) {

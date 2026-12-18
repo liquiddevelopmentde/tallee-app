@@ -526,7 +526,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get input_token_instruction =>
-      'Enter a match share token another person created using Tallee to import the match.';
+      'Enter a code another person created using Tallee to import the match.';
 
   @override
   String get invalid_email => 'Please enter a valid email address.';
@@ -544,7 +544,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get invalid_schema => 'Invalid schema';
 
   @override
-  String get invalid_token => 'Invalid token';
+  String get invalid_token => 'Invalid code';
 
   @override
   String get last_180_days => 'Last 180 days';
@@ -808,14 +808,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get online_sharing_consent_text =>
-      'To allow others to load your match, the game data needs to be transferred to our server. The share token is only temporarily valid, and the data will be deleted automatically after 10 minutes. Would you like to enable online sharing?';
+      'To allow others to load your match, the game data needs to be transferred to our server. The code is only temporarily valid, and the data will be deleted automatically after 10 minutes. Would you like to enable online sharing?';
 
   @override
   String get online_sharing_disabled => 'Online sharing is disabled';
 
   @override
   String get online_sharing_info_text =>
-      'To share matches via QR code or token, the app connects to external servers. To protect your privacy, this feature is disabled by default. All transmitted data is automatically deleted after 10 minutes. You can also share matches locally as files.';
+      'To share matches via a QR code or a code, the app connects to external servers. To protect your privacy, this feature is disabled by default. All transmitted data is automatically deleted after 10 minutes. You can also share matches locally as files.';
 
   @override
   String get online_sharing_title => 'Activate online sharing';
@@ -1027,7 +1027,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get share_as_token_info =>
-      'To share a match as a token with others, online sharing must be enabled';
+      'To share a match as a code with others, online sharing must be enabled';
 
   @override
   String share_match_text(String code) {
@@ -1039,7 +1039,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get share_token_format_info =>
-      'Share tokens consist of 6 alphanumeric characters.';
+      'Codes consist of 6 alphanumeric characters.';
 
   @override
   String get showcase_create_game_button =>
@@ -1201,7 +1201,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get today_at => 'Today at';
 
   @override
-  String get token_expired => 'Token expired';
+  String get token_expired => 'Code expired';
 
   @override
   String top_n(int count) {

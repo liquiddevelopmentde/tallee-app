@@ -1010,7 +1010,7 @@ abstract class AppLocalizations {
   /// No description provided for @input_token_instruction.
   ///
   /// In en, this message translates to:
-  /// **'Enter a match share token another person created using Tallee to import the match.'**
+  /// **'Enter a code another person created using Tallee to import the match.'**
   String get input_token_instruction;
 
   /// No description provided for @invalid_email.
@@ -1046,7 +1046,7 @@ abstract class AppLocalizations {
   /// No description provided for @invalid_token.
   ///
   /// In en, this message translates to:
-  /// **'Invalid token'**
+  /// **'Invalid code'**
   String get invalid_token;
 
   /// No description provided for @last_180_days.
@@ -1508,7 +1508,7 @@ abstract class AppLocalizations {
   /// No description provided for @online_sharing_consent_text.
   ///
   /// In en, this message translates to:
-  /// **'To allow others to load your match, the game data needs to be transferred to our server. The share token is only temporarily valid, and the data will be deleted automatically after 10 minutes. Would you like to enable online sharing?'**
+  /// **'To allow others to load your match, the game data needs to be transferred to our server. The code is only temporarily valid, and the data will be deleted automatically after 10 minutes. Would you like to enable online sharing?'**
   String get online_sharing_consent_text;
 
   /// No description provided for @online_sharing_disabled.
@@ -1520,7 +1520,7 @@ abstract class AppLocalizations {
   /// No description provided for @online_sharing_info_text.
   ///
   /// In en, this message translates to:
-  /// **'To share matches via QR code or token, the app connects to external servers. To protect your privacy, this feature is disabled by default. All transmitted data is automatically deleted after 10 minutes. You can also share matches locally as files.'**
+  /// **'To share matches via a QR code or a code, the app connects to external servers. To protect your privacy, this feature is disabled by default. All transmitted data is automatically deleted after 10 minutes. You can also share matches locally as files.'**
   String get online_sharing_info_text;
 
   /// No description provided for @online_sharing_title.
@@ -1892,7 +1892,7 @@ abstract class AppLocalizations {
   /// No description provided for @share_as_token_info.
   ///
   /// In en, this message translates to:
-  /// **'To share a match as a token with others, online sharing must be enabled'**
+  /// **'To share a match as a code with others, online sharing must be enabled'**
   String get share_as_token_info;
 
   /// No description provided for @share_match_text.
@@ -1910,7 +1910,7 @@ abstract class AppLocalizations {
   /// No description provided for @share_token_format_info.
   ///
   /// In en, this message translates to:
-  /// **'Share tokens consist of 6 alphanumeric characters.'**
+  /// **'Codes consist of 6 alphanumeric characters.'**
   String get share_token_format_info;
 
   /// No description provided for @showcase_create_game_button.
@@ -2192,7 +2192,7 @@ abstract class AppLocalizations {
   /// No description provided for @token_expired.
   ///
   /// In en, this message translates to:
-  /// **'Token expired'**
+  /// **'Code expired'**
   String get token_expired;
 
   /// No description provided for @top_n.
