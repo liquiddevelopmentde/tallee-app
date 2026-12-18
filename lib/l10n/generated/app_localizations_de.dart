@@ -499,7 +499,7 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get highest_score => 'Höchste Punkte';
+  String get highest_score => 'Höchste Punktzahl';
 
   @override
   String get highest_score_description => 'Die höchste Punktzahl gewinnt.';
@@ -612,7 +612,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get loser_description => 'Wähle eine:n Verlierer:in aus.';
 
   @override
-  String get lowest_score => 'Niedrigste Punkte';
+  String get lowest_score => 'Niedrigste Punktzahl';
 
   @override
   String get lowest_score_description => 'Die niedrigste Punktzahl gewinnt.';
