@@ -110,7 +110,7 @@ abstract class AppLocalizations {
   /// No description provided for @add_to_favourites.
   ///
   /// In en, this message translates to:
-  /// **'Add to favourites'**
+  /// **'Add to favorites'**
   String get add_to_favourites;
 
   /// No description provided for @all.
@@ -380,7 +380,7 @@ abstract class AppLocalizations {
   /// No description provided for @contribute_description.
   ///
   /// In en, this message translates to:
-  /// **'Tallee is developed openly. Click here to go to the repository to report bugs, suggest features or contribute code yourself.'**
+  /// **'Tallee is developed openly. Tap here to go to the repository to report bugs, suggest features or contribute code yourself.'**
   String get contribute_description;
 
   /// No description provided for @copy_code.
@@ -500,7 +500,7 @@ abstract class AppLocalizations {
   /// No description provided for @data_transfer_description.
   ///
   /// In en, this message translates to:
-  /// **'Export and import all your games, players, groups, game templates, and statistics into a file. This serves as a backup or to transfer data to a new device. To share your games with friends, open a game and select \"Share\".'**
+  /// **'Export and import all your matches, players, groups, game templates and statistics into a file. This serves as a backup or to transfer data to a new device. To share your matches with friends, open a match and select \"Share\".'**
   String get data_transfer_description;
 
   /// No description provided for @days_ago.
@@ -674,7 +674,7 @@ abstract class AppLocalizations {
   /// No description provided for @error_creating_game.
   ///
   /// In en, this message translates to:
-  /// **'Error creating game, please try again'**
+  /// **'Error while creating game, please try again'**
   String get error_creating_game;
 
   /// No description provided for @error_creating_group.
@@ -800,7 +800,7 @@ abstract class AppLocalizations {
   /// No description provided for @favourites.
   ///
   /// In en, this message translates to:
-  /// **'Favourites'**
+  /// **'Favorites'**
   String get favourites;
 
   /// No description provided for @feedback_and_contribution.
@@ -1010,7 +1010,7 @@ abstract class AppLocalizations {
   /// No description provided for @input_token_instruction.
   ///
   /// In en, this message translates to:
-  /// **'Input a match share token another person created using Tallee to import the match.'**
+  /// **'Enter a match share token another person created using Tallee to import the match.'**
   String get input_token_instruction;
 
   /// No description provided for @invalid_email.
@@ -1028,7 +1028,7 @@ abstract class AppLocalizations {
   /// No description provided for @invalid_file.
   ///
   /// In en, this message translates to:
-  /// **'Invalid File.'**
+  /// **'Invalid file.'**
   String get invalid_file;
 
   /// No description provided for @invalid_qr_code.
@@ -1196,13 +1196,13 @@ abstract class AppLocalizations {
   /// No description provided for @match_receive.
   ///
   /// In en, this message translates to:
-  /// **'Match Receive'**
+  /// **'Receive Match'**
   String get match_receive;
 
   /// No description provided for @match_share.
   ///
   /// In en, this message translates to:
-  /// **'Match Share'**
+  /// **'Share Match'**
   String get match_share;
 
   /// No description provided for @matches.
@@ -1334,7 +1334,7 @@ abstract class AppLocalizations {
   /// No description provided for @no_matches_played_yet.
   ///
   /// In en, this message translates to:
-  /// **'No games played yet'**
+  /// **'No matches played yet'**
   String get no_matches_played_yet;
 
   /// No description provided for @no_matching_local_game_found.
@@ -1364,7 +1364,7 @@ abstract class AppLocalizations {
   /// No description provided for @no_players_created_yet.
   ///
   /// In en, this message translates to:
-  /// **'You haven\'t created any players yet'**
+  /// **'You haven\'t created any players yet.'**
   String get no_players_created_yet;
 
   /// No description provided for @no_players_found_with_that_name.
@@ -1460,7 +1460,7 @@ abstract class AppLocalizations {
   /// No description provided for @onboarding_privacy_desc.
   ///
   /// In en, this message translates to:
-  /// **'Share matches easily via QR-codes or export specific matches and full backups as local files.'**
+  /// **'Share matches easily via QR codes or export specific matches and full backups as local files.'**
   String get onboarding_privacy_desc;
 
   /// No description provided for @onboarding_privacy_title.
@@ -1520,7 +1520,7 @@ abstract class AppLocalizations {
   /// No description provided for @online_sharing_info_text.
   ///
   /// In en, this message translates to:
-  /// **'To share matches via qr code or token, the app connects to external servers. To protect your privacy, this feature is disabled by default. All transmitted data is automatically deleted after 10 minutes. You can also share games locally as files.'**
+  /// **'To share matches via QR code or token, the app connects to external servers. To protect your privacy, this feature is disabled by default. All transmitted data is automatically deleted after 10 minutes. You can also share matches locally as files.'**
   String get online_sharing_info_text;
 
   /// No description provided for @online_sharing_title.
@@ -1652,7 +1652,7 @@ abstract class AppLocalizations {
   /// No description provided for @remove_from_favourites.
   ///
   /// In en, this message translates to:
-  /// **'Remove from favourites'**
+  /// **'Remove from favorites'**
   String get remove_from_favourites;
 
   /// No description provided for @report_error.
@@ -1706,7 +1706,7 @@ abstract class AppLocalizations {
   /// No description provided for @scan_qr_code_instruction.
   ///
   /// In en, this message translates to:
-  /// **'Scan the qr code with another Tallee app to share the match.'**
+  /// **'Scan the QR code with another Tallee app to share the match.'**
   String get scan_qr_code_instruction;
 
   /// No description provided for @scan_qr_receive_instruction.
@@ -1904,7 +1904,7 @@ abstract class AppLocalizations {
   /// No description provided for @share_match_title.
   ///
   /// In en, this message translates to:
-  /// **'Match Share'**
+  /// **'Share Match'**
   String get share_match_title;
 
   /// No description provided for @share_token_format_info.
@@ -2258,19 +2258,19 @@ abstract class AppLocalizations {
   /// No description provided for @update_app_export_desc.
   ///
   /// In en, this message translates to:
-  /// **'You don\'t have the newest App-Version, this can lead to problems when trying to import your data into another Tallee app.'**
+  /// **'You don\'t have the latest app version, which can lead to problems when trying to import your data into another Tallee app.'**
   String get update_app_export_desc;
 
   /// No description provided for @update_app_import_desc.
   ///
   /// In en, this message translates to:
-  /// **'You don\'t have the newest App-Version, this can lead to problems when trying to import your data.'**
+  /// **'You don\'t have the latest app version, which can lead to problems when trying to import your data.'**
   String get update_app_import_desc;
 
   /// No description provided for @update_app_version.
   ///
   /// In en, this message translates to:
-  /// **'Please update your apps to the newest version and try it again.'**
+  /// **'Please update your apps to the latest version and try again.'**
   String get update_app_version;
 
   /// No description provided for @update_available.

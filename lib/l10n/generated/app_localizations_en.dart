@@ -16,7 +16,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get add_team => 'Add Team';
 
   @override
-  String get add_to_favourites => 'Add to favourites';
+  String get add_to_favourites => 'Add to favorites';
 
   @override
   String get all => 'All';
@@ -156,7 +156,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get contribute_description =>
-      'Tallee is developed openly. Click here to go to the repository to report bugs, suggest features or contribute code yourself.';
+      'Tallee is developed openly. Tap here to go to the repository to report bugs, suggest features or contribute code yourself.';
 
   @override
   String get copy_code => 'Copy Code';
@@ -219,7 +219,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get data_transfer_description =>
-      'Export and import all your games, players, groups, game templates, and statistics into a file. This serves as a backup or to transfer data to a new device. To share your games with friends, open a game and select \"Share\".';
+      'Export and import all your matches, players, groups, game templates and statistics into a file. This serves as a backup or to transfer data to a new device. To share your matches with friends, open a match and select \"Share\".';
 
   @override
   String days_ago(Object count) {
@@ -329,7 +329,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get enter_results => 'Enter Results';
 
   @override
-  String get error_creating_game => 'Error creating game, please try again';
+  String get error_creating_game =>
+      'Error while creating game, please try again';
 
   @override
   String get error_creating_group =>
@@ -409,7 +410,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get export_data => 'Export data';
 
   @override
-  String get favourites => 'Favourites';
+  String get favourites => 'Favorites';
 
   @override
   String get feedback_and_contribution => 'Shape Tallee';
@@ -525,7 +526,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get input_token_instruction =>
-      'Input a match share token another person created using Tallee to import the match.';
+      'Enter a match share token another person created using Tallee to import the match.';
 
   @override
   String get invalid_email => 'Please enter a valid email address.';
@@ -534,7 +535,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get invalid_extension => 'Invalid file extension.';
 
   @override
-  String get invalid_file => 'Invalid File.';
+  String get invalid_file => 'Invalid file.';
 
   @override
   String get invalid_qr_code => 'This QR code is invalid or expired.';
@@ -628,10 +629,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Matches can only be shared once they have ended.';
 
   @override
-  String get match_receive => 'Match Receive';
+  String get match_receive => 'Receive Match';
 
   @override
-  String get match_share => 'Match Share';
+  String get match_share => 'Share Match';
 
   @override
   String get matches => 'Matches';
@@ -709,7 +710,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'You haven\'t created any matches yet. Create a new match so it will appear here.';
 
   @override
-  String get no_matches_played_yet => 'No games played yet';
+  String get no_matches_played_yet => 'No matches played yet';
 
   @override
   String get no_matching_local_game_found =>
@@ -726,7 +727,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get no_players_available => 'No players available';
 
   @override
-  String get no_players_created_yet => 'You haven\'t created any players yet';
+  String get no_players_created_yet => 'You haven\'t created any players yet.';
 
   @override
   String get no_players_found_with_that_name =>
@@ -779,7 +780,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get onboarding_privacy_desc =>
-      'Share matches easily via QR-codes or export specific matches and full backups as local files.';
+      'Share matches easily via QR codes or export specific matches and full backups as local files.';
 
   @override
   String get onboarding_privacy_title => 'Sharing & Backup';
@@ -814,7 +815,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get online_sharing_info_text =>
-      'To share matches via qr code or token, the app connects to external servers. To protect your privacy, this feature is disabled by default. All transmitted data is automatically deleted after 10 minutes. You can also share games locally as files.';
+      'To share matches via QR code or token, the app connects to external servers. To protect your privacy, this feature is disabled by default. All transmitted data is automatically deleted after 10 minutes. You can also share matches locally as files.';
 
   @override
   String get online_sharing_title => 'Activate Online Sharing';
@@ -897,7 +898,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get random_color => 'Random color';
 
   @override
-  String get remove_from_favourites => 'Remove from favourites';
+  String get remove_from_favourites => 'Remove from favorites';
 
   @override
   String get report_error => 'Report Error';
@@ -925,7 +926,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get scan_qr_code_instruction =>
-      'Scan the qr code with another Tallee app to share the match.';
+      'Scan the QR code with another Tallee app to share the match.';
 
   @override
   String get scan_qr_receive_instruction =>
@@ -1034,7 +1035,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get share_match_title => 'Match Share';
+  String get share_match_title => 'Share Match';
 
   @override
   String get share_token_format_info =>
@@ -1237,15 +1238,15 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get update_app_export_desc =>
-      'You don\'t have the newest App-Version, this can lead to problems when trying to import your data into another Tallee app.';
+      'You don\'t have the latest app version, which can lead to problems when trying to import your data into another Tallee app.';
 
   @override
   String get update_app_import_desc =>
-      'You don\'t have the newest App-Version, this can lead to problems when trying to import your data.';
+      'You don\'t have the latest app version, which can lead to problems when trying to import your data.';
 
   @override
   String get update_app_version =>
-      'Please update your apps to the newest version and try it again.';
+      'Please update your apps to the latest version and try again.';
 
   @override
   String get update_available => 'Update Available';
