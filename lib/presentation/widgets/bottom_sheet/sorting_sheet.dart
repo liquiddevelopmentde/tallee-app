@@ -1,5 +1,4 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:tallee/core/constants/value_constants.dart';
 import 'package:tallee/core/enums.dart';
 import 'package:tallee/core/extensions/build_context_extensions.dart';
 import 'package:tallee/core/extensions/sort_extensions.dart';
@@ -201,11 +200,6 @@ class _SortingSheetState extends State<SortingSheet> {
 
     setState(() => selectedCriterion = criterion!);
     widget.onSortingUpdated?.call(selectedCriterion, selectedSortDirection);
-
-    await Future.delayed(MINIMUM_SKELETON_DURATION).then((_) {
-      if (!mounted) return;
-      Navigator.of(context).pop();
-    });
   }
 
   Future<void> handleDirectionSelection(SortDirection? value) async {
@@ -214,10 +208,5 @@ class _SortingSheetState extends State<SortingSheet> {
 
     setState(() => selectedSortDirection = value!);
     widget.onSortingUpdated?.call(selectedCriterion, selectedSortDirection);
-
-    await Future.delayed(MINIMUM_SKELETON_DURATION).then((_) {
-      if (!mounted) return;
-      Navigator.of(context).pop();
-    });
   }
 }
