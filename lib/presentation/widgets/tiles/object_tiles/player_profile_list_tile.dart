@@ -15,77 +15,61 @@ class PlayerProfileListTile extends StatelessWidget {
   final VoidCallback? onTap;
 
   @override
-  Widget build(BuildContext context) {
-    final backgroundColor = context.talleeColors.onBoxColor;
-
-    return GestureDetector(
-      onTap: onTap == null
-          ? null
-          : () {
-              HapticFeedback.selectionClick();
-              onTap!();
-            },
+  Widget build(BuildContext context) => GestureDetector(
+    onTap: onTap == null
+        ? null
+        : () {
+            HapticFeedback.selectionClick();
+            onTap!();
+          },
+    child: Container(
+      decoration: BoxDecoration(
+        borderRadius: const BorderRadius.all(Radius.circular(8)),
+        border: Border.all(color: context.talleeColors.boxBorderColor),
+      ),
+      padding: const EdgeInsets.symmetric(vertical: 4, horizontal: 6),
       child: Row(
         mainAxisSize: MainAxisSize.min,
+        spacing: 10,
         children: [
           // Title
           Flexible(
-            child: Container(
-              decoration: BoxDecoration(
-                color: backgroundColor,
-                borderRadius: const BorderRadius.only(
-                  topLeft: Radius.circular(8),
-                  bottomLeft: Radius.circular(8),
-                ),
-              ),
-              padding: const EdgeInsets.symmetric(vertical: 4, horizontal: 6),
-              child: Text(
-                title,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                softWrap: false,
-                style: TextStyle(
-                  fontSize: 14,
-                  color: context.talleeColors.textColor,
-                ),
+            child: Text(
+              title,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              softWrap: false,
+              style: TextStyle(
+                fontSize: 14,
+                color: context.talleeColors.textColor,
               ),
             ),
           ),
 
           // Count
-          Container(
-            decoration: BoxDecoration(
-              color: backgroundColor.withAlpha(180),
-              borderRadius: const BorderRadius.only(
-                topRight: Radius.circular(8),
-                bottomRight: Radius.circular(8),
+          Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(
+                count.toString(),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                softWrap: false,
+                style: TextStyle(
+                  fontSize: 12,
+                  color: context.talleeColors.textColor.withAlpha(150),
+                ),
               ),
-            ),
-            padding: const EdgeInsets.symmetric(vertical: 4, horizontal: 4),
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Text(
-                  count.toString(),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  softWrap: false,
-                  style: TextStyle(
-                    fontSize: 14,
-                    color: context.talleeColors.textColor,
-                  ),
-                ),
-                const SizedBox(width: 5),
-                Icon(
-                  Icons.people,
-                  size: 20,
-                  color: context.talleeColors.textColor,
-                ),
-              ],
-            ),
+              const SizedBox(width: 5),
+              Icon(
+                Icons.people,
+                size: 16,
+                color: context.talleeColors.textColor.withAlpha(150),
+              ),
+            ],
           ),
         ],
       ),
-    );
-  }
+    ),
+  );
 }
