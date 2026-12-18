@@ -133,7 +133,7 @@ class _SortingSheetState extends State<SortingSheet> {
               separatorBuilder: (_, _) => const SizedBox(height: 12),
               itemCount: SortDirection.values.length,
               itemBuilder: (BuildContext context, int index) {
-                final direction = SortDirection.values[index];
+                final direction = SortDirection.values.reversed.toList()[index];
                 return GestureDetector(
                   behavior: HitTestBehavior.opaque,
                   onTap: () => handleDirectionSelection(direction),
