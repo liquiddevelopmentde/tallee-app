@@ -446,11 +446,8 @@ class _PlayerSelectionWidgetState extends State<PlayerSelectionWidget> {
     ),
   );
 
-  /// A stable key for the row of [unit]. Single players are keyed by player id
-  /// so their tile keeps its identity and animates when it moves between the
-  /// selected and the alphabetical area.
   String rowKeyFor(Team unit) =>
-      unit.members.length > 1 ? unit.id : 'single-${unit.members.first.id}';
+      unit.members.length > 1 ? unit.id : unit.members.first.id};
 
   /// The rows currently displayed in the player list
   List<({Team unit, bool isSelected})> get displayedRows {
