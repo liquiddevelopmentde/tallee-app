@@ -445,7 +445,7 @@
   "type": "Typ",
   "type_filter_description": "Es werden alle Statistiken angezeigt, die einem der ausgewählten Typen entsprechen.",
   "unexpected_error": "Ein unerwarteter Fehler ist aufgetreten.",
-  "unknown_exception": "Unbekannter Fehler (siehe Konsole)",
+  "unknown_exception": "Unbekannter Fehler",
   "unsatisfied": "Unzufrieden?",
   "update_app_export_desc": "Du hast nicht die neueste App-Version, was zu Problemen beim Datenimport in eine andere Tallee-App führen kann.",
   "update_app_import_desc": "Du hast nicht die neueste App-Version, was zu Problemen beim Importieren deiner Daten führen kann.",
