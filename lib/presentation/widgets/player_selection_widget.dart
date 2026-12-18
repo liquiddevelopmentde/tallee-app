@@ -388,7 +388,7 @@ class _PlayerSelectionWidgetState extends State<PlayerSelectionWidget> {
   }
 
   Widget buildMultipleSelectionList() {
-    final rows = selectionRows;
+    final rows = displayedRows;
     final showAddPlayerTile = showsAddPlayerTile;
     final itemCount = rows.length + (showAddPlayerTile ? 1 : 0);
 
@@ -452,8 +452,8 @@ class _PlayerSelectionWidgetState extends State<PlayerSelectionWidget> {
   String rowKeyFor(Team unit) =>
       unit.members.length > 1 ? unit.id : 'single-${unit.members.first.id}';
 
-  /// All units of the current list.
-  List<({Team unit, bool isSelected})> get selectionRows {
+  /// The rows currently displayed in the player list
+  List<({Team unit, bool isSelected})> get displayedRows {
     final rows = <({Team unit, bool isSelected})>[];
     final shownPairIds = <String>{};
 
