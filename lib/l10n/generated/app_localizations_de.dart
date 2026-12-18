@@ -699,7 +699,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get no_games_created_yet =>
-      'Du hast bisher noch keine Spielvorlagen erstellt. Erstelle eine neue Spielvoralge, damit sie hier angezeigt wird.';
+      'Du hast bisher noch keine Spielvorlagen erstellt. Erstelle eine neue Spielvorlage, damit sie hier angezeigt wird.';
 
   @override
   String get no_groups => 'Keine Gruppen';
