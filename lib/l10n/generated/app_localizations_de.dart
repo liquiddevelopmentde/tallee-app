@@ -161,7 +161,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get contribute_description =>
-      'Tallee wird offen entwickelt. Hier kommst du zum Repository, um Bugs zu melden, Features vorzuschlagen oder selber Code beizutragen.';
+      'Tallee wird offen entwickelt. Hier kommst du zum Repository, um Bugs zu melden, Features vorzuschlagen oder selbst Code beizutragen.';
 
   @override
   String get copy_code => 'Code kopieren';
@@ -239,7 +239,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get delete_app_data_description =>
-      'Lösche all deine lokalen Daten unwiderruflich. Dieser Vorgang kann nicht rückgängig gemacht werden.';
+      'Lösche all deine lokalen Daten. Dies kann nicht rückgängig gemacht werden.';
 
   @override
   String get delete_game => 'Spielvorlage löschen';
@@ -280,7 +280,7 @@ class AppLocalizationsDe extends AppLocalizations {
       other:
           'Folgende Gruppen werden ebenfalls gelöscht, weil sonst nur noch jeweils ein Mitglied übrig wäre: $groups',
       one:
-          'Die Gruppe \"$groups\" wird ebenfalls gelöscht, weil sonst nur noch ein Mitglied übrig wäre.',
+          'Die Gruppe „$groups“ wird ebenfalls gelöscht, weil sonst nur noch ein Mitglied übrig wäre.',
     );
     return '$_temp0';
   }
@@ -335,51 +335,51 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get error_creating_game =>
-      'Fehler beim Erstellen der Spielvorlage, bitte erneut versuchen';
+      'Fehler beim Erstellen der Spielvorlage. Bitte versuche es erneut.';
 
   @override
   String get error_creating_group =>
-      'Fehler beim Erstellen der Gruppe, bitte erneut versuchen';
+      'Fehler beim Erstellen der Gruppe. Bitte versuche es erneut.';
 
   @override
   String get error_creating_match =>
-      'Fehler beim Erstellen des Spiels, bitte erneut versuchen';
+      'Fehler beim Erstellen des Spiels. Bitte versuche es erneut.';
 
   @override
   String get error_deleting_data =>
-      'Fehler beim Löschen der Daten, bitte erneut versuchen';
+      'Fehler beim Löschen der Daten. Bitte versuche es erneut.';
 
   @override
   String get error_deleting_game =>
-      'Fehler beim Löschen der Spielvorlage, bitte erneut versuchen';
+      'Fehler beim Löschen der Spielvorlage. Bitte versuche es erneut.';
 
   @override
   String get error_deleting_group =>
-      'Fehler beim Löschen der Gruppe, bitte erneut versuchen';
+      'Fehler beim Löschen der Gruppe. Bitte versuche es erneut.';
 
   @override
   String get error_deleting_match =>
-      'Fehler beim Löschen des Spiels, bitte erneut versuchen';
+      'Fehler beim Löschen des Spiels. Bitte versuche es erneut.';
 
   @override
   String get error_editing_game =>
-      'Fehler beim Bearbeiten der Spielvorlage, bitte erneut versuchen';
+      'Fehler beim Bearbeiten der Spielvorlage. Bitte versuche es erneut.';
 
   @override
   String get error_editing_group =>
-      'Fehler beim Bearbeiten der Gruppe, bitte erneut versuchen';
+      'Fehler beim Bearbeiten der Gruppe. Bitte versuche es erneut.';
 
   @override
   String get error_editing_match =>
-      'Fehler beim Bearbeiten des Spiels, bitte erneut versuchen';
+      'Fehler beim Bearbeiten des Spiels. Bitte versuche es erneut.';
 
   @override
   String get error_editing_player =>
-      'Fehler beim Bearbeiten des/der Spieler:in, bitte erneut versuchen';
+      'Fehler beim Bearbeiten des/der Spieler:in. Bitte versuche es erneut.';
 
   @override
   String error_loading_match(String error) {
-    return 'Fehler beim Laden: $error';
+    return 'Fehler beim Laden des Spiels: $error';
   }
 
   @override
@@ -495,7 +495,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String here_is_shared_match(String matchName) {
-    return 'Hier ist das geteilte Spiel \"$matchName\"';
+    return 'Hier ist das geteilte Spiel „$matchName“';
   }
 
   @override
@@ -1247,7 +1247,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get unexpected_error => 'Ein unerwarteter Fehler ist aufgetreten.';
 
   @override
-  String get unknown_exception => 'Unbekannter Fehler (siehe Konsole)';
+  String get unknown_exception => 'Unbekannter Fehler';
 
   @override
   String get unsatisfied => 'Unzufrieden?';

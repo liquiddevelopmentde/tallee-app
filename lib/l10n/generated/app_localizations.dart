@@ -524,7 +524,7 @@ abstract class AppLocalizations {
   /// No description provided for @delete_app_data_description.
   ///
   /// In en, this message translates to:
-  /// **'Permanently delete all app data. This action is irreversible.'**
+  /// **'Delete all your local data. This action cannot be undone.'**
   String get delete_app_data_description;
 
   /// No description provided for @delete_game.
@@ -560,7 +560,7 @@ abstract class AppLocalizations {
   /// No description provided for @delete_player.
   ///
   /// In en, this message translates to:
-  /// **'Delete player?'**
+  /// **'Delete player'**
   String get delete_player;
 
   /// No description provided for @delete_player_warning_details.
@@ -674,67 +674,67 @@ abstract class AppLocalizations {
   /// No description provided for @error_creating_game.
   ///
   /// In en, this message translates to:
-  /// **'Error while creating game, please try again'**
+  /// **'Error while creating game. Please try again.'**
   String get error_creating_game;
 
   /// No description provided for @error_creating_group.
   ///
   /// In en, this message translates to:
-  /// **'Error while creating group, please try again'**
+  /// **'Error while creating group. Please try again.'**
   String get error_creating_group;
 
   /// No description provided for @error_creating_match.
   ///
   /// In en, this message translates to:
-  /// **'Error while creating match, please try again'**
+  /// **'Error while creating match. Please try again.'**
   String get error_creating_match;
 
   /// No description provided for @error_deleting_data.
   ///
   /// In en, this message translates to:
-  /// **'Error while deleting data, please try again'**
+  /// **'Error while deleting data. Please try again.'**
   String get error_deleting_data;
 
   /// No description provided for @error_deleting_game.
   ///
   /// In en, this message translates to:
-  /// **'Error while deleting game, please try again'**
+  /// **'Error while deleting game. Please try again.'**
   String get error_deleting_game;
 
   /// No description provided for @error_deleting_group.
   ///
   /// In en, this message translates to:
-  /// **'Error while deleting group, please try again'**
+  /// **'Error while deleting group. Please try again.'**
   String get error_deleting_group;
 
   /// No description provided for @error_deleting_match.
   ///
   /// In en, this message translates to:
-  /// **'Error while deleting match, please try again'**
+  /// **'Error while deleting match. Please try again.'**
   String get error_deleting_match;
 
   /// No description provided for @error_editing_game.
   ///
   /// In en, this message translates to:
-  /// **'Error while editing game, please try again'**
+  /// **'Error while editing game. Please try again.'**
   String get error_editing_game;
 
   /// No description provided for @error_editing_group.
   ///
   /// In en, this message translates to:
-  /// **'Error while editing group, please try again'**
+  /// **'Error while editing group. Please try again.'**
   String get error_editing_group;
 
   /// No description provided for @error_editing_match.
   ///
   /// In en, this message translates to:
-  /// **'Error while editing match, please try again'**
+  /// **'Error while editing match. Please try again.'**
   String get error_editing_match;
 
   /// No description provided for @error_editing_player.
   ///
   /// In en, this message translates to:
-  /// **'Error while editing player, please try again'**
+  /// **'Error while editing player. Please try again.'**
   String get error_editing_player;
 
   /// No description provided for @error_loading_match.
@@ -764,7 +764,7 @@ abstract class AppLocalizations {
   /// No description provided for @error_saving_results.
   ///
   /// In en, this message translates to:
-  /// **'Error saving results, please try again.'**
+  /// **'Error while saving results. Please try again.'**
   String get error_saving_results;
 
   /// No description provided for @error_sending_feedback.
@@ -848,7 +848,7 @@ abstract class AppLocalizations {
   /// No description provided for @format_exception.
   ///
   /// In en, this message translates to:
-  /// **'Format exception'**
+  /// **'Format error'**
   String get format_exception;
 
   /// No description provided for @game.
@@ -1340,13 +1340,13 @@ abstract class AppLocalizations {
   /// No description provided for @no_matching_local_game_found.
   ///
   /// In en, this message translates to:
-  /// **'No matching local game found.\nA new game will be created.'**
+  /// **'No matching local game found. A new game will be created.'**
   String get no_matching_local_game_found;
 
   /// No description provided for @no_matching_local_group_found.
   ///
   /// In en, this message translates to:
-  /// **'No matching local group found.\nA new group will be created.'**
+  /// **'No matching local group found. A new group will be created.'**
   String get no_matching_local_group_found;
 
   /// No description provided for @no_players.
@@ -1526,7 +1526,7 @@ abstract class AppLocalizations {
   /// No description provided for @online_sharing_title.
   ///
   /// In en, this message translates to:
-  /// **'Activate online sharing'**
+  /// **'Enable online sharing'**
   String get online_sharing_title;
 
   /// No description provided for @open_settings.
@@ -2036,7 +2036,7 @@ abstract class AppLocalizations {
   /// No description provided for @tap_import_to_continue.
   ///
   /// In en, this message translates to:
-  /// **'Tap import match to continue'**
+  /// **'Tap \"Import match\" to continue'**
   String get tap_import_to_continue;
 
   /// No description provided for @tap_to_browse.
@@ -2156,7 +2156,7 @@ abstract class AppLocalizations {
   /// No description provided for @this_cannot_be_undone.
   ///
   /// In en, this message translates to:
-  /// **'This can\'t be undone.'**
+  /// **'This action cannot be undone.'**
   String get this_cannot_be_undone;
 
   /// No description provided for @tie.
@@ -2312,7 +2312,7 @@ abstract class AppLocalizations {
   /// No description provided for @whats_new.
   ///
   /// In en, this message translates to:
-  /// **'What\'s new?'**
+  /// **'What\'s new'**
   String get whats_new;
 
   /// No description provided for @winner.
@@ -2330,7 +2330,7 @@ abstract class AppLocalizations {
   /// No description provided for @winrate.
   ///
   /// In en, this message translates to:
-  /// **'Winrate'**
+  /// **'Win rate'**
   String get winrate;
 
   /// No description provided for @worst_score.

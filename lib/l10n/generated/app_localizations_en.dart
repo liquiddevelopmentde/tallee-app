@@ -234,7 +234,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get delete_app_data_description =>
-      'Permanently delete all app data. This action is irreversible.';
+      'Delete all your local data. This action cannot be undone.';
 
   @override
   String get delete_game => 'Delete game';
@@ -261,7 +261,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get delete_match => 'Delete match';
 
   @override
-  String get delete_player => 'Delete player?';
+  String get delete_player => 'Delete player';
 
   @override
   String get delete_player_warning_details =>
@@ -330,46 +330,47 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get error_creating_game =>
-      'Error while creating game, please try again';
+      'Error while creating game. Please try again.';
 
   @override
   String get error_creating_group =>
-      'Error while creating group, please try again';
+      'Error while creating group. Please try again.';
 
   @override
   String get error_creating_match =>
-      'Error while creating match, please try again';
+      'Error while creating match. Please try again.';
 
   @override
   String get error_deleting_data =>
-      'Error while deleting data, please try again';
+      'Error while deleting data. Please try again.';
 
   @override
   String get error_deleting_game =>
-      'Error while deleting game, please try again';
+      'Error while deleting game. Please try again.';
 
   @override
   String get error_deleting_group =>
-      'Error while deleting group, please try again';
+      'Error while deleting group. Please try again.';
 
   @override
   String get error_deleting_match =>
-      'Error while deleting match, please try again';
+      'Error while deleting match. Please try again.';
 
   @override
-  String get error_editing_game => 'Error while editing game, please try again';
+  String get error_editing_game =>
+      'Error while editing game. Please try again.';
 
   @override
   String get error_editing_group =>
-      'Error while editing group, please try again';
+      'Error while editing group. Please try again.';
 
   @override
   String get error_editing_match =>
-      'Error while editing match, please try again';
+      'Error while editing match. Please try again.';
 
   @override
   String get error_editing_player =>
-      'Error while editing player, please try again';
+      'Error while editing player. Please try again.';
 
   @override
   String error_loading_match(String error) {
@@ -388,7 +389,8 @@ class AppLocalizationsEn extends AppLocalizations {
       'Reporting an error helps us identify and fix problems in Tallee!';
 
   @override
-  String get error_saving_results => 'Error saving results, please try again.';
+  String get error_saving_results =>
+      'Error while saving results. Please try again.';
 
   @override
   String get error_sending_feedback =>
@@ -436,7 +438,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get finished_matches => 'Finished matches';
 
   @override
-  String get format_exception => 'Format exception';
+  String get format_exception => 'Format error';
 
   @override
   String get game => 'Game';
@@ -714,11 +716,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get no_matching_local_game_found =>
-      'No matching local game found.\nA new game will be created.';
+      'No matching local game found. A new game will be created.';
 
   @override
   String get no_matching_local_group_found =>
-      'No matching local group found.\nA new group will be created.';
+      'No matching local group found. A new group will be created.';
 
   @override
   String get no_players => 'No players';
@@ -818,7 +820,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'To share matches via a QR code or a code, the app connects to external servers. To protect your privacy, this feature is disabled by default. All transmitted data is automatically deleted after 10 minutes. You can also share matches locally as files.';
 
   @override
-  String get online_sharing_title => 'Activate online sharing';
+  String get online_sharing_title => 'Enable online sharing';
 
   @override
   String get open_settings => 'Open settings';
@@ -1115,7 +1117,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Tap another player to create a pair';
 
   @override
-  String get tap_import_to_continue => 'Tap import match to continue';
+  String get tap_import_to_continue => 'Tap \"Import match\" to continue';
 
   @override
   String get tap_to_browse => 'Tap to browse';
@@ -1182,7 +1184,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'There is no match matching your search.';
 
   @override
-  String get this_cannot_be_undone => 'This can\'t be undone.';
+  String get this_cannot_be_undone => 'This action cannot be undone.';
 
   @override
   String get tie => 'Tie';
@@ -1268,7 +1270,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get version_copied_to_clipboard => 'Version copied to clipboard';
 
   @override
-  String get whats_new => 'What\'s new?';
+  String get whats_new => 'What\'s new';
 
   @override
   String get winner => 'Winner';
@@ -1277,7 +1279,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get winner_description => 'Choose one or more winners.';
 
   @override
-  String get winrate => 'Winrate';
+  String get winrate => 'Win rate';
 
   @override
   String get worst_score => 'Worst score';

@@ -47,7 +47,7 @@
   "contact_us_through_mail": "Kontaktiere uns gerne direkt per E-Mail, damit wir dein Problem lösen können!",
   "continue_": "Weiter",
   "contribute": "Mitwirken",
-  "contribute_description": "Tallee wird offen entwickelt. Hier kommst du zum Repository, um Bugs zu melden, Features vorzuschlagen oder selber Code beizutragen.",
+  "contribute_description": "Tallee wird offen entwickelt. Hier kommst du zum Repository, um Bugs zu melden, Features vorzuschlagen oder selbst Code beizutragen.",
   "copy_code": "Code kopieren",
   "could_not_add_player": "Spieler:in {playerName} konnte nicht hinzugefügt werden",
   "@could_not_add_player": {
@@ -78,7 +78,7 @@
   "days_ago": "vor {count} Tagen",
   "delete": "Löschen",
   "delete_all_data": "Alle Daten löschen",
-  "delete_app_data_description": "Lösche all deine lokalen Daten unwiderruflich. Dieser Vorgang kann nicht rückgängig gemacht werden.",
+  "delete_app_data_description": "Lösche all deine lokalen Daten. Dies kann nicht rückgängig gemacht werden.",
   "delete_game": "Spielvorlage löschen",
   "delete_game_with_matches_warning": "Wenn du diese Spielvorlage löschst, {count, plural, =1{wird 1 Spiel} other{werden {count} Spiele}} mit dieser Spielvorlage ebenfalls gelöscht.",
   "@delete_game_with_matches_warning": {
@@ -93,7 +93,7 @@
   "delete_match": "Spiel löschen",
   "delete_player": "Spieler:in löschen",
   "delete_player_warning_details": "Dies kann nicht rückgängig gemacht werden. Gelöschte Spieler:innen werden weiterhin in vergangenen Spielen angezeigt und in Statistiken berücksichtigt.",
-  "delete_player_warning_groups_deleted": "{count, plural, =1{Die Gruppe \"{groups}\" wird ebenfalls gelöscht, weil sonst nur noch ein Mitglied übrig wäre.} other{Folgende Gruppen werden ebenfalls gelöscht, weil sonst nur noch jeweils ein Mitglied übrig wäre: {groups}}}",
+  "delete_player_warning_groups_deleted": "{count, plural, =1{Die Gruppe „{groups}“ wird ebenfalls gelöscht, weil sonst nur noch ein Mitglied übrig wäre.} other{Folgende Gruppen werden ebenfalls gelöscht, weil sonst nur noch jeweils ein Mitglied übrig wäre: {groups}}}",
   "@delete_player_warning_groups_deleted": {
     "placeholders": {
       "count": {
@@ -120,17 +120,17 @@
   "enable": "Aktivieren",
   "end_match": "Spiel beenden",
   "enter_results": "Ergebnisse eintragen",
-  "error_creating_game": "Fehler beim Erstellen der Spielvorlage, bitte erneut versuchen",
-  "error_creating_group": "Fehler beim Erstellen der Gruppe, bitte erneut versuchen",
-  "error_creating_match": "Fehler beim Erstellen des Spiels, bitte erneut versuchen",
-  "error_deleting_data": "Fehler beim Löschen der Daten, bitte erneut versuchen",
-  "error_deleting_game": "Fehler beim Löschen der Spielvorlage, bitte erneut versuchen",
-  "error_deleting_group": "Fehler beim Löschen der Gruppe, bitte erneut versuchen",
-  "error_deleting_match": "Fehler beim Löschen des Spiels, bitte erneut versuchen",
-  "error_editing_game": "Fehler beim Bearbeiten der Spielvorlage, bitte erneut versuchen",
-  "error_editing_group": "Fehler beim Bearbeiten der Gruppe, bitte erneut versuchen",
-  "error_editing_match": "Fehler beim Bearbeiten des Spiels, bitte erneut versuchen",
-  "error_editing_player": "Fehler beim Bearbeiten des/der Spieler:in, bitte erneut versuchen",
+  "error_creating_game": "Fehler beim Erstellen der Spielvorlage. Bitte versuche es erneut.",
+  "error_creating_group": "Fehler beim Erstellen der Gruppe. Bitte versuche es erneut.",
+  "error_creating_match": "Fehler beim Erstellen des Spiels. Bitte versuche es erneut.",
+  "error_deleting_data": "Fehler beim Löschen der Daten. Bitte versuche es erneut.",
+  "error_deleting_game": "Fehler beim Löschen der Spielvorlage. Bitte versuche es erneut.",
+  "error_deleting_group": "Fehler beim Löschen der Gruppe. Bitte versuche es erneut.",
+  "error_deleting_match": "Fehler beim Löschen des Spiels. Bitte versuche es erneut.",
+  "error_editing_game": "Fehler beim Bearbeiten der Spielvorlage. Bitte versuche es erneut.",
+  "error_editing_group": "Fehler beim Bearbeiten der Gruppe. Bitte versuche es erneut.",
+  "error_editing_match": "Fehler beim Bearbeiten des Spiels. Bitte versuche es erneut.",
+  "error_editing_player": "Fehler beim Bearbeiten des/der Spieler:in. Bitte versuche es erneut.",
   "error_loading_match": "Fehler beim Laden des Spiels: {error}",
   "@error_loading_match": {
     "placeholders": {
@@ -179,7 +179,7 @@
   "group_members": "Gruppenmitglieder",
   "group_name": "Gruppenname",
   "groups": "Gruppen",
-  "here_is_shared_match": "Hier ist das geteilte Spiel \"{matchName}\"",
+  "here_is_shared_match": "Hier ist das geteilte Spiel „{matchName}“",
   "@here_is_shared_match": {
     "placeholders": {
       "matchName": {
