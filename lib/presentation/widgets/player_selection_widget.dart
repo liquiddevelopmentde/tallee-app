@@ -656,7 +656,6 @@ class _PlayerSelectionWidgetState extends State<PlayerSelectionWidget> {
   void restoreSelection(List<Team> units, List<String> movedToTopIds) {
     if (!mounted) return;
 
-    Haptics.selectionClick();
     setState(() {
       selectedUnits = [...units];
       movedToTopUnitIds
