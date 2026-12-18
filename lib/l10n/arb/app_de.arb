@@ -131,7 +131,7 @@
   "error_editing_group": "Fehler beim Bearbeiten der Gruppe, bitte erneut versuchen",
   "error_editing_match": "Fehler beim Bearbeiten des Spiels, bitte erneut versuchen",
   "error_editing_player": "Fehler beim Bearbeiten des/der Spieler:in, bitte erneut versuchen",
-  "error_loading_match": "Fehler beim Laden: {error}",
+  "error_loading_match": "Fehler beim Laden des Spiels: {error}",
   "@error_loading_match": {
     "placeholders": {
       "error": {
