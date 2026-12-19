@@ -76,21 +76,6 @@ class _OnboardingViewState extends State<OnboardingView> {
       body: SafeArea(
         child: Column(
           children: [
-            Align(
-              alignment: Alignment.centerRight,
-              child: CustomTextButton(
-                text: loc.skip,
-                style: TextStyle(
-                  color: context.talleeColors.textColor,
-                  fontWeight: FontWeight.bold,
-                ),
-                onPressed: () {
-                  SharedPreferencesService.onboardingCompleted = true;
-                  widget.onCompleted();
-                },
-              ),
-            ),
-
             // Carousel
             Expanded(
               child: PageView.builder(
