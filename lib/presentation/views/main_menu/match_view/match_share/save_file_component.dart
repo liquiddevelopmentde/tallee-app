@@ -68,7 +68,6 @@ class _SaveFileComponentState extends State<SaveFileComponent> {
               onPressed: () async {
                 await RemoteShareService().saveMatchToCustomLocation(
                   widget.match,
-                  dialogTitle: loc.choose_where_to_save,
                 );
               },
             ),
