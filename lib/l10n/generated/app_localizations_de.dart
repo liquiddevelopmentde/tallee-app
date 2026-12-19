@@ -106,10 +106,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get choose_types => 'Typen wählen';
 
   @override
-  String get choose_where_to_save =>
-      'Wähle aus, wo du dein Match speichern möchtest:';
-
-  @override
   String get close => 'Schließen';
 
   @override
