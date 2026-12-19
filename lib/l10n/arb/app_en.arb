@@ -452,7 +452,7 @@
   "total_matches": "Total matches",
   "total_score": "Total score",
   "total_wins": "Total wins",
-  "tour_end_hint_content": "You can restart the tour at any time in the settings.",
+  "tour_end_hint_content": "You can restart the tour anytime from the settings.",
   "tour_end_hint_title": "Didn't quite follow along?",
   "type": "Type",
   "type_filter_description": "All statistics matching any of the selected types are displayed.",
