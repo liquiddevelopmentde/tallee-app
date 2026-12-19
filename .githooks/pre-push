@@ -2,9 +2,10 @@
 # Validates branch names before a new branch is pushed (see CONTRIBUTING.md).
 # Format: <type>/<issue>-<short-description>, e.g. feature/123-timer-mode
 
-types="bug|dependencies|documentation|enhancement|feature|hotfix|refactoring|setup|testing"
+types="bug|dependencies|documentation|enhancement|feature|hotfix|refactoring|release|setup|testing"
 chars="abcdefghijklmnopqrstuvwxyz0123456789"
 pattern="^($types)/([0-9]+-)?[$chars]+(-[$chars]+)*$"
+release_pattern="^release/[0-9]+\.[0-9]+\.[0-9]+$"
 zero="0000000000000000000000000000000000000000"
 
 status=0
@@ -22,6 +23,7 @@ while read -r local_ref local_sha remote_ref remote_sha; do
   esac
 
   printf '%s' "$branch" | LC_ALL=C grep -Eq "$pattern" && continue
+  printf '%s' "$branch" | LC_ALL=C grep -Eq "$release_pattern" && continue
 
   hint=""
   if printf '%s' "$branch" | LC_ALL=C grep -q '[^ -~]'; then
@@ -30,19 +32,23 @@ while read -r local_ref local_sha remote_ref remote_sha; do
   fi
 
   cat >&2 <<EOF
-✖ Branch name does not follow the branch guidelines:
+Branch name does not follow the branch guidelines:
 
     $branch
 
   Expected: <type>/<issue>-<short-description>
   Types:    bug, dependencies, documentation, enhancement, feature,
-            hotfix, refactoring, setup, testing
+            hotfix, refactoring, release, setup, testing
   Use lowercase English letters (a-z), digits and hyphens only.$hint
 
   Example:  feature/123-timer-mode
 
+  For release branches use the following pattern:
+
+  release/<major>.<minor>.<patch>
+
   Rename:   git branch -m <new-name>
-  See CONTRIBUTING.md → Branch Guidelines
+  See Branch Guidelines in CONTRIBUTING.md for further information.
 EOF
   status=1
 done
