@@ -103,9 +103,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get choose_types => 'Choose types';
 
   @override
-  String get choose_where_to_save => 'Choose where to save your match:';
-
-  @override
   String get close => 'Close';
 
   @override

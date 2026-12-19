@@ -106,10 +106,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get choose_types => 'Typen wählen';
 
   @override
-  String get choose_where_to_save =>
-      'Wähle aus, wo du dein Spiel speichern möchtest:';
-
-  @override
   String get close => 'Schließen';
 
   @override
@@ -260,7 +256,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get delete_group_warning_details =>
-      'Dies kann nicht rückgängig gemacht werden. Die Gruppe wird aus allen Spielen entfernt, die Mitglieder bleiben jedoch weiterhin dem Spiel zugeordnet.';
+      'Dies kann nicht rückgängig gemacht werden. Die Gruppe wird aus allen Spielen entfernt, die Mitglieder bleiben jedoch weiterhin den Spielen zugeordnet.';
 
   @override
   String get delete_match => 'Spiel löschen';
@@ -825,7 +821,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get online_sharing_info_text =>
-      'Für das Teilen von Spielen per QR-Code oder über einen Code stellt die App eine Verbindung zu externen Servern her. Zum Schutz deiner Daten ist diese Funktion standardmäßig deaktiviert. Alle übertragenen Daten werden nach 10 Minuten automatisch gelöscht. Du kannst Spiele auch lokal als Datei teilen.';
+      'Für das Teilen von Spielen per QR-Code oder Code stellt die App eine Verbindung zu externen Servern her. Zum Schutz deiner Daten ist diese Funktion standardmäßig deaktiviert. Alle übertragenen Daten werden nach 10 Minuten automatisch gelöscht. Du kannst Spiele auch lokal als Datei teilen.';
 
   @override
   String get online_sharing_title => 'Online-Teilen aktivieren';

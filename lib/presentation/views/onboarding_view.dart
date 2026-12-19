@@ -1,3 +1,5 @@
+import 'dart:ui';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:tallee/core/extensions/extensions.dart';
 import 'package:tallee/core/theme/app_colors.dart';
@@ -38,6 +40,12 @@ class _OnboardingViewState extends State<OnboardingView> {
   int currentPage = 0;
 
   @override
+  void dispose() {
+    pageController.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     final loc = AppLocalizations.of(context);
 
@@ -76,21 +84,6 @@ class _OnboardingViewState extends State<OnboardingView> {
       body: SafeArea(
         child: Column(
           children: [
-            Align(
-              alignment: Alignment.centerRight,
-              child: CustomTextButton(
-                text: loc.skip,
-                style: TextStyle(
-                  color: context.talleeColors.textColor,
-                  fontWeight: FontWeight.bold,
-                ),
-                onPressed: () {
-                  SharedPreferencesService.onboardingCompleted = true;
-                  widget.onCompleted();
-                },
-              ),
-            ),
-
             // Carousel
             Expanded(
               child: PageView.builder(
@@ -149,24 +142,40 @@ class _OnboardingViewState extends State<OnboardingView> {
             const SizedBox(height: 40),
 
             // Page Dots
-            Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: List.generate(
-                pages.length,
-                (index) => AnimatedContainer(
-                  curve: Curves.fastOutSlowIn,
-                  duration: const Duration(milliseconds: 300),
-                  margin: const EdgeInsets.only(right: 8),
-                  height: 8,
-                  width: currentPage == index ? 24 : 8,
-                  decoration: BoxDecoration(
-                    color: currentPage == index
-                        ? AppColors.primaryColor
-                        : context.talleeColors.textColor.withValues(alpha: 0.3),
-                    borderRadius: BorderRadius.circular(4),
-                  ),
-                ),
-              ),
+            AnimatedBuilder(
+              animation: pageController,
+              builder: (context, _) {
+                final page = pageScrollPosition();
+                final inactiveColor = context.talleeColors.textColor.withValues(
+                  alpha: 0.3,
+                );
+
+                return Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: List.generate(pages.length, (index) {
+                    // 1 = page is current page
+                    // 0 = page is completely hidden
+                    final activeness = (1 - (page - index).abs()).clamp(
+                      0.0,
+                      1.0,
+                    );
+
+                    return Container(
+                      margin: const EdgeInsets.only(right: 8),
+                      height: 8,
+                      width: lerpDouble(8, 24, activeness),
+                      decoration: BoxDecoration(
+                        color: Color.lerp(
+                          inactiveColor,
+                          AppColors.primaryColor,
+                          activeness,
+                        ),
+                        borderRadius: BorderRadius.circular(4),
+                      ),
+                    );
+                  }),
+                );
+              },
             ),
 
             Padding(
@@ -196,5 +205,14 @@ class _OnboardingViewState extends State<OnboardingView> {
         ),
       ),
     );
+  }
+
+  /// Returns the current page position of the [pageController].
+  double pageScrollPosition() {
+    final hasPage =
+        pageController.hasClients && pageController.position.haveDimensions;
+    return hasPage
+        ? pageController.page ?? currentPage.toDouble()
+        : currentPage.toDouble();
   }
 }
