@@ -283,7 +283,7 @@ class TeamDao extends DatabaseAccessor<AppDatabase> with _$TeamDaoMixin {
     required String teamId,
     required String matchId,
     required int score,
-  }) async {
+  }) => transaction(() async {
     final rowsAffected =
         await (update(teamTable)..where((t) => t.id.equals(teamId))).write(
           TeamTableCompanion(score: Value(score)),
@@ -299,18 +299,18 @@ class TeamDao extends DatabaseAccessor<AppDatabase> with _$TeamDaoMixin {
     }
 
     return rowsAffected > 0;
-  }
+  });
 
   Future<bool> removeScoreForTeam({
     required String teamId,
     required String matchId,
-  }) async {
+  }) => transaction(() async {
     await (update(teamTable)..where((t) => t.id.equals(teamId))).write(
       const TeamTableCompanion(score: Value(null)),
     );
     await _deleteAllScoresForMembersOfTeam(teamId: teamId, matchId: matchId);
     return true;
-  }
+  });
 
   /// Removes the scores for all teams in the match with the given [matchId] by
   /// setting their scores to null and deleting all player scores.
@@ -318,7 +318,7 @@ class TeamDao extends DatabaseAccessor<AppDatabase> with _$TeamDaoMixin {
   Future<bool> removeAllTeamScores({
     required String matchId,
     bool removeEndedAt = true,
-  }) async {
+  }) => transaction(() async {
     // collect all teamIds for the given matchId from playerMatchTable
     final teamIds =
         await (selectOnly(playerMatchTable)
@@ -341,7 +341,7 @@ class TeamDao extends DatabaseAccessor<AppDatabase> with _$TeamDaoMixin {
       removeEndedAt: removeEndedAt,
     );
     return rowsAffected > 0;
-  }
+  });
 
   /* Delete */
 
@@ -368,7 +368,7 @@ class TeamDao extends DatabaseAccessor<AppDatabase> with _$TeamDaoMixin {
   Future<bool> setWinnerTeams({
     required List<Team> winners,
     required String matchId,
-  }) async {
+  }) => transaction(() async {
     // Reset all team scores without reopening the match
     await removeAllTeamScores(matchId: matchId, removeEndedAt: false);
 
@@ -381,7 +381,7 @@ class TeamDao extends DatabaseAccessor<AppDatabase> with _$TeamDaoMixin {
       );
     }
     return success;
-  }
+  });
 
   /// Removes the winner status from all Teams with the given [matchId] by setting its score to null.
   /// Returns `true` if the score was updated successfully, `false` otherwise.
@@ -394,7 +394,7 @@ class TeamDao extends DatabaseAccessor<AppDatabase> with _$TeamDaoMixin {
   Future<bool> setLoserTeam({
     required String teamId,
     required String matchId,
-  }) async {
+  }) => transaction(() async {
     // Reset all team scores without reopening the match
     await removeAllTeamScores(matchId: matchId, removeEndedAt: false);
 
@@ -406,7 +406,7 @@ class TeamDao extends DatabaseAccessor<AppDatabase> with _$TeamDaoMixin {
     );
 
     return success;
-  }
+  });
 
   /// Removes the loser from the match with the given [matchId] by setting its score to null.
   /// Returns `true` if the score was updated successfully, `false` otherwise.
@@ -418,7 +418,7 @@ class TeamDao extends DatabaseAccessor<AppDatabase> with _$TeamDaoMixin {
   Future<bool> setTeamPlacements({
     required String matchId,
     required List<Team> teams,
-  }) async {
+  }) => transaction(() async {
     List<bool?> success = List.generate(teams.length, (index) => null);
     for (int i = 0; i < teams.length; i++) {
       success[i] = await updateTeamScore(
@@ -428,7 +428,7 @@ class TeamDao extends DatabaseAccessor<AppDatabase> with _$TeamDaoMixin {
       );
     }
     return success.every((result) => result == true);
-  }
+  });
 
   /// Helper method to delete all scores for members of a team in a specific match.
   Future<bool> _deleteAllScoresForMembersOfTeam({

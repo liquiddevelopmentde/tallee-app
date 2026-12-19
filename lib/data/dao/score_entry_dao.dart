@@ -341,7 +341,7 @@ class ScoreEntryDao extends DatabaseAccessor<AppDatabase>
   Future<bool> setWinners({
     required List<Player> winners,
     required String matchId,
-  }) async {
+  }) => transaction(() async {
     // Clear previous winners if exists
     await deleteAllScoresForMatch(matchId: matchId, removeEndedAt: false);
     if (winners.isEmpty) return false;
@@ -365,7 +365,7 @@ class ScoreEntryDao extends DatabaseAccessor<AppDatabase>
     });
 
     return true;
-  }
+  });
 
   /* Loser handling */
 
@@ -373,27 +373,25 @@ class ScoreEntryDao extends DatabaseAccessor<AppDatabase>
       await getLoser(matchId: matchId) != null;
 
   // Setting the loser for a game and clearing previous loser if exists.
-  Future<bool> setLoser({
-    required String matchId,
-    required String playerId,
-  }) async {
-    // Clear previous losers if exists
-    await deleteAllScoresForMatch(matchId: matchId, removeEndedAt: false);
+  Future<bool> setLoser({required String matchId, required String playerId}) =>
+      transaction(() async {
+        // Clear previous losers if exists
+        await deleteAllScoresForMatch(matchId: matchId, removeEndedAt: false);
 
-    // Set the losers score to 0
-    final rowsAffected = await into(scoreEntryTable).insert(
-      ScoreEntryTableCompanion.insert(
-        playerId: playerId,
-        matchId: matchId,
-        roundNumber: 0,
-        score: const Value(0),
-        change: 0,
-      ),
-      mode: InsertMode.insertOrReplace,
-    );
+        // Set the losers score to 0
+        final rowsAffected = await into(scoreEntryTable).insert(
+          ScoreEntryTableCompanion.insert(
+            playerId: playerId,
+            matchId: matchId,
+            roundNumber: 0,
+            score: const Value(0),
+            change: 0,
+          ),
+          mode: InsertMode.insertOrReplace,
+        );
 
-    return rowsAffected > 0;
-  }
+        return rowsAffected > 0;
+      });
 
   /// Retrieves the loser of a match by looking for a score entry where score
   /// is 0. Returns `null` if no player found, else the first with the score.
@@ -425,7 +423,7 @@ class ScoreEntryDao extends DatabaseAccessor<AppDatabase>
   ///
   /// Returns `true` if the loser was removed, `false` if there are multiple
   /// scores or if the loser cannot be removed.
-  Future<bool> removeLoser({required String matchId}) async {
+  Future<bool> removeLoser({required String matchId}) => transaction(() async {
     final scores = await getAllMatchScores(matchId: matchId);
 
     if (scores.length > 1) {
@@ -433,7 +431,7 @@ class ScoreEntryDao extends DatabaseAccessor<AppDatabase>
     } else {
       return await deleteAllScoresForMatch(matchId: matchId);
     }
-  }
+  });
 
   /* placement handling */
 
@@ -444,7 +442,7 @@ class ScoreEntryDao extends DatabaseAccessor<AppDatabase>
   Future<bool> setPlacements({
     required String matchId,
     required List<Player> players,
-  }) async {
+  }) => transaction(() async {
     var success = true;
     for (int i = 0; i < players.length; i++) {
       success &= await db.scoreEntryDao.addScore(
@@ -454,5 +452,5 @@ class ScoreEntryDao extends DatabaseAccessor<AppDatabase>
       );
     }
     return success;
-  }
+  });
 }
