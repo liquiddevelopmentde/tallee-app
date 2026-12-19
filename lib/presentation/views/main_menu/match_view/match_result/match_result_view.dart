@@ -54,7 +54,10 @@ class _MatchResultViewState extends State<MatchResultView> {
 
   /// Future for awaiting the end of an current running save
   Future<bool>? currentRunningSave;
-  bool hasPendingChanges = false;
+
+  /// Whether the input changed since the last successful save.
+  bool hasUnsavedChanges = false;
+
   late final AppLifecycleListener lifecycleListener;
 
   /// Flag for pressing the "end match" button
@@ -111,7 +114,8 @@ class _MatchResultViewState extends State<MatchResultView> {
   @override
   void dispose() {
     lifecycleListener.dispose();
-    processAutoSave();
+    final callback = widget.onWinnerChanged;
+    processAutoSave().whenComplete(() => callback?.call());
     super.dispose();
   }
 
@@ -244,7 +248,9 @@ class _MatchResultViewState extends State<MatchResultView> {
                       text: loc.end_match,
                       onPressed: canSave
                           ? () async {
-                              final success = await processAutoSave();
+                              final success = await processAutoSave(
+                                force: true,
+                              );
 
                               if (!success) {
                                 if (!context.mounted) return;
@@ -287,43 +293,46 @@ class _MatchResultViewState extends State<MatchResultView> {
     );
   }
 
-  /// Triggers the auto save
+  /// Marks the input as changed and schedules an automatic save.
   void triggerAutoSave() {
     if (!isAutoSaveEnabled) return;
+    hasUnsavedChanges = true;
     autoSaveTimer?.cancel();
     autoSaveTimer = Timer(autoSaveDelay, processAutoSave);
   }
 
-  /// Saves the pending changes. Returns whether it succeeded.
-  /// Prevents running two saves at once.
-  Future<bool> processAutoSave() {
+  /// Saves the unsaved changes immediately. Returns whether it succeeded.
+  /// Only saves if changes happen, unless [force] is true.
+  Future<bool> processAutoSave({bool force = false}) {
     autoSaveTimer?.cancel();
 
     // Prevents error snack bar when match is already finished
     if (!isAutoSaveEnabled) return Future.value(true);
 
-    if (currentRunningSave != null) {
-      hasPendingChanges = true;
-      return currentRunningSave!;
-    }
+    if (currentRunningSave != null) return currentRunningSave!;
+
+    if (!force && !hasUnsavedChanges) return Future.value(true);
 
     return currentRunningSave = saveUntilAllChangesProcessed().whenComplete(
       () => currentRunningSave = null,
     );
   }
 
-  /// Saves again as long as [hasPendingChanges] is true.
-  /// Returns the result of the last save, which contains all changes.
+  /// Saves again as long as changes were made during the previous save.
+  /// Returns the result of the last save.
   Future<bool> saveUntilAllChangesProcessed() async {
     bool success;
     do {
-      hasPendingChanges = false;
+      hasUnsavedChanges = false;
       try {
         success = await saveResults();
-      } catch (_) {
+      } catch (error) {
         success = false;
       }
-    } while (hasPendingChanges);
+    } while (hasUnsavedChanges && success);
+
+    // Keep dirty state, so next trigger saves them
+    if (!success) hasUnsavedChanges = true;
     return success;
   }
 
@@ -465,7 +474,6 @@ class _MatchResultViewState extends State<MatchResultView> {
       success = await handleLives();
     }
 
-    widget.onWinnerChanged?.call();
     return success;
   }
 
