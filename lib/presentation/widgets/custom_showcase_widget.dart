@@ -18,7 +18,7 @@ class CustomShowcaseWidget extends StatelessWidget {
     this.disposeOnTap,
     this.targetBorderRadius,
     this.targetPadding = EdgeInsets.zero,
-    this.showSkipButton = true
+    this.showSkipButton = true,
   });
 
   final GlobalKey showcaseKey;
@@ -55,22 +55,24 @@ class CustomShowcaseWidget extends StatelessWidget {
       disposeOnTap: disposeOnTap,
       disableMovingAnimation: true,
       tooltipPosition: tooltipPosition,
-      floatingActionWidget: showSkipButton ? FloatingActionWidget.directional(
-        textDirection: Directionality.of(context),
-        top: MediaQuery.paddingOf(context).top + 55,
-        end: 0,
-        child: CustomTextButton(
-          text: AppLocalizations.of(context).skip,
-          style: TextStyle(
-            color: context.talleeColors.navBarItemSelectedColor,
-            fontWeight: FontWeight.bold,
-          ),
-          onPressed: () {
-            showcaseProvider.skipTour();
-            ShowcaseView.get().dismiss();
-          },
-        ),
-      ) : null,
+      floatingActionWidget: showSkipButton
+          ? FloatingActionWidget.directional(
+              textDirection: Directionality.of(context),
+              top: MediaQuery.paddingOf(context).top + 55,
+              end: 0,
+              child: CustomTextButton(
+                text: AppLocalizations.of(context).skip,
+                style: TextStyle(
+                  color: context.talleeColors.navBarItemSelectedColor,
+                  fontWeight: FontWeight.bold,
+                ),
+                onPressed: () {
+                  showcaseProvider.skipTour();
+                  ShowcaseView.get().dismiss();
+                },
+              ),
+            )
+          : null,
       child: child,
     );
   }
