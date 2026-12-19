@@ -108,21 +108,14 @@ class RemoteShareService {
     );
   }
 
-  Future<void> saveMatchToCustomLocation(
-    Match match, {
-    required String dialogTitle,
-  }) async {
+  Future<void> saveMatchToCustomLocation(Match match) async {
     String formattedMatchName = match.name.toSafeFilename();
     var filename = '$formattedMatchName.$MATCH_FILE_EXTENSION';
 
     String jsonString = jsonEncode(match.toJson());
     Uint8List fileBytes = utf8.encode(jsonString);
 
-    await FilePicker.saveFile(
-      dialogTitle: dialogTitle,
-      fileName: filename,
-      bytes: fileBytes,
-    );
+    await FilePicker.saveFile(fileName: filename, bytes: fileBytes);
   }
 
   /// Parses and validates a match JSON string against schemas and content rules.

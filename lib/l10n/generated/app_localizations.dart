@@ -275,12 +275,6 @@ abstract class AppLocalizations {
   /// **'Choose Types'**
   String get choose_types;
 
-  /// No description provided for @choose_where_to_save.
-  ///
-  /// In en, this message translates to:
-  /// **'Choose where to save your match:'**
-  String get choose_where_to_save;
-
   /// No description provided for @close.
   ///
   /// In en, this message translates to:
