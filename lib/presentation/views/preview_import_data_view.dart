@@ -223,6 +223,7 @@ class _PreviewImportDataViewState extends State<PreviewImportDataView> {
             ),
             Column(
               mainAxisSize: MainAxisSize.min,
+              spacing: 8,
               children: [
                 BottomAnimatedButton(
                   text: loc.confirm,

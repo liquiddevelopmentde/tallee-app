@@ -156,7 +156,6 @@ class _BottomAnimatedButtonState extends State<BottomAnimatedButton> {
                   ),
               decoration: buttonDecoration,
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-              margin: const EdgeInsets.symmetric(vertical: 4),
               child: Text(
                 widget.text,
                 style: textStyle,

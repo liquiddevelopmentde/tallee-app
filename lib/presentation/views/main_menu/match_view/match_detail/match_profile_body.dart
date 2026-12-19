@@ -225,6 +225,7 @@ class MatchProfileBody extends StatelessWidget {
 
     if (isPreview) {
       return Column(
+        spacing: 8,
         children: [
           Expanded(child: content),
           BottomAnimatedButton(text: loc.import_match, onPressed: onConfirm),
