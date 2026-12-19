@@ -1,4 +1,48 @@
 extension StringExtension on String {
+  /// Maps lowercase letters with diacritics to their base letters.
+  static const Map<String, String> _diacriticBaseLetters = {
+    'à': 'a',
+    'á': 'a',
+    'â': 'a',
+    'ã': 'a',
+    'ä': 'a',
+    'å': 'a',
+    'æ': 'ae',
+    'ç': 'c',
+    'č': 'c',
+    'ć': 'c',
+    'è': 'e',
+    'é': 'e',
+    'ê': 'e',
+    'ë': 'e',
+    'ì': 'i',
+    'í': 'i',
+    'î': 'i',
+    'ï': 'i',
+    'ñ': 'n',
+    'ń': 'n',
+    'ò': 'o',
+    'ó': 'o',
+    'ô': 'o',
+    'õ': 'o',
+    'ö': 'o',
+    'ø': 'o',
+    'œ': 'oe',
+    'š': 's',
+    'ś': 's',
+    'ß': 'ss',
+    'ù': 'u',
+    'ú': 'u',
+    'û': 'u',
+    'ü': 'u',
+    'ý': 'y',
+    'ÿ': 'y',
+    'ž': 'z',
+    'ź': 'z',
+    'ż': 'z',
+    'ł': 'l',
+  };
+
   /// Compares this string with [other] alphabetically, ignoring
   /// upper-/lowercase and diacritics.
   int compareIgnoringCaseTo(String other) {
@@ -40,51 +84,6 @@ extension StringExtension on String {
   }
 }
 
-/// A [Comparator] that orders strings alphabetically, ignoring case and
-/// diacritics. See [StringExtension.compareIgnoringCaseTo].
-/// Combine with `package:collection`'s `compareBy` / `then` to sort by a name.
+/// Helper function that forwards compareIgnoringCaseTo as function instead of
+/// string method.
 int compareIgnoringCase(String a, String b) => a.compareIgnoringCaseTo(b);
-
-/// Maps lowercase letters with diacritics to their base letter(s).
-const Map<String, String> _diacriticBaseLetters = {
-  'à': 'a',
-  'á': 'a',
-  'â': 'a',
-  'ã': 'a',
-  'ä': 'a',
-  'å': 'a',
-  'æ': 'ae',
-  'ç': 'c',
-  'č': 'c',
-  'ć': 'c',
-  'è': 'e',
-  'é': 'e',
-  'ê': 'e',
-  'ë': 'e',
-  'ì': 'i',
-  'í': 'i',
-  'î': 'i',
-  'ï': 'i',
-  'ñ': 'n',
-  'ń': 'n',
-  'ò': 'o',
-  'ó': 'o',
-  'ô': 'o',
-  'õ': 'o',
-  'ö': 'o',
-  'ø': 'o',
-  'œ': 'oe',
-  'š': 's',
-  'ś': 's',
-  'ß': 'ss',
-  'ù': 'u',
-  'ú': 'u',
-  'û': 'u',
-  'ü': 'u',
-  'ý': 'y',
-  'ÿ': 'y',
-  'ž': 'z',
-  'ź': 'z',
-  'ż': 'z',
-  'ł': 'l',
-};
