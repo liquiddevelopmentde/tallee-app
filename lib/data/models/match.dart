@@ -4,6 +4,7 @@ import 'package:clock/clock.dart';
 import 'package:collection/collection.dart';
 import 'package:tallee/core/constants/constants.dart';
 import 'package:tallee/core/enums.dart';
+import 'package:tallee/core/extensions/string_extensions.dart';
 import 'package:tallee/data/models/game.dart';
 import 'package:tallee/data/models/group.dart';
 import 'package:tallee/data/models/player.dart';
@@ -80,6 +81,33 @@ class Match {
     if (rounds.isEmpty) return 0;
     return rounds.reduce(max) + 1;
   }
+
+  /// The teams of this match sorted by their score, then by name.
+  /// Teams without a score are always placed last.
+  List<Team> teamsSortedByScore({bool ascending = false}) =>
+      List.of(teams ?? <Team>[])..sort(
+        _scoreOrder(ascending)
+            .compareBy<Team>((t) => t.score)
+            .then(compareIgnoringCase.compareBy((t) => t.name)),
+      );
+
+  /// The players of this match sorted by their current score, then by name.
+  /// Players without a score are always placed last.
+  List<Player> playersSortedByScore({bool ascending = false}) =>
+      List.of(players)..sort(
+        _scoreOrder(ascending)
+            .compareBy<Player>((p) => scoresByRound[p.id]?.lastOrNull?.change)
+            .then(compareIgnoringCase.compareBy((p) => p.name)),
+      );
+
+  /// Compares scores in the given direction, placing null scores last.
+  static Comparator<int?> _scoreOrder(bool ascending) => (a, b) {
+    if (a == null || b == null) {
+      if (a == b) return 0;
+      return a == null ? 1 : -1;
+    }
+    return ascending ? a.compareTo(b) : b.compareTo(a);
+  };
 
   @override
   String toString() =>

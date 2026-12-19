@@ -792,6 +792,117 @@ void main() {
       );
     });
 
+    group('playersSortedByScore and teamsSortedByScore', () {
+      Match matchWithScores(Map<Player, int?> scores) => Match(
+        name: 'Sorted Match',
+        game: testGame,
+        players: scores.keys.toList().reversed.toList(),
+        scoresByRound: {
+          for (final e in scores.entries)
+            if (e.value != null) e.key.id: [ScoreEntry(change: e.value)],
+        },
+      );
+
+      test(
+        'playersSortedByScore() sorts descending by score, then by name',
+        () {
+          final match = matchWithScores({
+            testPlayer1: 1,
+            testPlayer2: 5,
+            testPlayer3: 1,
+            testPlayer4: 3,
+          });
+          expect(match.playersSortedByScore(), [
+            testPlayer2,
+            testPlayer4,
+            testPlayer1,
+            testPlayer3,
+          ]);
+        },
+      );
+
+      test('playersSortedByScore() sorts ascending by score, then by name', () {
+        final match = matchWithScores({
+          testPlayer1: 1,
+          testPlayer2: 5,
+          testPlayer3: 1,
+          testPlayer4: 3,
+        });
+        expect(match.playersSortedByScore(ascending: true), [
+          testPlayer1,
+          testPlayer3,
+          testPlayer4,
+          testPlayer2,
+        ]);
+      });
+
+      test('playersSortedByScore() places players without score last', () {
+        final match = matchWithScores({
+          testPlayer1: null,
+          testPlayer2: 0,
+          testPlayer3: null,
+        });
+        expect(match.playersSortedByScore(ascending: true), [
+          testPlayer2,
+          testPlayer1,
+          testPlayer3,
+        ]);
+        expect(match.playersSortedByScore(), [
+          testPlayer2,
+          testPlayer1,
+          testPlayer3,
+        ]);
+      });
+
+      test('playersSortedByScore() uses the latest round as score', () {
+        final match = Match(
+          name: 'Sorted Match',
+          game: testGame,
+          players: [testPlayer1, testPlayer2],
+          scoresByRound: {
+            testPlayer1.id: [
+              ScoreEntry(roundNumber: 1, change: 10),
+              ScoreEntry(roundNumber: 2, change: 1),
+            ],
+            testPlayer2.id: [ScoreEntry(roundNumber: 1, change: 5)],
+          },
+        );
+        expect(match.playersSortedByScore(), [testPlayer2, testPlayer1]);
+      });
+
+      test('playersSortedByScore() does not modify match.players', () {
+        final match = matchWithScores({testPlayer1: 1, testPlayer2: 5});
+        final original = List.of(match.players);
+        match.playersSortedByScore();
+        expect(match.players, original);
+      });
+
+      test(
+        'teamsSortedByScore() sorts by score, then by name, without score last',
+        () {
+          final teamA = Team(name: 'Team A', members: [testPlayer1], score: 2);
+          final teamB = Team(name: 'team b', members: [testPlayer2], score: 7);
+          final teamC = Team(name: 'Team C', members: [testPlayer3], score: 2);
+          final teamD = Team(name: 'Team D', members: [testPlayer4]);
+          final match = Match(
+            name: 'Sorted Team Match',
+            game: testGame,
+            players: [testPlayer1, testPlayer2, testPlayer3, testPlayer4],
+            isTeamMatch: true,
+            teams: [teamD, teamC, teamB, teamA],
+          );
+
+          expect(match.teamsSortedByScore(), [teamB, teamA, teamC, teamD]);
+          expect(match.teamsSortedByScore(ascending: true), [
+            teamA,
+            teamC,
+            teamB,
+            teamD,
+          ]);
+        },
+      );
+    });
+
     test(
       'lives match persists remaining lives and is not marked as a tie',
       () async {
