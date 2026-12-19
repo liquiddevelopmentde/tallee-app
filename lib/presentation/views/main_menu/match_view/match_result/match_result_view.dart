@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:collection/collection.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
@@ -45,6 +47,21 @@ class _MatchResultViewState extends State<MatchResultView> {
   /// Scores entered for each player/team
   Map<dynamic, int?> scores = {};
 
+  /* Auto save variables */
+
+  static const autoSaveDelay = Duration(milliseconds: 800);
+  Timer? autoSaveTimer;
+
+  /// Future for awaiting the end of an current running save
+  Future<bool>? currentRunningSave;
+  bool hasPendingChanges = false;
+  late final AppLifecycleListener lifecycleListener;
+
+  /// Flag for pressing the "end match" button
+  bool hasEnded = false;
+
+  bool get isAutoSaveEnabled => match.endedAt == null && !hasEnded;
+
   Match get match => widget.match;
 
   Ruleset get ruleset => match.game.ruleset;
@@ -83,7 +100,19 @@ class _MatchResultViewState extends State<MatchResultView> {
   void initState() {
     db = context.read<AppDatabase>();
     initData();
+
+    lifecycleListener = AppLifecycleListener(
+      onInactive: processAutoSave,
+      onHide: processAutoSave,
+    );
     super.initState();
+  }
+
+  @override
+  void dispose() {
+    lifecycleListener.dispose();
+    processAutoSave();
+    super.dispose();
   }
 
   @override
@@ -98,8 +127,6 @@ class _MatchResultViewState extends State<MatchResultView> {
             ShowcaseView.get().dismiss();
           } catch (_) {}
         }
-        // Auto-Save if match is still ongoing
-        if (match.endedAt == null) saveResults();
       },
       child: Scaffold(
         backgroundColor: context.talleeColors.backgroundColor,
@@ -112,16 +139,24 @@ class _MatchResultViewState extends State<MatchResultView> {
                         ? LiveEditView.lives(
                             match: widget.match,
                             initialScores: scores,
-                            onScoresChanged: (newScores) => setState(
-                              () => scores = Map<dynamic, int?>.from(newScores),
-                            ),
+                            onScoresChanged: (newScores) {
+                              setState(
+                                () =>
+                                    scores = Map<dynamic, int?>.from(newScores),
+                              );
+                              triggerAutoSave();
+                            },
                           )
                         : LiveEditView.score(
                             match: widget.match,
                             initialScores: scores,
-                            onScoresChanged: (newScores) => setState(
-                              () => scores = Map<dynamic, int?>.from(newScores),
-                            ),
+                            onScoresChanged: (newScores) {
+                              setState(
+                                () =>
+                                    scores = Map<dynamic, int?>.from(newScores),
+                              );
+                              triggerAutoSave();
+                            },
                           )
                   : Container(
                       margin: const EdgeInsets.symmetric(
@@ -156,21 +191,25 @@ class _MatchResultViewState extends State<MatchResultView> {
                             if (ruleset.isWinner)
                               SelectWinnerWidget(
                                 match: widget.match,
-                                onPlayersSelected: (List<Player> players) {
+                                onPlayersSelected: (players) {
                                   setState(() => selectedPlayers = players);
+                                  triggerAutoSave();
                                 },
-                                onTeamsSelected: (List<Team> teams) {
+                                onTeamsSelected: (teams) {
                                   setState(() => selectedTeams = teams);
+                                  triggerAutoSave();
                                 },
                               )
                             else
                               SelectLooserWidget(
                                 match: widget.match,
-                                onPlayerSelected: (Player? player) {
+                                onPlayerSelected: (player) {
                                   setState(() => selectedPlayers = [?player]);
+                                  triggerAutoSave();
                                 },
-                                onTeamSelected: (Team? team) {
+                                onTeamSelected: (team) {
                                   setState(() => selectedTeams = [?team]);
+                                  triggerAutoSave();
                                 },
                               ),
 
@@ -182,9 +221,11 @@ class _MatchResultViewState extends State<MatchResultView> {
                               players: allPlayers,
                               onTeamOrderChanged: (teams) {
                                 setState(() => allTeams = teams);
+                                triggerAutoSave();
                               },
                               onPlayerOrderChanged: (players) {
                                 setState(() => allPlayers = players);
+                                triggerAutoSave();
                               },
                             ),
                         ],
@@ -203,16 +244,17 @@ class _MatchResultViewState extends State<MatchResultView> {
                       text: loc.end_match,
                       onPressed: canSave
                           ? () async {
-                              final success = await saveResults();
+                              final success = await processAutoSave();
 
-                              if (success) {
-                                await endMatch();
-                                if (context.mounted) Navigator.pop(context);
-                              } else {
+                              if (!success) {
                                 if (!context.mounted) return;
                                 context.showSnackBar(
                                   message: loc.error_saving_results,
                                 );
+                              } else {
+                                hasEnded = true;
+                                await endMatch();
+                                if (context.mounted) Navigator.pop(context);
                               }
                             }
                           : null,
@@ -243,6 +285,46 @@ class _MatchResultViewState extends State<MatchResultView> {
         ),
       ),
     );
+  }
+
+  /// Triggers the auto save
+  void triggerAutoSave() {
+    if (!isAutoSaveEnabled) return;
+    autoSaveTimer?.cancel();
+    autoSaveTimer = Timer(autoSaveDelay, processAutoSave);
+  }
+
+  /// Saves the pending changes. Returns whether it succeeded.
+  /// Prevents running two saves at once.
+  Future<bool> processAutoSave() {
+    autoSaveTimer?.cancel();
+
+    // Prevents error snack bar when match is already finished
+    if (!isAutoSaveEnabled) return Future.value(true);
+
+    if (currentRunningSave != null) {
+      hasPendingChanges = true;
+      return currentRunningSave!;
+    }
+
+    return currentRunningSave = saveUntilAllChangesProcessed().whenComplete(
+      () => currentRunningSave = null,
+    );
+  }
+
+  /// Saves again as long as [hasPendingChanges] is true.
+  /// Returns the result of the last save, which contains all changes.
+  Future<bool> saveUntilAllChangesProcessed() async {
+    bool success;
+    do {
+      hasPendingChanges = false;
+      try {
+        success = await saveResults();
+      } catch (_) {
+        success = false;
+      }
+    } while (hasPendingChanges);
+    return success;
   }
 
   /// Checks if the scores from [match] differ from the current entered [scores]
