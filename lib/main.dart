@@ -84,11 +84,9 @@ void main() async {
   ShowcaseView.register(
     blurValue: 0.4,
     onFinish: () {
-      // Shows hint dialog only after whole tour has ended
       if (SharedPreferencesService.tourCompleted) showTourEndHint();
     },
     onDismiss: (_) {
-      // Shows hint dialog only after real skip
       if (SharedPreferencesService.tourSkipped) showTourEndHint();
     },
   );
