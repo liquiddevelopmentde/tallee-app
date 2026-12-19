@@ -50,10 +50,10 @@ class _SelectWinnerWidgetState extends State<SelectWinnerWidget> {
   @override
   void initState() {
     if (useTeamLogic) {
-      allTeams = widget.match.teams ?? [];
+      allTeams = widget.match.teamsSortedByScore();
       selectedTeams = widget.match.mvt;
     } else {
-      allPlayers = widget.match.players;
+      allPlayers = widget.match.playersSortedByScore();
       selectedPlayers = widget.match.mvp;
     }
 

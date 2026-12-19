@@ -4,7 +4,6 @@ library;
 import 'dart:core' hide Match;
 
 import 'package:cupertino_ui/cupertino_ui.dart';
-import 'package:tallee/core/extensions/extensions.dart';
 import 'package:tallee/core/haptics.dart';
 import 'package:tallee/data/models/models.dart';
 import 'package:tallee/presentation/utils/name_display.dart';
@@ -43,8 +42,8 @@ class _SelectLooserWidgetState extends State<SelectLooserWidget> {
 
   @override
   void initState() {
-    allTeams = (widget.match.teams ?? [])..sortByLowercaseName((t) => t.name);
-    allPlayers = widget.match.players..sortByLowercaseName((p) => p.name);
+    allTeams = widget.match.teamsSortedByScore(ascending: true);
+    allPlayers = widget.match.playersSortedByScore(ascending: true);
 
     selectedTeam = widget.match.mvt.firstOrNull;
     selectedPlayer = widget.match.mvp.firstOrNull;

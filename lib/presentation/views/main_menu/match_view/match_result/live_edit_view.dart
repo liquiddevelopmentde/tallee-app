@@ -1,6 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:tallee/core/constants/constants.dart';
-import 'package:tallee/core/extensions/extensions.dart';
 import 'package:tallee/data/models/models.dart';
 import 'package:tallee/presentation/utils/name_display.dart';
 import 'package:tallee/presentation/widgets/tiles/match_result_view/live_edit_list_tile.dart';
@@ -49,11 +48,13 @@ class _LiveEditViewState extends State<LiveEditView> {
   Map<dynamic, int?> scores = {};
   List<FocusNode> focusNodes = [];
 
+  bool get sortAscending => widget.match.game.ruleset.isLowestScore;
+
   List<Team> get allTeams =>
-      (widget.match.teams ?? [])..sortByLowercaseName((team) => team.name);
+      widget.match.teamsSortedByScore(ascending: sortAscending);
 
   List<Player> get allPlayers =>
-      widget.match.players..sortByLowercaseName((player) => player.name);
+      widget.match.playersSortedByScore(ascending: sortAscending);
 
   List<dynamic> get allUnits => useTeamLogic ? allTeams : allPlayers;
 
