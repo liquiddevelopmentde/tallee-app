@@ -58,6 +58,8 @@ extension StringExtension on String {
     for (final char in toLowerCase().split('')) {
       // Skip combining diacritical marks of decomposed characters.
       final code = char.codeUnitAt(0);
+
+      // Check if code is not in combined marks section
       if (code >= 0x0300 && code <= 0x036F) continue;
       buffer.write(_diacriticBaseLetters[char] ?? char);
     }
