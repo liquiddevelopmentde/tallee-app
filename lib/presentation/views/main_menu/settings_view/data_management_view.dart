@@ -259,7 +259,7 @@ class _DataManagementViewState extends State<DataManagementView> {
 
     try {
       await LocalShareService.deleteAllData(context);
-      SharedPreferencesService.deleteAllPreferences();
+      SharedPreferencesService.resetDataPreferences();
     } catch (error, stacktrace) {
       unawaited(
         Sentry.captureException(

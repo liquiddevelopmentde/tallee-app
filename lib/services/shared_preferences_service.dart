@@ -34,7 +34,11 @@ class SharedPreferencesService {
   static const String matchFilterKey = 'match_filter';
   static const String themeModeKey = 'theme_mode';
 
-  static void deleteAllPreferences() {
+  /// Clears all preferences
+  static Future<void> clearAllPreferences() => _instance.clear();
+
+  /// Removes all user set preferences
+  static void resetDataPreferences() {
     _instance.remove(filteredGroupsKey);
     _instance.remove(filteredGamesKey);
     _instance.remove(filteredTimeframesKey);
