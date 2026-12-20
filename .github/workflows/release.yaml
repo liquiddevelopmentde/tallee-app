@@ -240,7 +240,7 @@ jobs:
 
       - name: Build IPA
         run: |
-          flutter build ipa --release \
+          flutter build ipa --release --flavor prod \
             --export-options-plist=ios/ExportOptions.plist
 
       - name: Upload debug symbols to GlitchTip
