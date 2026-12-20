@@ -153,8 +153,14 @@ class _DataManagementViewState extends State<DataManagementView> {
           actions: [
             CustomDialogAction(
               text: loc.update_now,
-              onPressed: () =>
-                  launchUrl(storeUrl!, mode: LaunchMode.externalApplication),
+              onPressed: () async {
+                if (await canLaunchUrl(storeUrl!)) {
+                  await launchUrl(
+                    storeUrl!,
+                    mode: LaunchMode.externalApplication,
+                  );
+                }
+              },
             ),
             CustomDialogAction(
               text: loc.dont_update,

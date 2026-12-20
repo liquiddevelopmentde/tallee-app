@@ -442,8 +442,14 @@ class _CustomNavigationBarState extends State<CustomNavigationBar>
           actions: [
             CustomDialogAction(
               text: loc.update_now,
-              onPressed: () =>
-                  launchUrl(storeUrl!, mode: LaunchMode.externalApplication),
+              onPressed: () async {
+                if (await canLaunchUrl(storeUrl!)) {
+                  await launchUrl(
+                    storeUrl!,
+                    mode: LaunchMode.externalApplication,
+                  );
+                }
+              },
             ),
             CustomDialogAction(
               text: loc.later,
