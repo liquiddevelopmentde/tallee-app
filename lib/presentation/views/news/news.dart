@@ -11,8 +11,8 @@ final news = {
       'en': 'Improvements & Fixes',
     },
     localizedText: {
-      'de': 'Fehlerbehebung für falsch gespeicherte Punktestände, ungewollte Animationen und Darstellung von Text. Außerdem wurde die Logo-Animation beim Start der App verkürzt.',
-      'en': 'Fixes for incorrectly saved scores, unintended animations, and text display. Additionally, the startup logo animation has been shortened.',
+      'de': 'Punktestände werden jetzt zuverlässig gespeichert, Animationen laufen flüssiger und Texte werden sauber dargestellt. Außerdem startet die App jetzt schneller.',
+      'en': 'Scores are now saved reliably, animations run more smoothly, and text is displayed cleanly. Plus, the app now starts faster.',
     },
   ),
   NewsItem(
