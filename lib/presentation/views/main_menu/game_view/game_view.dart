@@ -1,12 +1,12 @@
 import 'dart:math';
 
-import 'package:fuzzywuzzy/fuzzywuzzy.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:showcaseview/showcaseview.dart';
 import 'package:tallee/core/common.dart';
 import 'package:tallee/core/constants/constants.dart';
 import 'package:tallee/core/extensions/extensions.dart';
+import 'package:tallee/core/search_score.dart';
 import 'package:tallee/core/theme/app_spacing.dart';
 import 'package:tallee/data/db/database.dart';
 import 'package:tallee/data/models/models.dart';
@@ -280,21 +280,21 @@ class _GameViewState extends State<GameView> with RouteAware {
       if (query.isEmpty) {
         displayedGames = [...allGames];
       } else {
-        final List<({Game game, int score})> scoredGames = [];
+        final List<({Game game, double score})> scoredGames = [];
 
         for (final game in allGames) {
-          int maxScore = 0;
+          double maxScore = 0;
 
           // Check game name
-          maxScore = max(maxScore, weightedRatio(game.name, query));
+          maxScore = max(maxScore, searchScore(game.name, query));
 
           // Check game description
-          maxScore = max(maxScore, weightedRatio(game.description, query));
+          maxScore = max(maxScore, searchScore(game.description, query));
 
           // Check ruleset name
           maxScore = max(
             maxScore,
-            weightedRatio(game.ruleset.toLocalizedString(context), query),
+            searchScore(game.ruleset.toLocalizedString(context), query),
           );
 
           if (maxScore >= FUZZY_SEARCH_THRESHOLD) {

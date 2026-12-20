@@ -13,11 +13,15 @@ const String LIQUID_WEBSITE_TALLEE_PRIVACY_POLICY_URL =
 /// URL to the LIQUID github organization profile
 const String LIQUID_GITHUB_URL = 'https://github.com/liquiddevelopmentde';
 
+/// URL to the public Tallee app repository on GitHub
+const String TALLEE_GITHUB_REPO_URL =
+    'https://github.com/liquiddevelopmentde/tallee-app';
+
 /// Email for contacting LIQUID
 const String LIQUID_CONTACT_EMAIL = 'hello@liquid-dev.de';
 
-/// Treshold for fuzzy search
-const int FUZZY_SEARCH_THRESHOLD = 50;
+/// Threshold for fuzzy search
+const double FUZZY_SEARCH_THRESHOLD = 60.0;
 
 const int _MINIMUM_SKELETON_MS = 250;
 
@@ -30,6 +34,9 @@ const Duration MINIMUM_SKELETON_DURATION = Duration(
 const Duration OPEN_WITH_NAVIGATION_DELAY = Duration(
   milliseconds: _MINIMUM_SKELETON_MS + 200,
 );
+
+/// Fade transition duration for splash-screen to app animation
+const Duration FADE_TRANSITION_DURATION = Duration(milliseconds: 200);
 
 /// Maximum length for player names
 const int MAX_PLAYER_NAME_LENGTH = 32;

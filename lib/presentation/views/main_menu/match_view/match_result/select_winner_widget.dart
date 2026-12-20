@@ -87,6 +87,7 @@ class _SelectWinnerWidgetState extends State<SelectWinnerWidget> {
         showcaseKey: selectWinnerWidgetListviewKey,
         description: loc.showcase_select_winner,
         tooltipPosition: TooltipPosition.top,
+        showSkipButton: false,
         child: useTeamLogic
             ? ListView.builder(
                 itemCount: allTeams.length,

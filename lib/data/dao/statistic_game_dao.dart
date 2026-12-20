@@ -1,4 +1,7 @@
+import 'dart:async';
+
 import 'package:drift/drift.dart';
+import 'package:sentry_flutter/sentry_flutter.dart';
 import 'package:tallee/data/db/database.dart';
 import 'package:tallee/data/db/tables/statistic_game_table.dart';
 import 'package:tallee/data/models/models.dart';
@@ -47,8 +50,16 @@ class StatisticGameDao extends DatabaseAccessor<AppDatabase>
 
     return batch((batch) {
       batch.insertAll(statisticGameTable, entries, mode: .insertOrReplace);
-    }).then((_) => true).catchError((error) {
-      print('Error adding statistic games: $error');
+    }).then((_) => true).catchError((Object error, StackTrace stack) {
+      unawaited(
+        Sentry.captureException(
+          error,
+          stackTrace: stack,
+          withScope: (scope) {
+            scope.level = SentryLevel.error;
+          },
+        ),
+      );
       return false;
     });
   }

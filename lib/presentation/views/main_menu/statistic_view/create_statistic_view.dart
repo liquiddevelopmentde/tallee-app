@@ -1,5 +1,8 @@
+import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
+import 'package:sentry_flutter/sentry_flutter.dart';
 import 'package:tallee/core/constants/constants.dart';
 import 'package:tallee/core/extensions/extensions.dart';
 import 'package:tallee/data/db/database.dart';
@@ -512,12 +515,20 @@ class _CreateStatisticViewState extends State<CreateStatisticView> {
             isLoading = false;
           });
         })
-        .catchError((error) {
+        .catchError((Object error, StackTrace stack) {
+          unawaited(
+            Sentry.captureException(
+              error,
+              stackTrace: stack,
+              withScope: (scope) {
+                scope.level = SentryLevel.error;
+              },
+            ),
+          );
           if (!mounted) return;
           setState(() {
             isLoading = false;
           });
-          print('Error loading data: $error');
         });
   }
 

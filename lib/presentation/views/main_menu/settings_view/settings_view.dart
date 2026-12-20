@@ -62,253 +62,266 @@ class _SettingsViewState extends State<SettingsView> {
         builder: (scaffoldMessengerContext) => Scaffold(
           appBar: AppBar(title: Text(loc.settings)),
           backgroundColor: context.talleeColors.backgroundColor,
-          body: SafeArea(
-            child: SingleChildScrollView(
-              child: Column(
-                spacing: 10,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Padding(
-                    padding: const EdgeInsets.only(
-                      left: 16,
-                      top: 10,
-                      bottom: 10,
-                    ),
-                    child: Text(
-                      textAlign: TextAlign.start,
-                      loc.general,
-                      style: const TextStyle(
-                        fontSize: 22,
-                        fontWeight: FontWeight.bold,
-                      ),
+          body: SingleChildScrollView(
+            padding: const EdgeInsets.only(bottom: 20),
+            child: Column(
+              spacing: 10,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Padding(
+                  padding: const EdgeInsets.only(left: 16, top: 10, bottom: 10),
+                  child: Text(
+                    textAlign: TextAlign.start,
+                    loc.general,
+                    style: const TextStyle(
+                      fontSize: 22,
+                      fontWeight: FontWeight.bold,
                     ),
                   ),
+                ),
 
-                  // Theme selection tile
-                  SettingsListTile(
-                    title: loc.theme,
-                    icon: Icons.brightness_6_rounded,
-                    suffixWidget: Row(
-                      spacing: 10,
+                // Theme selection tile
+                SettingsListTile(
+                  title: loc.theme,
+                  icon: Icons.brightness_6_rounded,
+                  suffixWidget: Row(
+                    spacing: 10,
+                    children: [
+                      Text(
+                        getThemeModeLabel(
+                          loc,
+                          context.watch<ThemeProvider>().themeMode,
+                        ),
+                      ),
+                      const Icon(Icons.arrow_forward_ios, size: 16),
+                    ],
+                  ),
+                  onPressed: () => showThemeModeSheet(loc),
+                ),
+
+                // Online sharing tile
+                SettingsListTile(
+                  title: loc.online_sharing_title,
+                  icon: Icons.cloud,
+                  description: loc.online_sharing_info_text,
+                  suffixWidget: CustomAdaptiveSwitch(
+                    value: isOnlineSharingEnabled,
+                    onChanged: (value) async {
+                      setState(() {
+                        isOnlineSharingEnabled = value;
+                      });
+                      SharedPreferencesService.sharingConsent = value;
+                    },
+                  ),
+                ),
+
+                // Show app walkthrough tile
+                SettingsListTile(
+                  title: loc.start_onboarding,
+                  icon: Icons.explore,
+                  suffixWidget: const Icon(Icons.arrow_forward_ios, size: 16),
+                  onPressed: () {
+                    context.read<ShowcaseProvider>().restartTour();
+                    Navigator.of(context).pop(0);
+                  },
+                ),
+
+                // Data & backup tile
+                SettingsListTile(
+                  title: loc.data_backup,
+                  icon: Icons.storage_rounded,
+                  suffixWidget: const Icon(Icons.arrow_forward_ios, size: 16),
+                  onPressed: () {
+                    Navigator.of(context).push(
+                      adaptivePageRoute(
+                        settings: const RouteSettings(
+                          name: RouteNames.dataManagementView,
+                        ),
+                        builder: (context) => const DataManagementView(),
+                      ),
+                    );
+                  },
+                ),
+
+                // Feedback & contribution heading
+                Padding(
+                  padding: const EdgeInsets.only(left: 16, top: 10, bottom: 10),
+                  child: Text(
+                    textAlign: TextAlign.start,
+                    loc.feedback_and_contribution,
+                    style: const TextStyle(
+                      fontSize: 22,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                ),
+
+                // Send feedback tile
+                SettingsListTile(
+                  title: loc.send_feedback,
+                  icon: Icons.chat_bubble_outline_rounded,
+                  suffixWidget: const Icon(Icons.arrow_forward_ios, size: 16),
+                  onPressed: () async {
+                    final result = await Navigator.push<bool>(
+                      context,
+                      adaptivePageRoute(
+                        settings: const RouteSettings(
+                          name: RouteNames.feedbackFormView,
+                        ),
+                        fullscreenDialog: true,
+                        builder: (context) => const FeedbackFormView(),
+                      ),
+                    );
+                    if (result == true && scaffoldMessengerContext.mounted) {
+                      scaffoldMessengerContext.showSnackBar(
+                        message: loc.thank_you_for_feedback,
+                      );
+                    }
+                  },
+                ),
+
+                // Contribute tile
+                SettingsListTile(
+                  title: loc.contribute,
+                  icon: Icons.code_rounded,
+                  description: loc.contribute_description,
+                  suffixWidget: const Icon(Icons.arrow_forward_ios, size: 16),
+                  onPressed: () async => await launchUrl(
+                    Uri.parse(TALLEE_GITHUB_REPO_URL),
+                    mode: LaunchMode.externalApplication,
+                  ),
+                ),
+
+                // Legal heading
+                Padding(
+                  padding: const EdgeInsets.only(left: 16, top: 10, bottom: 10),
+                  child: Text(
+                    textAlign: TextAlign.start,
+                    loc.legal,
+                    style: const TextStyle(
+                      fontSize: 22,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                ),
+
+                // Licenses tile
+                SettingsListTile(
+                  title: loc.licenses,
+                  icon: Icons.insert_drive_file,
+                  suffixWidget: const Icon(Icons.arrow_forward_ios, size: 16),
+                  onPressed: () {
+                    Navigator.of(context).push(
+                      adaptivePageRoute(
+                        settings: const RouteSettings(
+                          name: RouteNames.licensesView,
+                        ),
+                        builder: (context) => const LicensesView(),
+                      ),
+                    );
+                  },
+                ),
+
+                // Legal notice tile
+                SettingsListTile(
+                  title: loc.legal_notice,
+                  icon: Icons.account_balance_sharp,
+                  suffixWidget: const Icon(Icons.arrow_forward_ios, size: 16),
+                  onPressed: () async =>
+                      await launchUrl(Uri.parse(LIQUID_WEBSITE_LEGAL_URL)),
+                ),
+
+                // Privacy policy tile
+                SettingsListTile(
+                  title: loc.privacy_policy,
+                  icon: Icons.gpp_good_rounded,
+                  suffixWidget: const Icon(Icons.arrow_forward_ios, size: 16),
+                  onPressed: () async => await launchUrl(
+                    Uri.parse(LIQUID_WEBSITE_TALLEE_PRIVACY_POLICY_URL),
+                  ),
+                ),
+
+                // Socials & copyright
+                Padding(
+                  padding: const EdgeInsets.only(top: 10, bottom: 20),
+                  child: Center(
+                    child: Column(
+                      spacing: 4,
                       children: [
+                        // Scoial icons
+                        Padding(
+                          padding: const EdgeInsets.only(bottom: 12),
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            spacing: 10,
+                            children: [
+                              // Website
+                              HapticIconButton(
+                                icon: const Icon(Icons.language),
+                                onPressed: () {
+                                  launchUrl(Uri.parse(LIQUID_WEBSITE_URL));
+                                },
+                              ),
+
+                              // Github
+                              HapticIconButton(
+                                icon: const FaIcon(FontAwesomeIcons.github),
+                                onPressed: () {
+                                  launchUrl(Uri.parse(LIQUID_GITHUB_URL));
+                                },
+                              ),
+
+                              // Mail
+                              HapticIconButton(
+                                icon: Icon(
+                                  Platform.isIOS
+                                      ? CupertinoIcons.mail_solid
+                                      : Icons.email,
+                                ),
+                                onPressed: () {
+                                  launchUrl(
+                                    Uri.parse('mailto:$LIQUID_CONTACT_EMAIL'),
+                                  );
+                                },
+                              ),
+                            ],
+                          ),
+                        ),
+
+                        // Copyright
                         Text(
-                          getThemeModeLabel(
-                            loc,
-                            context.watch<ThemeProvider>().themeMode,
+                          '© ${DateFormat('yyyy').format(DateTime.now())} Liquid Development',
+                          style: TextStyle(
+                            color: Colors.grey.shade600,
+                            fontSize: 14,
+                            fontWeight: FontWeight.w600,
                           ),
                         ),
-                        const Icon(Icons.arrow_forward_ios, size: 16),
-                      ],
-                    ),
-                    onPressed: () => showThemeModeSheet(loc),
-                  ),
 
-                  // Send feedback tile
-                  SettingsListTile(
-                    title: loc.send_feedback,
-                    icon: Icons.chat_bubble_outline_rounded,
-                    suffixWidget: const Icon(Icons.arrow_forward_ios, size: 16),
-                    onPressed: () async {
-                      final result = await Navigator.push<bool>(
-                        context,
-                        adaptivePageRoute(
-                          settings: const RouteSettings(
-                            name: RouteNames.feedbackFormView,
+                        // App version
+                        GestureDetector(
+                          onTap: () => copyVersionToClipboard(
+                            scaffoldMessengerContext,
+                            rawSemVer,
                           ),
-                          fullscreenDialog: true,
-                          builder: (context) => const FeedbackFormView(),
-                        ),
-                      );
-                      if (result == true && scaffoldMessengerContext.mounted) {
-                        scaffoldMessengerContext.showSnackBar(
-                          message: loc.thank_you_for_feedback,
-                        );
-                      }
-                    },
-                  ),
-
-                  // Online sharing tile
-                  SettingsListTile(
-                    title: loc.online_sharing_title,
-                    icon: Icons.cloud,
-                    description: loc.online_sharing_info_text,
-                    suffixWidget: CustomAdaptiveSwitch(
-                      value: isOnlineSharingEnabled,
-                      onChanged: (value) async {
-                        setState(() {
-                          isOnlineSharingEnabled = value;
-                        });
-                        SharedPreferencesService.sharingConsent = value;
-                      },
-                    ),
-                  ),
-
-                  // Show app walkthrough tile
-                  SettingsListTile(
-                    title: loc.start_onboarding,
-                    icon: Icons.explore,
-                    suffixWidget: const Icon(Icons.arrow_forward_ios, size: 16),
-                    onPressed: () {
-                      context.read<ShowcaseProvider>().restartTour();
-                      Navigator.of(context).pop(0);
-                    },
-                  ),
-
-                  // Data & backup tile
-                  SettingsListTile(
-                    title: loc.data_backup,
-                    icon: Icons.storage_rounded,
-                    suffixWidget: const Icon(Icons.arrow_forward_ios, size: 16),
-                    onPressed: () {
-                      Navigator.of(context).push(
-                        adaptivePageRoute(
-                          settings: const RouteSettings(
-                            name: RouteNames.dataManagementView,
+                          onLongPress: () => copyVersionToClipboard(
+                            scaffoldMessengerContext,
+                            rawSemVer,
                           ),
-                          builder: (context) => const DataManagementView(),
-                        ),
-                      );
-                    },
-                  ),
-
-                  // Legal heading
-                  Padding(
-                    padding: const EdgeInsets.only(
-                      left: 16,
-                      top: 10,
-                      bottom: 10,
-                    ),
-                    child: Text(
-                      textAlign: TextAlign.start,
-                      loc.legal,
-                      style: const TextStyle(
-                        fontSize: 22,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-                  ),
-
-                  // Licenses tile
-                  SettingsListTile(
-                    title: loc.licenses,
-                    icon: Icons.insert_drive_file,
-                    suffixWidget: const Icon(Icons.arrow_forward_ios, size: 16),
-                    onPressed: () {
-                      Navigator.of(context).push(
-                        adaptivePageRoute(
-                          settings: const RouteSettings(
-                            name: RouteNames.licensesView,
-                          ),
-                          builder: (context) => const LicensesView(),
-                        ),
-                      );
-                    },
-                  ),
-
-                  // Legal notice tile
-                  SettingsListTile(
-                    title: loc.legal_notice,
-                    icon: Icons.account_balance_sharp,
-                    suffixWidget: const Icon(Icons.arrow_forward_ios, size: 16),
-                    onPressed: () async =>
-                        await launchUrl(Uri.parse(LIQUID_WEBSITE_LEGAL_URL)),
-                  ),
-
-                  // Privacy policy tile
-                  SettingsListTile(
-                    title: loc.privacy_policy,
-                    icon: Icons.gpp_good_rounded,
-                    suffixWidget: const Icon(Icons.arrow_forward_ios, size: 16),
-                    onPressed: () async => await launchUrl(
-                      Uri.parse(LIQUID_WEBSITE_TALLEE_PRIVACY_POLICY_URL),
-                    ),
-                  ),
-
-                  // Socials & copyright
-                  Padding(
-                    padding: const EdgeInsets.only(top: 10, bottom: 20),
-                    child: Center(
-                      child: Column(
-                        spacing: 4,
-                        children: [
-                          // Scoial icons
-                          Padding(
-                            padding: const EdgeInsets.only(bottom: 12),
-                            child: Row(
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              spacing: 10,
-                              children: [
-                                // Website
-                                HapticIconButton(
-                                  icon: const Icon(Icons.language),
-                                  onPressed: () {
-                                    Haptics.lightImpact();
-                                    launchUrl(Uri.parse(LIQUID_WEBSITE_URL));
-                                  },
-                                ),
-
-                                // Github
-                                HapticIconButton(
-                                  icon: const FaIcon(FontAwesomeIcons.github),
-                                  onPressed: () {
-                                    Haptics.lightImpact();
-                                    launchUrl(Uri.parse(LIQUID_GITHUB_URL));
-                                  },
-                                ),
-
-                                // Mail
-                                HapticIconButton(
-                                  icon: Icon(
-                                    Platform.isIOS
-                                        ? CupertinoIcons.mail_solid
-                                        : Icons.email,
-                                  ),
-                                  onPressed: () {
-                                    Haptics.lightImpact();
-                                    launchUrl(
-                                      Uri.parse('mailto:$LIQUID_CONTACT_EMAIL'),
-                                    );
-                                  },
-                                ),
-                              ],
-                            ),
-                          ),
-
-                          // Copyright
-                          Text(
-                            '© ${DateFormat('yyyy').format(DateTime.now())} Liquid Development',
+                          child: Text(
+                            formattedVersion,
                             style: TextStyle(
                               color: Colors.grey.shade600,
                               fontSize: 14,
                               fontWeight: FontWeight.w600,
                             ),
                           ),
-
-                          // App version
-                          GestureDetector(
-                            onTap: () => copyVersionToClipboard(
-                              scaffoldMessengerContext,
-                              rawSemVer,
-                            ),
-                            onLongPress: () => copyVersionToClipboard(
-                              scaffoldMessengerContext,
-                              rawSemVer,
-                            ),
-                            child: Text(
-                              formattedVersion,
-                              style: TextStyle(
-                                color: Colors.grey.shade600,
-                                fontSize: 14,
-                                fontWeight: FontWeight.w600,
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
+                        ),
+                      ],
                     ),
                   ),
-                ],
-              ),
+                ),
+              ],
             ),
           ),
         ),
