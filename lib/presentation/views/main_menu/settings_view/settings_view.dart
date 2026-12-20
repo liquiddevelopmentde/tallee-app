@@ -261,8 +261,10 @@ class _SettingsViewState extends State<SettingsView> {
                       title: loc.dev_reset_user_preferences,
                       description: loc.dev_reset_user_preferences_description,
                       successMessage: loc.dev_preferences_reset,
-                      deleteCallback: () async =>
-                          SharedPreferencesService.resetUserPreferences(),
+                      deleteCallback: () async {
+                        SharedPreferencesService.resetUserPreferences();
+                        await loadSettings();
+                      },
                     ),
                   ),
 
@@ -277,8 +279,10 @@ class _SettingsViewState extends State<SettingsView> {
                       title: loc.dev_reset_all_preferences,
                       description: loc.dev_reset_all_preferences_description,
                       successMessage: loc.dev_all_preferences_resetted,
-                      deleteCallback:
-                          SharedPreferencesService.resetAllPreferences,
+                      deleteCallback: () async {
+                        await SharedPreferencesService.resetAllPreferences();
+                        await loadSettings();
+                      },
                     ),
                   ),
                 ],
@@ -475,6 +479,7 @@ class _SettingsViewState extends State<SettingsView> {
       };
 
   Future<void> loadSettings() async {
+    context.read<ThemeProvider>().reload();
     final onlineSharing = SharedPreferencesService.sharingConsent;
     setState(() {
       isOnlineSharingEnabled = onlineSharing ?? false;
