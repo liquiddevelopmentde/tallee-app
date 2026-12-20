@@ -262,7 +262,7 @@ class _SettingsViewState extends State<SettingsView> {
                       description: loc.dev_reset_user_preferences_description,
                       successMessage: loc.dev_preferences_reset,
                       deleteCallback: () async =>
-                          SharedPreferencesService.resetDataPreferences(),
+                          SharedPreferencesService.resetUserPreferences(),
                     ),
                   ),
 
@@ -278,7 +278,7 @@ class _SettingsViewState extends State<SettingsView> {
                       description: loc.dev_reset_all_preferences_description,
                       successMessage: loc.dev_all_preferences_resetted,
                       deleteCallback:
-                          SharedPreferencesService.clearAllPreferences,
+                          SharedPreferencesService.resetAllPreferences,
                     ),
                   ),
                 ],
