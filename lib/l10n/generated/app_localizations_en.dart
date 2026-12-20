@@ -290,6 +290,36 @@ class AppLocalizationsEn extends AppLocalizations {
   String get description => 'Description';
 
   @override
+  String get dev_all_preferences_resetted =>
+      'All preferences resetted. Restart the app to apply all changes.';
+
+  @override
+  String get dev_options => 'Developer options';
+
+  @override
+  String get dev_preferences_reset => 'Preferences reset';
+
+  @override
+  String get dev_reset_all_preferences => 'Reset all preferences';
+
+  @override
+  String get dev_reset_all_preferences_description =>
+      'Resets all preferences including theme, onboarding and tour progress.';
+
+  @override
+  String get dev_reset_user_preferences => 'Reset user preferences';
+
+  @override
+  String get dev_reset_user_preferences_description =>
+      'Resets the filters for games and statistics, as well as the consent to share.';
+
+  @override
+  String get dev_show_onboarding => 'Show onboarding';
+
+  @override
+  String get dev_show_whats_new => 'Show what\'s new';
+
+  @override
   String get do_you_like_the_app => 'Do you like the app?';
 
   @override

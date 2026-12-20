@@ -593,6 +593,60 @@ abstract class AppLocalizations {
   /// **'Description'**
   String get description;
 
+  /// No description provided for @dev_all_preferences_resetted.
+  ///
+  /// In en, this message translates to:
+  /// **'All preferences resetted. Restart the app to apply all changes.'**
+  String get dev_all_preferences_resetted;
+
+  /// No description provided for @dev_options.
+  ///
+  /// In en, this message translates to:
+  /// **'Developer options'**
+  String get dev_options;
+
+  /// No description provided for @dev_preferences_reset.
+  ///
+  /// In en, this message translates to:
+  /// **'Preferences reset'**
+  String get dev_preferences_reset;
+
+  /// No description provided for @dev_reset_all_preferences.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset all preferences'**
+  String get dev_reset_all_preferences;
+
+  /// No description provided for @dev_reset_all_preferences_description.
+  ///
+  /// In en, this message translates to:
+  /// **'Resets all preferences including theme, onboarding and tour progress.'**
+  String get dev_reset_all_preferences_description;
+
+  /// No description provided for @dev_reset_user_preferences.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset user preferences'**
+  String get dev_reset_user_preferences;
+
+  /// No description provided for @dev_reset_user_preferences_description.
+  ///
+  /// In en, this message translates to:
+  /// **'Resets the filters for games and statistics, as well as the consent to share.'**
+  String get dev_reset_user_preferences_description;
+
+  /// No description provided for @dev_show_onboarding.
+  ///
+  /// In en, this message translates to:
+  /// **'Show onboarding'**
+  String get dev_show_onboarding;
+
+  /// No description provided for @dev_show_whats_new.
+  ///
+  /// In en, this message translates to:
+  /// **'Show what\'s new'**
+  String get dev_show_whats_new;
+
   /// No description provided for @do_you_like_the_app.
   ///
   /// In en, this message translates to:
