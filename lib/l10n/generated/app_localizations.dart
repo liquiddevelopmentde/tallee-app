@@ -2234,7 +2234,7 @@ abstract class AppLocalizations {
   /// No description provided for @tour_end_hint_content.
   ///
   /// In en, this message translates to:
-  /// **'You can restart the tour at any time in the settings.'**
+  /// **'You can restart the tour anytime in settings.'**
   String get tour_end_hint_content;
 
   /// No description provided for @tour_end_hint_title.

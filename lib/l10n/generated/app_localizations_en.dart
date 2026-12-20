@@ -1224,7 +1224,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tour_end_hint_content =>
-      'You can restart the tour at any time in the settings.';
+      'You can restart the tour anytime in settings.';
 
   @override
   String get tour_end_hint_title => 'Didn\'t quite follow along?';
