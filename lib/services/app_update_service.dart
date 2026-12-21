@@ -11,7 +11,6 @@ class AppUpdateService {
 
   /// Returns the store URL if a newer version is available, otherwise null.
   static Future<Uri?> getUpdateUri() async {
-    print(_appIdentifier);
     if (Platform.isAndroid) return await _getAndroidUpdateUri();
     if (Platform.isIOS) return await _getIosUpdateUri();
     return null;
