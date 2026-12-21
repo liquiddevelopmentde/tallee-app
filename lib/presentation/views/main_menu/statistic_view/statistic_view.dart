@@ -138,7 +138,8 @@ class _StatisticsViewState extends State<StatisticsView> {
                                             builder: (context) =>
                                                 ChooseGroupView(
                                                   groups: groups,
-                                                  initialGroups: filteredGroups,
+                                                  initialSelectedGroups:
+                                                      filteredGroups,
                                                   enableMultiSelection: true,
                                                   description: loc
                                                       .group_filter_description,

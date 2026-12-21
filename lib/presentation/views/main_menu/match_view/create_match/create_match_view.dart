@@ -396,7 +396,7 @@ class _CreateMatchViewState extends State<CreateMatchView> {
         settings: const RouteSettings(name: RouteNames.chooseGroupView),
         builder: (context) => ChooseGroupView(
           groups: groups,
-          initialGroups: [?oldGroup],
+          initialSelectedGroups: [?oldGroup],
           allowCreation: true,
           onGroupsUpdated: loadData,
         ),

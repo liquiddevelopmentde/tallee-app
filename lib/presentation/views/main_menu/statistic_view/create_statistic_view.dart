@@ -319,7 +319,7 @@ class _CreateStatisticViewState extends State<CreateStatisticView> {
         settings: const RouteSettings(name: RouteNames.chooseGroupView),
         builder: (BuildContext ctx) => ChooseGroupView(
           groups: groups,
-          initialGroups: [...selectedGroups],
+          initialSelectedGroups: [...selectedGroups],
           enableMultiSelection: true,
         ),
       ),

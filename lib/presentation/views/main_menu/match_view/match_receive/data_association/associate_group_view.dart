@@ -213,7 +213,7 @@ class _AssociateGroupViewState extends State<AssociateGroupView> {
         settings: const RouteSettings(name: RouteNames.chooseGroupView),
         builder: (context) => ChooseGroupView(
           groups: validGroups,
-          initialGroups: [?associatedGroup],
+          initialSelectedGroups: [?associatedGroup],
         ),
       ),
     );

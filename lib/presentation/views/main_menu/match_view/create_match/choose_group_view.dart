@@ -16,7 +16,7 @@ import 'package:tallee/presentation/widgets/tiles/object_tiles/group_tile.dart';
 class ChooseGroupView extends StatefulWidget {
   /// A view that allows the user to choose a group from a list of groups.
   /// - [groups]: A list of available groups to choose from
-  /// - [initialGroups]: The initially selected group
+  /// - [initialSelectedGroups]: The initially selected group
   /// - [onGroupsUpdated]: Optional callback invoked when the groups are updated
   /// - [enableMultiSelection]: Whether multiple groups can be selected
   /// - [allowCreation]: Allows creating a group in the view.
@@ -24,7 +24,7 @@ class ChooseGroupView extends StatefulWidget {
   const ChooseGroupView({
     super.key,
     required this.groups,
-    this.initialGroups,
+    this.initialSelectedGroups,
     this.onGroupsUpdated,
     this.enableMultiSelection = false,
     this.allowCreation = false,
@@ -32,7 +32,7 @@ class ChooseGroupView extends StatefulWidget {
   });
 
   final List<Group> groups;
-  final List<Group>? initialGroups;
+  final List<Group>? initialSelectedGroups;
   final VoidCallback? onGroupsUpdated;
   final bool enableMultiSelection;
   final bool allowCreation;
@@ -59,7 +59,7 @@ class _ChooseGroupViewState extends State<ChooseGroupView> {
     groups = List.from(
       widget.groups..sort((a, b) => a.name.compareIgnoringCaseTo(b.name)),
     );
-    selectedGroups = widget.initialGroups ?? [];
+    selectedGroups = widget.initialSelectedGroups ?? [];
     filteredGroups = List.from(groups);
   }
 
