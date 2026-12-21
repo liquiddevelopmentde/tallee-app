@@ -8,6 +8,9 @@ import 'package:tallee/core/search_score.dart';
 import 'package:tallee/data/db/database.dart';
 import 'package:tallee/data/models/models.dart';
 import 'package:tallee/l10n/generated/app_localizations.dart';
+import 'package:tallee/presentation/utils/navigation/adaptive_page_route.dart';
+import 'package:tallee/presentation/views/main_menu/game_view/create_game_view.dart';
+import 'package:tallee/presentation/widgets/buttons/buttons.dart';
 import 'package:tallee/presentation/widgets/empty_message.dart';
 import 'package:tallee/presentation/widgets/text_input/custom_search_bar.dart';
 import 'package:tallee/presentation/widgets/tiles/object_tiles/game_tile.dart';
@@ -18,6 +21,7 @@ class ChooseGameView extends StatefulWidget {
   /// - [initialSelectedGames]: The initially selected games
   /// - [onGamesUpdated]: Optional callback invoked when the games are updated
   /// - [enableMultiSelection]: An optional flag to enable multi-selection of games.
+  /// - [allowCreation]: Allows creating a game in the view.
   /// - [description]: An optional description shown at the top
   const ChooseGameView({
     super.key,
@@ -25,6 +29,7 @@ class ChooseGameView extends StatefulWidget {
     this.initialSelectedGames,
     this.onGamesUpdated,
     this.enableMultiSelection = false,
+    this.allowCreation = false,
     this.description,
   });
 
@@ -32,6 +37,7 @@ class ChooseGameView extends StatefulWidget {
   final List<Game>? initialSelectedGames;
   final VoidCallback? onGamesUpdated;
   final bool enableMultiSelection;
+  final bool allowCreation;
   final String? description;
 
   @override
@@ -43,19 +49,12 @@ class _ChooseGameViewState extends State<ChooseGameView> {
 
   late List<(Game, int)> gameCounts = [];
 
-  /// Controller for the search bar
-  final TextEditingController searchBarController = TextEditingController();
+  final TextEditingController controller = TextEditingController();
+  final FocusNode focusNode = FocusNode();
 
-  /// Currently selected game(s)
-  List<Game> selectedGames = [];
-
-  /// Games filtered according to the current search query
+  List<Game> games = [];
   late List<Game> filteredGames;
-
-  List<Game> get games => widget.games..sortByLowercaseName((g) => g.name);
-
-  // If selecting multiple is possible
-  late bool enableMultiSelection;
+  late List<Game> selectedGames;
 
   Ruleset? get requiredRuleset {
     if (games.isEmpty) return null;
@@ -66,17 +65,26 @@ class _ChooseGameViewState extends State<ChooseGameView> {
         : null;
   }
 
+  bool get isMultiSelect => widget.enableMultiSelection;
+
   @override
   void initState() {
+    super.initState();
+
     db = context.read<AppDatabase>();
     fetchGameCounts();
 
+    games = List.of(widget.games..sortByLowercaseName((g) => g.name));
     selectedGames = widget.initialSelectedGames ?? [];
     // Start with all games visible
     filteredGames = List<Game>.from(games);
+  }
 
-    enableMultiSelection = widget.enableMultiSelection;
-    super.initState();
+  @override
+  void dispose() {
+    controller.dispose();
+    focusNode.dispose();
+    super.dispose();
   }
 
   @override
@@ -85,7 +93,38 @@ class _ChooseGameViewState extends State<ChooseGameView> {
     return Scaffold(
       backgroundColor: context.talleeColors.backgroundColor,
       resizeToAvoidBottomInset: false,
-      appBar: AppBar(title: Text(loc.choose_game)),
+      appBar: AppBar(
+        title: Text(loc.choose_game),
+        actions: [
+          if (widget.allowCreation)
+            HapticIconButton(
+              icon: const Icon(Icons.add),
+              onPressed: () async {
+                final result = await Navigator.push(
+                  context,
+                  adaptivePageRoute<({Game? game})>(
+                    builder: (_) => CreateGameView(
+                      requiredRuleset: requiredRuleset,
+                      onGameChanged: () => widget.onGamesUpdated?.call(),
+                    ),
+                  ),
+                );
+                final newGame = result?.game;
+                if (newGame == null || !mounted) return;
+
+                setState(() {
+                  games.insert(0, newGame);
+
+                  // Reset search bar
+                  controller.clear();
+                  focusNode.unfocus();
+                  applySearchFilter('');
+                });
+              },
+            ),
+        ],
+      ),
+
       body: PopScope(
         // This fixes that the Android Back Gesture didn't return the
         // selectedGameIndex and therefore the selected Game wasn't saved
@@ -120,7 +159,8 @@ class _ChooseGameViewState extends State<ChooseGameView> {
                     Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 10),
                       child: CustomSearchBar(
-                        controller: searchBarController,
+                        focusNode: focusNode,
+                        controller: controller,
                         hintText: loc.search_for_games,
                         onChanged: applySearchFilter,
                       ),
@@ -168,7 +208,7 @@ class _ChooseGameViewState extends State<ChooseGameView> {
                                   );
                                 } else {
                                   // In single select mode only allow one group
-                                  if (!enableMultiSelection) {
+                                  if (!isMultiSelect) {
                                     selectedGames.clear();
                                   }
                                   selectedGames.add(filteredGames[index]);
@@ -176,7 +216,7 @@ class _ChooseGameViewState extends State<ChooseGameView> {
                               });
 
                               // Navigate back to create match view instantly
-                              if (!enableMultiSelection) {
+                              if (!isMultiSelect) {
                                 await Future.delayed(MINIMUM_SKELETON_DURATION)
                                     .then((_) {
                                       if (!context.mounted) return;
@@ -202,7 +242,7 @@ class _ChooseGameViewState extends State<ChooseGameView> {
   }
 
   Object? get popResult {
-    if (enableMultiSelection) return selectedGames;
+    if (isMultiSelect) return selectedGames;
     return selectedGames.isEmpty ? null : selectedGames.first;
   }
 
@@ -249,6 +289,6 @@ class _ChooseGameViewState extends State<ChooseGameView> {
 
   /// Re-applies the current filter after the underlying games list changed.
   void refreshFromSource() {
-    applySearchFilter(searchBarController.text);
+    applySearchFilter(controller.text);
   }
 }

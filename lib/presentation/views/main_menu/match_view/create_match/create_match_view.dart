@@ -381,6 +381,8 @@ class _CreateMatchViewState extends State<CreateMatchView> {
         builder: (context) => ChooseGameView(
           games: games,
           initialSelectedGames: [?this.selectedGame],
+          allowCreation: true,
+          onGamesUpdated: loadData,
         ),
       ),
     );

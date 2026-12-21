@@ -344,7 +344,7 @@ class _CreateGameViewState extends State<CreateGameView> {
     if (success) {
       Haptics.successNotification();
       widget.onGameChanged.call();
-      if (mounted) Navigator.of(context).pop((updatedGame: newGame));
+      if (mounted) Navigator.of(context).pop((game: newGame));
     } else {
       // Error handling
       Haptics.errorNotification();
