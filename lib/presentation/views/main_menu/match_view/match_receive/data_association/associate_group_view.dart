@@ -135,9 +135,9 @@ class _AssociateGroupViewState extends State<AssociateGroupView> {
                       key: ValueKey(associatedGroup!.id),
                       group: associatedGroup!,
                       onTap: navigateToGroupSelection,
-                      borderColor: context.talleeColors.successColor.withAlpha(
-                        150,
-                      ),
+                      isHighlighted: true,
+                      highlightedBorderColor: context.talleeColors.successColor
+                          .withAlpha(150),
                     ),
             ),
             const SizedBox(height: 2),

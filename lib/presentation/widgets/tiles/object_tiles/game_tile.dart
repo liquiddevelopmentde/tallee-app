@@ -12,21 +12,22 @@ class GameTile extends StatelessWidget {
   /// - [gameCount]: How many matches use this game.
   /// - [onTap]: The callback invoked when the tile is tapped.
   /// - [isHighlighted]: A boolean to determine if the tile should be highlighted.
-  /// - [borderColor]: Optional color for the highlight border. If null gamecolor is used.
+  /// - [highlightedBorderColor]: Optional border color while [isHighlighted] is true.
+  ///   Defaults to the game color.
   const GameTile({
     super.key,
     required this.game,
     this.gameCount,
     this.onTap,
     this.isHighlighted = false,
-    this.borderColor,
+    this.highlightedBorderColor,
   });
 
   final Game game;
   final int? gameCount;
   final VoidCallback? onTap;
   final bool isHighlighted;
-  final Color? borderColor;
+  final Color? highlightedBorderColor;
 
   @override
   Widget build(BuildContext context) {
@@ -34,7 +35,7 @@ class GameTile extends StatelessWidget {
     final description = game.description;
     final ruleset = game.ruleset.toLocalizedString(context);
     final gameColor = game.color.colorValue(context);
-    final highlightBorderColor = borderColor ?? gameColor;
+    final borderColor = highlightedBorderColor ?? gameColor;
 
     return GestureDetector(
       onTap: () {
@@ -50,7 +51,7 @@ class GameTile extends StatelessWidget {
             ? context.standardBoxDecoration
             : context.highlightedBoxDecoration.copyWith(
                 border: Border.all(
-                  color: highlightBorderColor.withValues(alpha: 0.9),
+                  color: borderColor,
                   width: 2,
                   strokeAlign: BorderSide.strokeAlignCenter,
                 ),
