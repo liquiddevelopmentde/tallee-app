@@ -7,10 +7,11 @@ import 'package:in_app_update/in_app_update.dart';
 import 'package:tallee/services/package_info_service.dart';
 
 class AppUpdateService {
-  static const String _appIdentifier = 'de.liquiddev.tallee';
+  static final String _appIdentifier = PackageInfoService.info.packageName;
 
   /// Returns the store URL if a newer version is available, otherwise null.
   static Future<Uri?> getUpdateUri() async {
+    print(_appIdentifier);
     if (Platform.isAndroid) return await _getAndroidUpdateUri();
     if (Platform.isIOS) return await _getIosUpdateUri();
     return null;
