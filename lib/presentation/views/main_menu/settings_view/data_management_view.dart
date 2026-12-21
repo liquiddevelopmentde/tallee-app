@@ -1,9 +1,7 @@
 import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
-import 'package:new_version_plus/model/version_status.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
-import 'package:tallee/core/constants/constants.dart';
 import 'package:tallee/core/enums.dart';
 import 'package:tallee/core/extensions/extensions.dart';
 import 'package:tallee/core/haptics.dart';
@@ -13,6 +11,7 @@ import 'package:tallee/presentation/utils/navigation/route_names.dart';
 import 'package:tallee/presentation/views/preview_import_data_view.dart';
 import 'package:tallee/presentation/widgets/dialog/custom_alert_dialog.dart';
 import 'package:tallee/presentation/widgets/tiles/settings_list_tile.dart';
+import 'package:tallee/services/app_update_service.dart';
 import 'package:tallee/services/local_share_service.dart';
 import 'package:tallee/services/shared_preferences_service.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -109,10 +108,10 @@ class _DataManagementViewState extends State<DataManagementView> {
   Future<void> showVersionDialog({bool isExport = false}) async {
     final loc = AppLocalizations.of(context);
 
-    VersionStatus? status;
+    final Uri? storeUrl;
 
     try {
-      status = await newVersionPlus.getVersionStatus();
+      storeUrl = await AppUpdateService.getUpdateUri();
     } catch (error, stacktrace) {
       // ignore network errors, that come from a users network conditions
       if (error.isNetworkError) return;
@@ -130,7 +129,7 @@ class _DataManagementViewState extends State<DataManagementView> {
       return;
     }
 
-    if (status != null && status.canUpdate && mounted) {
+    if (storeUrl != null && mounted) {
       await showDialog(
         context: context,
         barrierDismissible: false,
@@ -155,9 +154,11 @@ class _DataManagementViewState extends State<DataManagementView> {
             CustomDialogAction(
               text: loc.update_now,
               onPressed: () async {
-                final Uri url = Uri.parse(status!.appStoreLink);
-                if (await canLaunchUrl(url)) {
-                  await launchUrl(url, mode: LaunchMode.externalApplication);
+                if (await canLaunchUrl(storeUrl!)) {
+                  await launchUrl(
+                    storeUrl!,
+                    mode: LaunchMode.externalApplication,
+                  );
                 }
               },
             ),
