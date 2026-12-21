@@ -104,6 +104,7 @@ class _ChooseGameViewState extends State<ChooseGameView> {
                   context,
                   adaptivePageRoute<({Game? game})>(
                     builder: (_) => CreateGameView(
+                      initialName: controller.text.trim(),
                       requiredRuleset: requiredRuleset,
                       onGameChanged: () => widget.onGamesUpdated?.call(),
                     ),

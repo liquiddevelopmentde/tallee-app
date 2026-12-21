@@ -88,6 +88,7 @@ class _ChooseGroupViewState extends State<ChooseGroupView> {
                   context,
                   adaptivePageRoute<({Group? group})>(
                     builder: (_) => CreateGroupView(
+                      initialName: controller.text.trim(),
                       onGroupChanged: widget.onGroupsUpdated,
                       onPlayerCreated: widget.onGroupsUpdated,
                     ),

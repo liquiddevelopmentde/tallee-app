@@ -18,17 +18,14 @@ class CreateGroupView extends StatefulWidget {
   const CreateGroupView({
     super.key,
     this.groupToEdit,
+    this.initialName,
     this.onGroupChanged,
     this.onPlayerCreated,
   });
 
-  /// The group to edit, if any
   final Group? groupToEdit;
-
-  /// Called after the group was created or edited successfully
+  final String? initialName;
   final VoidCallback? onGroupChanged;
-
-  /// Called when a new player was created inside this view
   final VoidCallback? onPlayerCreated;
 
   @override
@@ -102,6 +99,8 @@ class _CreateGroupViewState extends State<CreateGroupView> {
         initialSelectedPlayers = widget.groupToEdit!.members;
         selectedPlayers = widget.groupToEdit!.members;
       });
+    } else if (widget.initialName != null) {
+      groupNameController.text = widget.initialName!.trim();
     }
     groupNameController.addListener(() => setState(() {}));
     groupDescriptionController.addListener(() => setState(() {}));
