@@ -235,8 +235,10 @@ class _GroupViewState extends State<GroupView> {
                   settings: const RouteSettings(
                     name: RouteNames.createGroupView,
                   ),
-                  builder: (context) =>
-                      CreateGroupView(onMembersChanged: loadGroups),
+                  builder: (context) => CreateGroupView(
+                    onGroupChanged: loadGroups,
+                    onPlayerCreated: loadGroups,
+                  ),
                 ),
               ),
             ),

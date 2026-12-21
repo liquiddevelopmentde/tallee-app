@@ -205,21 +205,22 @@ class _GroupDetailViewState extends State<GroupDetailView> {
                 onPressed: () async {
                   final result = await Navigator.push(
                     context,
-                    adaptivePageRoute<({Group? updatedGroup})>(
+                    adaptivePageRoute<({Group? group})>(
                       settings: const RouteSettings(
                         name: RouteNames.editGroupView,
                       ),
                       builder: (context) => CreateGroupView(
                         groupToEdit: group,
-                        onMembersChanged: loadStatistics,
+                        onGroupChanged: loadStatistics,
+                        onPlayerCreated: loadStatistics,
                       ),
                     ),
                   );
-                  final updatedGroup = result?.updatedGroup;
-                  if (updatedGroup != null && mounted) {
-                    setState(() => group = updatedGroup);
-                    widget.onGroupUpdated?.call();
-                  }
+                  final updatedGroup = result?.group;
+                  if (updatedGroup == null || !mounted) return;
+
+                  setState(() => group = updatedGroup);
+                  widget.onGroupUpdated?.call();
                 },
               ),
             ),

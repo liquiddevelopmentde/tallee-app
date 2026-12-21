@@ -394,8 +394,12 @@ class _CreateMatchViewState extends State<CreateMatchView> {
     final newGroup = await Navigator.of(context).push<Group?>(
       adaptivePageRoute(
         settings: const RouteSettings(name: RouteNames.chooseGroupView),
-        builder: (context) =>
-            ChooseGroupView(groups: groups, initialGroups: [?oldGroup]),
+        builder: (context) => ChooseGroupView(
+          groups: groups,
+          initialGroups: [?oldGroup],
+          allowCreation: true,
+          onGroupsUpdated: loadData,
+        ),
       ),
     );
 

@@ -6,6 +6,9 @@ import 'package:tallee/core/extensions/extensions.dart';
 import 'package:tallee/core/search_score.dart';
 import 'package:tallee/data/models/models.dart';
 import 'package:tallee/l10n/generated/app_localizations.dart';
+import 'package:tallee/presentation/utils/navigation/adaptive_page_route.dart';
+import 'package:tallee/presentation/views/main_menu/group_view/create_group_view.dart';
+import 'package:tallee/presentation/widgets/buttons/haptic_icon_button.dart';
 import 'package:tallee/presentation/widgets/empty_message.dart';
 import 'package:tallee/presentation/widgets/text_input/custom_search_bar.dart';
 import 'package:tallee/presentation/widgets/tiles/object_tiles/group_tile.dart';
@@ -14,19 +17,25 @@ class ChooseGroupView extends StatefulWidget {
   /// A view that allows the user to choose a group from a list of groups.
   /// - [groups]: A list of available groups to choose from
   /// - [initialGroups]: The initially selected group
+  /// - [onGroupsUpdated]: Optional callback invoked when the groups are updated
   /// - [enableMultiSelection]: Whether multiple groups can be selected
+  /// - [allowCreation]: Allows creating a group in the view.
   /// - [description]: An optional description shown at the top
   const ChooseGroupView({
     super.key,
     required this.groups,
     this.initialGroups,
+    this.onGroupsUpdated,
     this.enableMultiSelection = false,
+    this.allowCreation = false,
     this.description,
   });
 
   final List<Group> groups;
   final List<Group>? initialGroups;
+  final VoidCallback? onGroupsUpdated;
   final bool enableMultiSelection;
+  final bool allowCreation;
   final String? description;
 
   @override
@@ -35,25 +44,30 @@ class ChooseGroupView extends StatefulWidget {
 
 class _ChooseGroupViewState extends State<ChooseGroupView> {
   final TextEditingController controller = TextEditingController();
+  final FocusNode focusNode = FocusNode();
 
-  /// Currently selected group(s)
+  List<Group> groups = [];
+  late List<Group> filteredGroups;
   late List<Group> selectedGroups;
 
-  /// Groups filtered according to the current search query
-  late final List<Group> filteredGroups;
-
-  List<Group> get groups =>
-      widget.groups..sort((a, b) => a.name.compareIgnoringCaseTo(b.name));
-
-  // If selecting multiple is possible
-  late bool enableMultiSelection;
+  bool get isMultiSelect => widget.enableMultiSelection;
 
   @override
   void initState() {
-    selectedGroups = widget.initialGroups ?? [];
-    filteredGroups = [...groups];
-    enableMultiSelection = widget.enableMultiSelection;
     super.initState();
+
+    groups = List.from(
+      widget.groups..sort((a, b) => a.name.compareIgnoringCaseTo(b.name)),
+    );
+    selectedGroups = widget.initialGroups ?? [];
+    filteredGroups = List.from(groups);
+  }
+
+  @override
+  void dispose() {
+    controller.dispose();
+    focusNode.dispose();
+    super.dispose();
   }
 
   @override
@@ -63,7 +77,37 @@ class _ChooseGroupViewState extends State<ChooseGroupView> {
     return Scaffold(
       backgroundColor: context.talleeColors.backgroundColor,
       resizeToAvoidBottomInset: false,
-      appBar: AppBar(title: Text(loc.choose_group)),
+      appBar: AppBar(
+        title: Text(loc.choose_group),
+        actions: [
+          if (widget.allowCreation)
+            HapticIconButton(
+              icon: const Icon(Icons.add),
+              onPressed: () async {
+                final result = await Navigator.push(
+                  context,
+                  adaptivePageRoute<({Group? group})>(
+                    builder: (_) => CreateGroupView(
+                      onGroupChanged: widget.onGroupsUpdated,
+                      onPlayerCreated: widget.onGroupsUpdated,
+                    ),
+                  ),
+                );
+                final newGroup = result?.group;
+                if (newGroup == null || !mounted) return;
+
+                setState(() {
+                  groups.insert(0, newGroup);
+
+                  // Reset search bar
+                  controller.clear();
+                  focusNode.unfocus();
+                  applySearchFilter('');
+                });
+              },
+            ),
+        ],
+      ),
       body: PopScope(
         // This fixes that the Android Back Gesture didn't return the
         // selectedGroupId and therefore the selected Group wasn't saved
@@ -98,10 +142,11 @@ class _ChooseGroupViewState extends State<ChooseGroupView> {
                       padding: const EdgeInsets.symmetric(horizontal: 10),
                       child: CustomSearchBar(
                         controller: controller,
+                        focusNode: focusNode,
                         hintText: loc.search_for_groups,
                         onChanged: (value) {
                           setState(() {
-                            filterGroups(value);
+                            applySearchFilter(value);
                           });
                         },
                       ),
@@ -147,7 +192,7 @@ class _ChooseGroupViewState extends State<ChooseGroupView> {
                                     );
                                   } else {
                                     // In single select mode only allow one group
-                                    if (!enableMultiSelection) {
+                                    if (!isMultiSelect) {
                                       selectedGroups.clear();
                                     }
                                     selectedGroups.add(filteredGroups[index]);
@@ -155,7 +200,7 @@ class _ChooseGroupViewState extends State<ChooseGroupView> {
                                 });
 
                                 // Navigate back to create match view instantly
-                                if (!enableMultiSelection) {
+                                if (!isMultiSelect) {
                                   await Future.delayed(
                                     MINIMUM_SKELETON_DURATION,
                                   ).then((_) {
@@ -181,12 +226,12 @@ class _ChooseGroupViewState extends State<ChooseGroupView> {
   }
 
   Object? get popResult {
-    if (enableMultiSelection) return selectedGroups;
+    if (isMultiSelect) return selectedGroups;
     return selectedGroups.isEmpty ? null : selectedGroups.first;
   }
 
   /// Filters the groups based on the search [query].
-  void filterGroups(String query) {
+  void applySearchFilter(String query) {
     setState(() {
       if (query.isEmpty) {
         filteredGroups.clear();

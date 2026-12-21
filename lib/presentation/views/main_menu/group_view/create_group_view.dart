@@ -15,12 +15,21 @@ import 'package:tallee/presentation/widgets/text_input/text_input_field.dart';
 import 'package:tallee/presentation/widgets/tiles/choose_tile.dart';
 
 class CreateGroupView extends StatefulWidget {
-  const CreateGroupView({super.key, this.groupToEdit, this.onMembersChanged});
+  const CreateGroupView({
+    super.key,
+    this.groupToEdit,
+    this.onGroupChanged,
+    this.onPlayerCreated,
+  });
 
   /// The group to edit, if any
   final Group? groupToEdit;
 
-  final VoidCallback? onMembersChanged;
+  /// Called after the group was created or edited successfully
+  final VoidCallback? onGroupChanged;
+
+  /// Called when a new player was created inside this view
+  final VoidCallback? onPlayerCreated;
 
   @override
   State<CreateGroupView> createState() => _CreateGroupViewState();
@@ -167,7 +176,7 @@ class _CreateGroupViewState extends State<CreateGroupView> {
                 child: PlayerSelectionWidget.multiple(
                   pairingEnabled: false,
                   initialSelectedPlayers: initialSelectedPlayers,
-                  onPlayerCreated: () => widget.onMembersChanged?.call(),
+                  onPlayerCreated: () => widget.onPlayerCreated?.call(),
                   onMultipleChanged: (players, units) {
                     setState(() {
                       selectedPlayers = [...players];
@@ -234,14 +243,15 @@ class _CreateGroupViewState extends State<CreateGroupView> {
 
   /// Handles navigation after saving a group.
   ///
-  /// If the saving was successfull, it triggers onGroupChanged an pops the game.
+  /// If the saving was successful, it triggers [CreateGroupView.onGroupChanged]
+  /// and pops the view.
   /// If not, it shows a snackbar
   void handleSaveNavigation(bool success, Group newGroup) {
     if (success) {
       Haptics.successNotification();
-      widget.onMembersChanged?.call();
+      widget.onGroupChanged?.call();
       if (mounted) {
-        Navigator.of(context).pop((updatedGroup: newGroup));
+        Navigator.of(context).pop((group: newGroup));
       }
     } else {
       Haptics.errorNotification();
