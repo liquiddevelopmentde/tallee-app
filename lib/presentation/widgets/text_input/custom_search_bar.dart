@@ -22,37 +22,22 @@ class CustomSearchBar extends StatelessWidget {
     this.onChanged,
     this.constraints,
     this.maxLength,
+    this.focusNode,
   }) : assert(
          maxLength == null || maxLength > 0,
          'maxLength must be greater than 0',
        );
 
-  /// The controller for the search bar's text input.
   final TextEditingController controller;
-
-  /// The hint text displayed in the search bar when it is empty.
   final String hintText;
-
-  /// Whether to show the trailing button.
   final bool trailingButtonShown;
-
-  /// The icon for the trailing button.
   final IconData trailingButtonicon;
-
-  /// Whether the trailing button is in enabled state.
   final bool trailingButtonEnabled;
-
-  /// The callback invoked when the trailing button is pressed.
   final VoidCallback? onTrailingButtonPressed;
-
-  /// The callback invoked when the text in the search bar changes.
   final ValueChanged<String>? onChanged;
-
-  /// The constraints for the search bar.
   final BoxConstraints? constraints;
-
-  /// Optional parameter for maximum length of the input text.
   final int? maxLength;
+  final FocusNode? focusNode;
 
   @override
   Widget build(BuildContext context) {
@@ -73,6 +58,7 @@ class CustomSearchBar extends StatelessWidget {
       hintText: hintText,
       onChanged: onChanged,
       leading: const Icon(Icons.search),
+      focusNode: focusNode,
       trailing: [
         Visibility(
           visible: trailingButtonShown,
