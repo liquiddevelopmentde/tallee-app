@@ -7,9 +7,9 @@ import 'package:tallee/core/theme/app_spacing.dart';
 import 'package:tallee/data/db/database.dart';
 import 'package:tallee/data/models/models.dart';
 import 'package:tallee/l10n/generated/app_localizations.dart';
+import 'package:tallee/presentation/widgets/bottom_sheet/custom_bottom_sheet.dart';
 import 'package:tallee/presentation/widgets/buttons/buttons.dart';
 import 'package:tallee/presentation/widgets/colored_circle.dart';
-import 'package:tallee/presentation/widgets/dialog/selection_sheet.dart';
 import 'package:tallee/presentation/widgets/player_selection_widget.dart';
 import 'package:tallee/presentation/widgets/text_input/text_input_field.dart';
 import 'package:tallee/presentation/widgets/tiles/choose_tile.dart';
@@ -326,7 +326,7 @@ class _CreateGroupViewState extends State<CreateGroupView> {
   }
 
   void showColorSheet(AppLocalizations loc) {
-    SelectionSheet.show(
+    CustomBottomSheet.show(
       context: context,
       builder: (BuildContext context) => SelectionSheet<AppColor?>(
         title: loc.color,

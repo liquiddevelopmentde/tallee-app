@@ -2051,6 +2051,12 @@ abstract class AppLocalizations {
   /// **'Sort'**
   String get sort;
 
+  /// No description provided for @sort_by.
+  ///
+  /// In en, this message translates to:
+  /// **'Sort by'**
+  String get sort_by;
+
   /// No description provided for @start_onboarding.
   ///
   /// In en, this message translates to:

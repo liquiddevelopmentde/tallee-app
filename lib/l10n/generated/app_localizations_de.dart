@@ -1137,6 +1137,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get sort => 'Sortieren';
 
   @override
+  String get sort_by => 'Sortieren nach';
+
+  @override
   String get start_onboarding => 'Onboarding starten';
 
   @override
