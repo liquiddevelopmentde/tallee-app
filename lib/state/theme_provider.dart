@@ -18,6 +18,13 @@ class ThemeProvider extends ChangeNotifier with WidgetsBindingObserver {
     notifyListeners();
   }
 
+  void reload() {
+    final storedMode = SharedPreferencesService.themeMode;
+    if (_themeMode == storedMode) return;
+    _themeMode = storedMode;
+    notifyListeners();
+  }
+
   @override
   void didChangePlatformBrightness() {
     if (_themeMode == ThemeMode.system) {
