@@ -326,7 +326,7 @@ class _MatchResultViewState extends State<MatchResultView> {
       hasUnsavedChanges = false;
       try {
         success = await saveResults();
-      } catch (error) {
+      } catch (_) {
         success = false;
       }
     } while (hasUnsavedChanges && success);
