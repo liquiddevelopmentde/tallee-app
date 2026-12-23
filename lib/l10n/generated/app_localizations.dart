@@ -1997,24 +1997,6 @@ abstract class AppLocalizations {
   /// **'Sort by'**
   String get sort_by;
 
-  /// No description provided for @sort_direction.
-  ///
-  /// In en, this message translates to:
-  /// **'Order'**
-  String get sort_direction;
-
-  /// No description provided for @sorting.
-  ///
-  /// In en, this message translates to:
-  /// **'Sorting'**
-  String get sorting;
-
-  /// No description provided for @sorting_sheet_description.
-  ///
-  /// In en, this message translates to:
-  /// **'Change how the list is sorted.'**
-  String get sorting_sheet_description;
-
   /// No description provided for @start_onboarding.
   ///
   /// In en, this message translates to:

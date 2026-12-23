@@ -313,17 +313,14 @@ class _CustomNavigationBarState extends State<CustomNavigationBar>
   void openSortSheet() {
     final loc = AppLocalizations.of(context);
     final view = tabViews[currentIndex];
-    final sorting = context.read<SortProvider>().getSorting(view);
+    final sortProvider = context.read<SortProvider>();
 
     CustomBottomSheet.show(
       builder: (BuildContext ctx) => SortingSheet(
-        title: loc.sorting,
-        description: loc.sorting_sheet_description,
-        initialCriterion: sorting.criterion,
-        initialDirection: sorting.direction,
-        onSortingUpdated: (criterion, direction) => context
-            .read<SortProvider>()
-            .setSorting(view, criterion: criterion, direction: direction),
+        title: loc.sort_by,
+        initialCriterion: sortProvider.getSorting(view),
+        onSortingUpdated: (criterion) =>
+            sortProvider.setSorting(view, criterion),
       ),
       context: context,
     );

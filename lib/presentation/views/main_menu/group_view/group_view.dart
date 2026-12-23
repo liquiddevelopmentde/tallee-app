@@ -287,11 +287,9 @@ class _GroupViewState extends State<GroupView> {
 
   void applySorting() {
     if (!mounted) return;
-    final sorting = sortProvider.getSorting(GroupView);
     setState(() {
       allGroups = allGroups.sortedBy(
-        criterion: sorting.criterion,
-        direction: sorting.direction,
+        criterion: sortProvider.getSorting(GroupView),
         name: (g) => g.name,
         createdAt: (g) => g.createdAt,
       );

@@ -204,9 +204,6 @@ class SharedPreferencesService {
   static String _criterionKey(Type view) =>
       '${view}_${_sortingKeyMarker}_criterion';
 
-  static String _directionKey(Type view) =>
-      '${view}_${_sortingKeyMarker}_direction';
-
   static void deleteAllSortingPreferences() {
     final keys = _instance.getKeys().where(
       (k) => k.contains(_sortingKeyMarker),
@@ -216,25 +213,13 @@ class SharedPreferencesService {
     }
   }
 
-  static ({SortCriterion criterion, SortDirection direction}) getSorting(
-    Type view,
-  ) => (
-    criterion: SortCriterion.values.firstWhere(
-      (v) => v.name == _instance.getString(_criterionKey(view)),
-      orElse: () => SortCriterion.date,
-    ),
-    direction: SortDirection.values.firstWhere(
-      (d) => d.name == _instance.getString(_directionKey(view)),
-      orElse: () => SortDirection.descending,
-    ),
+  static SortCriterion getSorting(Type view) => SortCriterion.values.firstWhere(
+    (v) => v.name == _instance.getString(_criterionKey(view)),
+    orElse: () => SortCriterion.date,
   );
 
   static void setSorting({
     required Type view,
     required SortCriterion criterion,
-    required SortDirection direction,
-  }) {
-    _instance.setString(_criterionKey(view), criterion.name);
-    _instance.setString(_directionKey(view), direction.name);
-  }
+  }) => _instance.setString(_criterionKey(view), criterion.name);
 }

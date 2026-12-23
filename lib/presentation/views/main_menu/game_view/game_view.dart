@@ -317,11 +317,9 @@ class _GameViewState extends State<GameView> with RouteAware {
 
   void applySorting() {
     if (!mounted) return;
-    final sorting = sortProvider.getSorting(GameView);
     setState(() {
       allGames = allGames.sortedBy(
-        criterion: sorting.criterion,
-        direction: sorting.direction,
+        criterion: sortProvider.getSorting(GameView),
         name: (g) => g.name,
         createdAt: (g) => g.createdAt,
       );

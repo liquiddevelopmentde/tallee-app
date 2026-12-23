@@ -23,44 +23,21 @@ extension SortCriterionExtension on SortCriterion {
   }
 }
 
-extension SortDirectionExtension on SortDirection {
-  IconData get icon {
-    switch (this) {
-      case SortDirection.ascending:
-        return Icons.arrow_upward;
-      case SortDirection.descending:
-        return Icons.arrow_downward;
-    }
-  }
-
-  String toLocalizedString(BuildContext context) {
-    final loc = AppLocalizations.of(context);
-    switch (this) {
-      case SortDirection.ascending:
-        return loc.ascending;
-      case SortDirection.descending:
-        return loc.descending;
-    }
-  }
-}
-
 extension SortListExtension<T> on List<T> {
+  /// Returns a sorted copy of this list.
+  /// [SortCriterion.name] gets sorted ascending,
+  /// [SortCriterion.date] gets sirted descending
   List<T> sortedBy({
     required SortCriterion criterion,
-    required SortDirection direction,
     required String Function(T) name,
     required DateTime Function(T) createdAt,
-  }) {
-    final sorted = [...this]
-      ..sort((a, b) {
-        final result = switch (criterion) {
-          SortCriterion.name => name(
-            a,
-          ).toLowerCase().compareTo(name(b).toLowerCase()),
-          SortCriterion.date => createdAt(a).compareTo(createdAt(b)),
-        };
-        return direction == SortDirection.ascending ? result : -result;
-      });
-    return sorted;
-  }
+  }) => [...this]
+    ..sort(
+      (a, b) => switch (criterion) {
+        SortCriterion.name => name(
+          a,
+        ).toLowerCase().compareTo(name(b).toLowerCase()),
+        SortCriterion.date => createdAt(b).compareTo(createdAt(a)),
+      },
+    );
 }

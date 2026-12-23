@@ -1096,15 +1096,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sort_by => 'Sort by';
 
   @override
-  String get sort_direction => 'Order';
-
-  @override
-  String get sorting => 'Sorting';
-
-  @override
-  String get sorting_sheet_description => 'Change how the list is sorted.';
-
-  @override
   String get start_onboarding => 'Start onboarding';
 
   @override
