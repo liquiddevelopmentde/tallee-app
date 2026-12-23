@@ -1493,6 +1493,12 @@ abstract class AppLocalizations {
   /// **'Not part of any group yet'**
   String get not_part_of_any_group;
 
+  /// No description provided for @ok.
+  ///
+  /// In en, this message translates to:
+  /// **'OK'**
+  String get ok;
+
   /// No description provided for @onboarding_groups_teams_desc.
   ///
   /// In en, this message translates to:
@@ -2045,6 +2051,12 @@ abstract class AppLocalizations {
   /// **'Sort'**
   String get sort;
 
+  /// No description provided for @sort_by.
+  ///
+  /// In en, this message translates to:
+  /// **'Sort by'**
+  String get sort_by;
+
   /// No description provided for @start_onboarding.
   ///
   /// In en, this message translates to:
@@ -2272,6 +2284,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Total wins'**
   String get total_wins;
+
+  /// No description provided for @tour_end_hint_content.
+  ///
+  /// In en, this message translates to:
+  /// **'You can restart the tour anytime in the settings.'**
+  String get tour_end_hint_content;
+
+  /// No description provided for @tour_end_hint_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Didn\'t quite follow along?'**
+  String get tour_end_hint_title;
 
   /// No description provided for @type.
   ///

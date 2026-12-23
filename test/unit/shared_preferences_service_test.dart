@@ -84,7 +84,9 @@ void main() {
         Timeframe.allTime,
       ];
 
-      SharedPreferencesService.resetStatisticFilter(includeFavourites: false);
+      SharedPreferencesService.deleteAllStatisticFilterPreferences(
+        includeFavourites: false,
+      );
 
       final filteredGroups = SharedPreferencesService.filteredGroupIds;
       final filteredGames = SharedPreferencesService.filteredGameIds;
