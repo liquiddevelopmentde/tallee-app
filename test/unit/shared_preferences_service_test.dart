@@ -41,7 +41,7 @@ void main() {
       SharedPreferencesService.matchFilter = MatchFilter.team;
       SharedPreferencesService.sharingConsent = true;
 
-      SharedPreferencesService.deleteAllPreferences();
+      SharedPreferencesService.resetUserPreferences();
 
       final filteredGroups = SharedPreferencesService.filteredGroupIds;
       final filteredGames = SharedPreferencesService.filteredGameIds;
@@ -84,7 +84,9 @@ void main() {
         Timeframe.allTime,
       ];
 
-      SharedPreferencesService.resetStatisticFilter(includeFavourites: false);
+      SharedPreferencesService.deleteAllStatisticFilterPreferences(
+        includeFavourites: false,
+      );
 
       final filteredGroups = SharedPreferencesService.filteredGroupIds;
       final filteredGames = SharedPreferencesService.filteredGameIds;

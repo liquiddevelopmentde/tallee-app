@@ -1,7 +1,7 @@
 name: tallee
 description: "Tracking App for Card Games"
 publish_to: 'none'
-version: 0.3.2+806
+version: 0.3.2+809
 
 environment:
   sdk: ^3.13.5
@@ -66,6 +66,7 @@ dependency_overrides:
   package_info_plus: ^10.2.1
 
 flutter:
+  default-flavor: prod
   uses-material-design: true
   generate: true
   assets:

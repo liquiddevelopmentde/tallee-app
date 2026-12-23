@@ -290,6 +290,36 @@ class AppLocalizationsEn extends AppLocalizations {
   String get description => 'Description';
 
   @override
+  String get dev_all_preferences_resetted =>
+      'All preferences resetted. Restart the app to apply all changes.';
+
+  @override
+  String get dev_options => 'Developer options';
+
+  @override
+  String get dev_preferences_reset => 'Preferences reset';
+
+  @override
+  String get dev_reset_all_preferences => 'Reset all preferences';
+
+  @override
+  String get dev_reset_all_preferences_description =>
+      'Resets all preferences including theme, onboarding and tour progress.';
+
+  @override
+  String get dev_reset_user_preferences => 'Reset user preferences';
+
+  @override
+  String get dev_reset_user_preferences_description =>
+      'Resets the filters for games and statistics, as well as the consent to share.';
+
+  @override
+  String get dev_show_onboarding => 'Show onboarding';
+
+  @override
+  String get dev_show_whats_new => 'Show what\'s new';
+
+  @override
   String get do_you_like_the_app => 'Do you like the app?';
 
   @override
@@ -771,6 +801,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get not_part_of_any_group => 'Not part of any group yet';
 
   @override
+  String get ok => 'OK';
+
+  @override
   String get onboarding_groups_teams_desc =>
       'Organize your gaming circle into groups and split players into teams for any match.';
 
@@ -1093,6 +1126,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sort => 'Sort';
 
   @override
+  String get sort_by => 'Sort by';
+
+  @override
   String get start_onboarding => 'Start onboarding';
 
   @override
@@ -1218,6 +1254,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get total_wins => 'Total wins';
+
+  @override
+  String get tour_end_hint_content =>
+      'You can restart the tour anytime in the settings.';
+
+  @override
+  String get tour_end_hint_title => 'Didn\'t quite follow along?';
 
   @override
   String get type => 'Type';

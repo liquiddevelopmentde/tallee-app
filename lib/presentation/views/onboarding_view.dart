@@ -27,9 +27,9 @@ class OnboardingPageData {
 }
 
 class OnboardingView extends StatefulWidget {
-  final VoidCallback onCompleted;
-
   const OnboardingView({super.key, required this.onCompleted});
+
+  final VoidCallback onCompleted;
 
   @override
   State<OnboardingView> createState() => _OnboardingViewState();

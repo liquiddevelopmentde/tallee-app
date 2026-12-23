@@ -23,6 +23,8 @@ import 'package:tallee/presentation/views/main_menu/match_view/match_view.dart';
 import 'package:tallee/presentation/views/main_menu/settings_view/settings_view.dart';
 import 'package:tallee/presentation/views/main_menu/statistic_view/statistic_view.dart';
 import 'package:tallee/presentation/views/news/news_view.dart';
+import 'package:tallee/presentation/widgets/bottom_sheet/custom_bottom_sheet.dart';
+import 'package:tallee/presentation/widgets/bottom_sheet/sorting_sheet.dart';
 import 'package:tallee/presentation/widgets/buttons/buttons.dart';
 import 'package:tallee/presentation/widgets/custom_showcase_widget.dart';
 import 'package:tallee/presentation/widgets/dialog/custom_alert_dialog.dart';
@@ -31,6 +33,7 @@ import 'package:tallee/services/app_update_service.dart';
 import 'package:tallee/state/data_refresh_provider.dart';
 import 'package:tallee/state/search_provider.dart';
 import 'package:tallee/state/showcase_provider.dart';
+import 'package:tallee/state/sort_provider.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 class CustomNavigationBar extends StatefulWidget {
@@ -164,7 +167,7 @@ class _CustomNavigationBarState extends State<CustomNavigationBar>
         ),
         backgroundColor: context.talleeColors.backgroundColor,
         scrolledUnderElevation: 0,
-        leading: currentIndex == 0
+        leading: tabViews[currentIndex] == MatchView
             ? HapticIconButton(
                 onPressed: () async {
                   await Navigator.push(
@@ -176,13 +179,15 @@ class _CustomNavigationBarState extends State<CustomNavigationBar>
                       builder: (_) => const MatchReceiveView(),
                     ),
                   );
-                  if (mounted) {
-                    setState(() {
-                      tabKeyCount++;
-                    });
-                  }
+                  if (mounted) setState(() => tabKeyCount++);
                 },
                 icon: const Icon(Icons.qr_code_scanner),
+              )
+            : (tabViews[currentIndex] == GroupView ||
+                  tabViews[currentIndex] == GameView)
+            ? HapticIconButton(
+                icon: const Icon(Icons.sort),
+                onPressed: openSortSheet,
               )
             : null,
         actions: [
@@ -302,6 +307,22 @@ class _CustomNavigationBarState extends State<CustomNavigationBar>
           ),
         ),
       ),
+    );
+  }
+
+  void openSortSheet() {
+    final loc = AppLocalizations.of(context);
+    final view = tabViews[currentIndex];
+    final sortProvider = context.read<SortProvider>();
+
+    CustomBottomSheet.show(
+      builder: (BuildContext ctx) => SortingSheet(
+        title: loc.sort_by,
+        selectedCriterion: sortProvider.getSorting(view),
+        onSortingUpdated: (criterion) =>
+            sortProvider.setSorting(view, criterion),
+      ),
+      context: context,
     );
   }
 

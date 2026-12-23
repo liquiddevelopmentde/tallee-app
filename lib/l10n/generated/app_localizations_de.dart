@@ -294,6 +294,36 @@ class AppLocalizationsDe extends AppLocalizations {
   String get description => 'Beschreibung';
 
   @override
+  String get dev_all_preferences_resetted =>
+      'Alle Präferenzen zurückgesetzt. Starte die App neu, um alle Änderungen zu übernehmen.';
+
+  @override
+  String get dev_options => 'Entwickleroptionen';
+
+  @override
+  String get dev_preferences_reset => 'Präferenzen zurückgesetzt';
+
+  @override
+  String get dev_reset_all_preferences => 'Alle Präferenzen zurücksetzen';
+
+  @override
+  String get dev_reset_all_preferences_description =>
+      'Setzt alle Präferenzen zurück, inklusive App-Darstellung, Onboarding- und Tour-Fortschritt.';
+
+  @override
+  String get dev_reset_user_preferences => 'Benutzer-Präferenzen zurücksetzen';
+
+  @override
+  String get dev_reset_user_preferences_description =>
+      'Setzt die Filter für Spiele und Statistken sowie die Zustimmung zum Teilen zurück.';
+
+  @override
+  String get dev_show_onboarding => 'Onboarding anzeigen';
+
+  @override
+  String get dev_show_whats_new => 'Neuigkeiten anzeigen';
+
+  @override
   String get do_you_like_the_app => 'Gefällt dir die App?';
 
   @override
@@ -778,6 +808,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get not_part_of_any_group => 'Noch keiner Gruppe hinzugefügt';
 
   @override
+  String get ok => 'OK';
+
+  @override
   String get onboarding_groups_teams_desc =>
       'Organisiere deine Spielrunde in Gruppen und teile Spieler:innen in Teams ein.';
 
@@ -1104,6 +1137,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get sort => 'Sortieren';
 
   @override
+  String get sort_by => 'Sortieren nach';
+
+  @override
   String get start_onboarding => 'Onboarding starten';
 
   @override
@@ -1231,6 +1267,13 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get total_wins => 'Siege insgesamt';
+
+  @override
+  String get tour_end_hint_content =>
+      'In den Einstellungen kannst du die Tour jederzeit erneut starten.';
+
+  @override
+  String get tour_end_hint_title => 'Nicht ganz mitgekommen?';
 
   @override
   String get type => 'Typ';

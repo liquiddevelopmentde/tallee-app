@@ -9,10 +9,10 @@ import 'package:tallee/core/theme/app_spacing.dart';
 import 'package:tallee/data/db/database.dart';
 import 'package:tallee/data/models/models.dart';
 import 'package:tallee/l10n/generated/app_localizations.dart';
+import 'package:tallee/presentation/widgets/bottom_sheet/custom_bottom_sheet.dart';
 import 'package:tallee/presentation/widgets/buttons/buttons.dart';
 import 'package:tallee/presentation/widgets/colored_circle.dart';
 import 'package:tallee/presentation/widgets/custom_showcase_widget.dart';
-import 'package:tallee/presentation/widgets/dialog/selection_sheet.dart';
 import 'package:tallee/presentation/widgets/text_input/text_input_field.dart';
 import 'package:tallee/presentation/widgets/tiles/choose_tile.dart';
 import 'package:tallee/state/showcase_provider.dart';
@@ -404,7 +404,7 @@ class _CreateGameViewState extends State<CreateGameView> {
 
   /// Shows a bottom sheet to choose a ruleset
   void showRulesetSheet(AppLocalizations loc) {
-    SelectionSheet.show(
+    CustomBottomSheet.show(
       context: context,
       builder: (BuildContext ctx) => SelectionSheet<Ruleset>(
         title: loc.ruleset,
@@ -425,7 +425,7 @@ class _CreateGameViewState extends State<CreateGameView> {
 
   /// Shows a bottom sheet to choose a color
   void showColorSheet(AppLocalizations loc) {
-    SelectionSheet.show(
+    CustomBottomSheet.show(
       context: context,
       builder: (BuildContext context) => SelectionSheet<AppColor?>(
         title: loc.color,
