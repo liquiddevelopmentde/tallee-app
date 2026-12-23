@@ -39,45 +39,48 @@ class _SortingSheetState extends State<SortingSheet> {
   Widget build(BuildContext context) => CustomBottomSheet(
     title: widget.title,
     description: widget.description,
-    child: Row(
-      spacing: 10,
-      mainAxisAlignment: MainAxisAlignment.center,
-      children: [
-        for (final crit in SortCriterion.values.reversed)
-          Expanded(
-            child: GestureDetector(
-              behavior: HitTestBehavior.opaque,
-              onTap: () => handleCriterionSelection(crit),
-              child: AnimatedContainer(
-                duration: const Duration(milliseconds: 200),
-                padding: const EdgeInsets.symmetric(
-                  vertical: 14,
-                  horizontal: 14,
-                ),
-                decoration: selectedCriterion == crit
-                    ? context.highlightedBoxDecoration.copyWith(
-                        color: Color.lerp(
-                          context.talleeColors.backgroundColor,
-                          context.talleeColors.textColor,
-                          0.1,
-                        ),
-                      )
-                    : context.standardBoxDecoration,
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  spacing: 12,
-                  children: [
-                    Icon(crit.icon, size: 28),
-                    Text(
-                      crit.toLocalizedString(context),
-                      style: const TextStyle(fontWeight: FontWeight.bold),
-                    ),
-                  ],
+    child: Padding(
+      padding: const EdgeInsets.only(bottom: 8.0),
+      child: Row(
+        spacing: 10,
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          for (final crit in SortCriterion.values.reversed)
+            Expanded(
+              child: GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                onTap: () => handleCriterionSelection(crit),
+                child: AnimatedContainer(
+                  duration: const Duration(milliseconds: 200),
+                  padding: const EdgeInsets.symmetric(
+                    vertical: 14,
+                    horizontal: 14,
+                  ),
+                  decoration: selectedCriterion == crit
+                      ? context.highlightedBoxDecoration.copyWith(
+                          color: Color.lerp(
+                            context.talleeColors.backgroundColor,
+                            context.talleeColors.textColor,
+                            0.1,
+                          ),
+                        )
+                      : context.standardBoxDecoration,
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    spacing: 12,
+                    children: [
+                      Icon(crit.icon, size: 28),
+                      Text(
+                        crit.toLocalizedString(context),
+                        style: const TextStyle(fontWeight: FontWeight.bold),
+                      ),
+                    ],
+                  ),
                 ),
               ),
             ),
-          ),
-      ],
+        ],
+      ),
     ),
   );
 
