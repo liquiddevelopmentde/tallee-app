@@ -21,12 +21,15 @@ class SharedPreferencesService {
     return prefs;
   }
 
-  static void deleteAllPreferences() {
+  // Clears all preferences
+  static Future<void> resetAllPreferences() => _instance.clear();
+
+  /// Removes all user set preferences
+  static void resetUserPreferences() {
     deleteAllStatisticFilterPreferences(includeFavourites: true);
     deleteAllSortingPreferences();
     _instance.remove(sharingConsentKey);
     _instance.remove(matchFilterKey);
-    _instance.remove(themeModeKey);
   }
 
   // ==================== Match filter ====================
