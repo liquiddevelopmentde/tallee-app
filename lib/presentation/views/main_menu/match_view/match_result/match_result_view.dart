@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:collection/collection.dart';
+import 'package:flutter/foundation.dart' show mapEquals;
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:showcaseview/showcaseview.dart';
@@ -55,13 +56,31 @@ class _MatchResultViewState extends State<MatchResultView> {
   /// Future for awaiting the end of an current running save
   Future<bool>? currentRunningSave;
 
-  /// Whether the input changed since the last successful save.
-  bool hasUnsavedChanges = false;
+  /// Whether the current input differs from the last saved input
+  bool get hasUnsavedChanges => !mapEquals(currentResult, lastSavedResult);
 
   late final AppLifecycleListener lifecycleListener;
 
   /// Flag for pressing the "end match" button
   bool hasEnded = false;
+
+  Map<String, int?>? lastSavedResult;
+  Map<String, int?> get currentResult {
+    if (ruleset.usesPlayerSelection) {
+      return useTeamLogic
+          ? {for (final team in selectedTeams) team.id: 1}
+          : {for (final player in selectedPlayers) player.id: 1};
+    }
+    return useTeamLogic
+        ? {
+            for (final (index, team) in allTeams.indexed)
+              team.id: getNewScore(team, index),
+          }
+        : {
+            for (final (index, player) in allPlayers.indexed)
+              player.id: getNewScore(player, index),
+          };
+  }
 
   bool get isAutoSaveEnabled => match.endedAt == null && !hasEnded;
 
@@ -296,7 +315,6 @@ class _MatchResultViewState extends State<MatchResultView> {
   /// Marks the input as changed and schedules an automatic save.
   void triggerAutoSave() {
     if (!isAutoSaveEnabled) return;
-    hasUnsavedChanges = true;
     autoSaveTimer?.cancel();
     autoSaveTimer = Timer(autoSaveDelay, processAutoSave);
   }
@@ -323,16 +341,15 @@ class _MatchResultViewState extends State<MatchResultView> {
   Future<bool> saveUntilAllChangesProcessed() async {
     bool success;
     do {
-      hasUnsavedChanges = false;
+      final snapshot = currentResult;
       try {
         success = await saveResults();
       } catch (_) {
         success = false;
       }
+      lastSavedResult = success ? snapshot : null;
     } while (hasUnsavedChanges && success);
 
-    // Keep dirty state, so next trigger saves them
-    if (!success) hasUnsavedChanges = true;
     return success;
   }
 
@@ -457,6 +474,7 @@ class _MatchResultViewState extends State<MatchResultView> {
           );
       }
     }
+    lastSavedResult = currentResult;
   }
 
   /// Handles saving the current input of values based on the ruleset.
