@@ -318,7 +318,7 @@ class _CustomNavigationBarState extends State<CustomNavigationBar>
     CustomBottomSheet.show(
       builder: (BuildContext ctx) => SortingSheet(
         title: loc.sort_by,
-        initialCriterion: sortProvider.getSorting(view),
+        selectedCriterion: sortProvider.getSorting(view),
         onSortingUpdated: (criterion) =>
             sortProvider.setSorting(view, criterion),
       ),

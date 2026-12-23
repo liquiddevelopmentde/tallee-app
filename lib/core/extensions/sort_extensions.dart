@@ -8,7 +8,7 @@ extension SortCriterionExtension on SortCriterion {
       case SortCriterion.date:
         return Icons.calendar_month;
       case SortCriterion.name:
-        return Icons.abc;
+        return Icons.view_headline;
     }
   }
 

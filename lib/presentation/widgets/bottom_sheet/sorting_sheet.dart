@@ -10,13 +10,13 @@ class SortingSheet extends StatefulWidget {
     super.key,
     required this.title,
     this.description,
-    required this.initialCriterion,
+    required this.selectedCriterion,
     this.onSortingUpdated,
   });
 
   final String title;
   final String? description;
-  final SortCriterion initialCriterion;
+  final SortCriterion selectedCriterion;
   final void Function(SortCriterion criterion)? onSortingUpdated;
 
   @override
@@ -31,7 +31,7 @@ class _SortingSheetState extends State<SortingSheet> {
 
   @override
   void initState() {
-    selectedCriterion = widget.initialCriterion;
+    selectedCriterion = widget.selectedCriterion;
     super.initState();
   }
 
@@ -39,63 +39,45 @@ class _SortingSheetState extends State<SortingSheet> {
   Widget build(BuildContext context) => CustomBottomSheet(
     title: widget.title,
     description: widget.description,
-    child: RadioGroup<SortCriterion>(
-      groupValue: selectedCriterion,
-      onChanged: handleCriterionSelection,
-      child: ListView.separated(
-        shrinkWrap: true,
-        physics: const NeverScrollableScrollPhysics(),
-        separatorBuilder: (_, _) => const SizedBox(height: 12),
-        itemCount: SortCriterion.values.length,
-        itemBuilder: (BuildContext context, int index) {
-          final item = SortCriterion.values[index];
-          return GestureDetector(
-            behavior: HitTestBehavior.opaque,
-            onTap: () => handleCriterionSelection(item),
-            child: Container(
-              padding: const EdgeInsets.symmetric(vertical: 9, horizontal: 14),
-              decoration: context.standardBoxDecoration,
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                spacing: 12,
-                children: [
-                  Expanded(
-                    child: Row(
-                      spacing: 12,
-                      children: [
-                        // Leading icon
-                        Icon(item.icon),
-
-                        // Label
-                        Expanded(
-                          child: Column(
-                            mainAxisSize: MainAxisSize.min,
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [Text(item.toLocalizedString(context))],
-                          ),
+    child: Row(
+      spacing: 10,
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        for (final crit in SortCriterion.values.reversed)
+          Expanded(
+            child: GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onTap: () => handleCriterionSelection(crit),
+              child: AnimatedContainer(
+                duration: const Duration(milliseconds: 200),
+                padding: const EdgeInsets.symmetric(
+                  vertical: 14,
+                  horizontal: 14,
+                ),
+                decoration: selectedCriterion == crit
+                    ? context.highlightedBoxDecoration.copyWith(
+                        color: Color.lerp(
+                          context.talleeColors.backgroundColor,
+                          context.talleeColors.textColor,
+                          0.1,
                         ),
-                      ],
+                      )
+                    : context.standardBoxDecoration,
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  spacing: 12,
+                  children: [
+                    Icon(crit.icon, size: 28),
+                    Text(
+                      crit.toLocalizedString(context),
+                      style: const TextStyle(fontWeight: FontWeight.bold),
                     ),
-                  ),
-
-                  // Radio
-                  Radio<SortCriterion>(
-                    fillColor: WidgetStateProperty.resolveWith<Color>((states) {
-                      if (states.contains(WidgetState.selected)) {
-                        return context.talleeColors.textColor;
-                      }
-                      return context.talleeColors.hintColor;
-                    }),
-                    value: item,
-                    materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                    visualDensity: VisualDensity.compact,
-                  ),
-                ],
+                  ],
+                ),
               ),
             ),
-          );
-        },
-      ),
+          ),
+      ],
     ),
   );
 
