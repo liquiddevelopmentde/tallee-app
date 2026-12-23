@@ -1,5 +1,3 @@
-import 'package:new_version_plus/new_version_plus.dart';
-
 /// URL to the LIQUID website
 const String LIQUID_WEBSITE_URL = 'https://liquid-dev.de/';
 
@@ -12,6 +10,10 @@ const String LIQUID_WEBSITE_TALLEE_PRIVACY_POLICY_URL =
 
 /// URL to the LIQUID github organization profile
 const String LIQUID_GITHUB_URL = 'https://github.com/liquiddevelopmentde';
+
+/// URL to the public Tallee app repository on GitHub
+const String TALLEE_GITHUB_REPO_URL =
+    'https://github.com/liquiddevelopmentde/tallee-app';
 
 /// Email for contacting LIQUID
 const String LIQUID_CONTACT_EMAIL = 'hello@liquid-dev.de';
@@ -78,9 +80,3 @@ const String MATCH_FILE_EXTENSION = 'tallee';
 
 /// File extension for app data
 const String APP_DATA_FILE_EXTENSION = 'json';
-
-/// Version checking object
-final newVersionPlus = NewVersionPlus(
-  iOSAppStoreCountry: 'de',
-  androidPlayStoreCountry: 'de',
-);

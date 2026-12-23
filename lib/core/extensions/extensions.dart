@@ -12,6 +12,7 @@ export 'error_extensions.dart';
 export 'list_extensions.dart';
 export 'ruleset_extensions.dart';
 export 'snack_bar_extensions.dart';
+export 'sort_extensions.dart';
 export 'statistic_extensions.dart';
 export 'string_extensions.dart';
 export 'transfer_extensions.dart';

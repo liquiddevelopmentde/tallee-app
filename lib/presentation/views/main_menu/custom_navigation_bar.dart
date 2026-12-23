@@ -1,7 +1,6 @@
 import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
-import 'package:new_version_plus/model/version_status.dart';
 import 'package:once/once.dart';
 import 'package:provider/provider.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
@@ -24,13 +23,17 @@ import 'package:tallee/presentation/views/main_menu/match_view/match_view.dart';
 import 'package:tallee/presentation/views/main_menu/settings_view/settings_view.dart';
 import 'package:tallee/presentation/views/main_menu/statistic_view/statistic_view.dart';
 import 'package:tallee/presentation/views/news/news_view.dart';
+import 'package:tallee/presentation/widgets/bottom_sheet/custom_bottom_sheet.dart';
+import 'package:tallee/presentation/widgets/bottom_sheet/sorting_sheet.dart';
 import 'package:tallee/presentation/widgets/buttons/buttons.dart';
 import 'package:tallee/presentation/widgets/custom_showcase_widget.dart';
 import 'package:tallee/presentation/widgets/dialog/custom_alert_dialog.dart';
 import 'package:tallee/presentation/widgets/navbar_item.dart';
+import 'package:tallee/services/app_update_service.dart';
 import 'package:tallee/state/data_refresh_provider.dart';
 import 'package:tallee/state/search_provider.dart';
 import 'package:tallee/state/showcase_provider.dart';
+import 'package:tallee/state/sort_provider.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 class CustomNavigationBar extends StatefulWidget {
@@ -164,7 +167,7 @@ class _CustomNavigationBarState extends State<CustomNavigationBar>
         ),
         backgroundColor: context.talleeColors.backgroundColor,
         scrolledUnderElevation: 0,
-        leading: currentIndex == 0
+        leading: tabViews[currentIndex] == MatchView
             ? HapticIconButton(
                 onPressed: () async {
                   await Navigator.push(
@@ -176,13 +179,15 @@ class _CustomNavigationBarState extends State<CustomNavigationBar>
                       builder: (_) => const MatchReceiveView(),
                     ),
                   );
-                  if (mounted) {
-                    setState(() {
-                      tabKeyCount++;
-                    });
-                  }
+                  if (mounted) setState(() => tabKeyCount++);
                 },
                 icon: const Icon(Icons.qr_code_scanner),
+              )
+            : (tabViews[currentIndex] == GroupView ||
+                  tabViews[currentIndex] == GameView)
+            ? HapticIconButton(
+                icon: const Icon(Icons.sort),
+                onPressed: openSortSheet,
               )
             : null,
         actions: [
@@ -305,6 +310,22 @@ class _CustomNavigationBarState extends State<CustomNavigationBar>
     );
   }
 
+  void openSortSheet() {
+    final loc = AppLocalizations.of(context);
+    final view = tabViews[currentIndex];
+    final sortProvider = context.read<SortProvider>();
+
+    CustomBottomSheet.show(
+      builder: (BuildContext ctx) => SortingSheet(
+        title: loc.sort_by,
+        selectedCriterion: sortProvider.getSorting(view),
+        onSortingUpdated: (criterion) =>
+            sortProvider.setSorting(view, criterion),
+      ),
+      context: context,
+    );
+  }
+
   void showTabShowcase() {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!showcaseProvider.isTourCompleted) {
@@ -393,10 +414,10 @@ class _CustomNavigationBarState extends State<CustomNavigationBar>
   Future<void> checkVersionAndUpdate(BuildContext context) async {
     final loc = AppLocalizations.of(context);
 
-    VersionStatus? status;
+    final Uri? storeUrl;
 
     try {
-      status = await newVersionPlus.getVersionStatus();
+      storeUrl = await AppUpdateService.getUpdateUri();
     } catch (error, stacktrace) {
       if (error.isNetworkError) return;
       unawaited(
@@ -409,14 +430,13 @@ class _CustomNavigationBarState extends State<CustomNavigationBar>
           },
         ),
       );
+      return;
     }
 
-    if (status != null && status.canUpdate) {
+    if (storeUrl != null) {
       if (!context.mounted) return;
-
       await showDialog(
         context: context,
-        barrierDismissible: false,
         builder: (BuildContext context) => CustomAlertDialog(
           title: loc.update_available,
           content: Column(
@@ -444,9 +464,11 @@ class _CustomNavigationBarState extends State<CustomNavigationBar>
             CustomDialogAction(
               text: loc.update_now,
               onPressed: () async {
-                final Uri url = Uri.parse(status!.appStoreLink);
-                if (await canLaunchUrl(url)) {
-                  await launchUrl(url, mode: LaunchMode.externalApplication);
+                if (await canLaunchUrl(storeUrl!)) {
+                  await launchUrl(
+                    storeUrl!,
+                    mode: LaunchMode.externalApplication,
+                  );
                 }
               },
             ),

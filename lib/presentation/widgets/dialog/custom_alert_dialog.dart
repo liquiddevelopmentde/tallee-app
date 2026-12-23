@@ -68,6 +68,7 @@ class CustomAlertDialog extends StatelessWidget {
     actions: actions,
     backgroundColor: context.talleeColors.boxColor,
     actionsAlignment: MainAxisAlignment.center,
+    actionsOverflowButtonSpacing: 8,
     shape: RoundedRectangleBorder(
       borderRadius: AppColors.standardBorderRadiusAll,
       side: BorderSide(color: context.talleeColors.boxBorderColor),

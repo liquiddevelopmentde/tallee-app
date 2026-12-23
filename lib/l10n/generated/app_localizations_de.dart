@@ -87,14 +87,14 @@ class AppLocalizationsDe extends AppLocalizations {
   String get choose_group => 'Gruppe wählen';
 
   @override
-  String get choose_match_file => 'Spiel-Datei auswählen';
+  String get choose_match_file => 'Spieldatei auswählen';
 
   @override
   String get choose_other_file => 'Bitte wähle eine andere Datei aus.';
 
   @override
   String get choose_ruleset_description =>
-      'Wähle das Regelwerk mit dem du spielen möchtest.';
+      'Wähle das Regelwerk, mit dem du spielen möchtest.';
 
   @override
   String get choose_scopes => 'Bereiche wählen';
@@ -104,10 +104,6 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get choose_types => 'Typen wählen';
-
-  @override
-  String get choose_where_to_save =>
-      'Wähle aus, wo du dein Match speichern möchtest:';
 
   @override
   String get close => 'Schließen';
@@ -155,6 +151,13 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get continue_ => 'Weiter';
+
+  @override
+  String get contribute => 'Mitwirken';
+
+  @override
+  String get contribute_description =>
+      'Tallee wird offen entwickelt. Hier kommst du zum Repository, um Bugs zu melden, Features vorzuschlagen oder selbst Code beizutragen.';
 
   @override
   String get copy_code => 'Code kopieren';
@@ -217,7 +220,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get data_transfer_description =>
-      'Exportiere und Importiere alle deine Spiele, Spieler:innen, Gruppen, Spielvorlagen, Statistiken in eine Datei. Dies dient als Backup oder zum Übertragen der Daten auf ein neues Gerät. Um deine Spiele mit Freunden zu Teilen, öffne ein Spiel und wähle \"Teilen\".';
+      'Exportiere und importiere alle deine Spiele, Spieler:innen, Gruppen, Spielvorlagen und Statistiken in eine Datei. Dies dient als Backup oder zum Übertragen der Daten auf ein neues Gerät. Um deine Spiele mit Freunden zu teilen, öffne ein Spiel und wähle „Teilen“.';
 
   @override
   String days_ago(Object count) {
@@ -232,7 +235,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get delete_app_data_description =>
-      'Lösche all deine lokalen Daten unwiderruflich. Dieser Vorgang kann nicht rückgängig gemacht werden.';
+      'Lösche all deine lokalen Daten. Dies kann nicht rückgängig gemacht werden.';
 
   @override
   String get delete_game => 'Spielvorlage löschen';
@@ -253,7 +256,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get delete_group_warning_details =>
-      'Dies kann nicht rückgängig gemacht werden. Die Gruppe wird aus allen Spielen entfernt, die Mitglieder:innen bleiben jedoch weiterhin dem Spiel zugeordnet.';
+      'Dies kann nicht rückgängig gemacht werden. Die Gruppe wird aus allen Spielen entfernt, die Mitglieder bleiben jedoch weiterhin den Spielen zugeordnet.';
 
   @override
   String get delete_match => 'Spiel löschen';
@@ -273,7 +276,7 @@ class AppLocalizationsDe extends AppLocalizations {
       other:
           'Folgende Gruppen werden ebenfalls gelöscht, weil sonst nur noch jeweils ein Mitglied übrig wäre: $groups',
       one:
-          'Die Gruppe \"$groups\" wird ebenfalls gelöscht, weil sonst nur noch ein Mitglied übrig wäre.',
+          'Die Gruppe „$groups“ wird ebenfalls gelöscht, weil sonst nur noch ein Mitglied übrig wäre.',
     );
     return '$_temp0';
   }
@@ -291,13 +294,43 @@ class AppLocalizationsDe extends AppLocalizations {
   String get description => 'Beschreibung';
 
   @override
+  String get dev_all_preferences_resetted =>
+      'Alle Präferenzen zurückgesetzt. Starte die App neu, um alle Änderungen zu übernehmen.';
+
+  @override
+  String get dev_options => 'Entwickleroptionen';
+
+  @override
+  String get dev_preferences_reset => 'Präferenzen zurückgesetzt';
+
+  @override
+  String get dev_reset_all_preferences => 'Alle Präferenzen zurücksetzen';
+
+  @override
+  String get dev_reset_all_preferences_description =>
+      'Setzt alle Präferenzen zurück, inklusive App-Darstellung, Onboarding- und Tour-Fortschritt.';
+
+  @override
+  String get dev_reset_user_preferences => 'Benutzer-Präferenzen zurücksetzen';
+
+  @override
+  String get dev_reset_user_preferences_description =>
+      'Setzt die Filter für Spiele und Statistken sowie die Zustimmung zum Teilen zurück.';
+
+  @override
+  String get dev_show_onboarding => 'Onboarding anzeigen';
+
+  @override
+  String get dev_show_whats_new => 'Neuigkeiten anzeigen';
+
+  @override
   String get do_you_like_the_app => 'Gefällt dir die App?';
 
   @override
   String get dont_update => 'Nicht aktualisieren';
 
   @override
-  String get drag_to_set_placement => 'Ziehen um Platzierung zu setzen';
+  String get drag_to_set_placement => 'Ziehen, um die Platzierung festzulegen';
 
   @override
   String get duplicate => 'Duplizieren';
@@ -312,7 +345,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get edit_match => 'Spiel bearbeiten';
 
   @override
-  String get edit_player => 'Spieler bearbeiten';
+  String get edit_player => 'Spieler:in bearbeiten';
 
   @override
   String get email => 'E-Mail-Adresse';
@@ -328,51 +361,51 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get error_creating_game =>
-      'Fehler beim Erstellen der Spielvorlage, bitte erneut versuchen';
+      'Fehler beim Erstellen der Spielvorlage. Bitte versuche es erneut.';
 
   @override
   String get error_creating_group =>
-      'Fehler beim Erstellen der Gruppe, bitte erneut versuchen';
+      'Fehler beim Erstellen der Gruppe. Bitte versuche es erneut.';
 
   @override
   String get error_creating_match =>
-      'Fehler beim Erstellen des Spiels, bitte erneut versuchen';
+      'Fehler beim Erstellen des Spiels. Bitte versuche es erneut.';
 
   @override
   String get error_deleting_data =>
-      'Fehler beim Löschen der Daten, bitte erneut versuchen';
+      'Fehler beim Löschen der Daten. Bitte versuche es erneut.';
 
   @override
   String get error_deleting_game =>
-      'Fehler beim Löschen der Spielvorlage, bitte erneut versuchen';
+      'Fehler beim Löschen der Spielvorlage. Bitte versuche es erneut.';
 
   @override
   String get error_deleting_group =>
-      'Fehler beim Löschen der Gruppe, bitte erneut versuchen';
+      'Fehler beim Löschen der Gruppe. Bitte versuche es erneut.';
 
   @override
   String get error_deleting_match =>
-      'Fehler beim Löschen des Spiels, bitte erneut versuchen';
+      'Fehler beim Löschen des Spiels. Bitte versuche es erneut.';
 
   @override
   String get error_editing_game =>
-      'Fehler beim Bearbeiten der Spielvorlage, bitte erneut versuchen';
+      'Fehler beim Bearbeiten der Spielvorlage. Bitte versuche es erneut.';
 
   @override
   String get error_editing_group =>
-      'Fehler beim Bearbeiten der Gruppe, bitte erneut versuchen';
+      'Fehler beim Bearbeiten der Gruppe. Bitte versuche es erneut.';
 
   @override
   String get error_editing_match =>
-      'Fehler beim Bearbeiten des Spiels, bitte erneut versuchen';
+      'Fehler beim Bearbeiten des Spiels. Bitte versuche es erneut.';
 
   @override
   String get error_editing_player =>
-      'Fehler beim Bearbeiten des Spielers, bitte erneut versuchen';
+      'Fehler beim Bearbeiten des/der Spieler:in. Bitte versuche es erneut.';
 
   @override
   String error_loading_match(String error) {
-    return 'Fehler beim Laden: $error';
+    return 'Fehler beim Laden des Spiels: $error';
   }
 
   @override
@@ -396,7 +429,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get error_while_processing_file_try_again =>
-      'Fehler beim Verarbeiten der Datei. Bitte versuche es erneut';
+      'Fehler beim Verarbeiten der Datei. Bitte versuche es erneut.';
 
   @override
   String expires_in(String time) {
@@ -413,6 +446,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get favourites => 'Favoriten';
 
   @override
+  String get feedback_and_contribution => 'Mitgestalten';
+
+  @override
   String get feedback_hint => 'Deine Nachricht oder Kritik';
 
   @override
@@ -425,7 +461,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get file_share_instruction =>
-      'Teile Spiel-Daten manuell in einer Datei für eine vollständig lokale Übertragung.';
+      'Teile Spieldaten manuell in einer Datei für eine vollständig lokale Übertragung.';
 
   @override
   String get filter => 'Filter';
@@ -485,11 +521,11 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String here_is_shared_match(String matchName) {
-    return 'Hier ist das geteilte Match \"$matchName\"';
+    return 'Hier ist das geteilte Spiel „$matchName“';
   }
 
   @override
-  String get highest_score => 'Höchste Punkte';
+  String get highest_score => 'Höchste Punktzahl';
 
   @override
   String get highest_score_description => 'Die höchste Punktzahl gewinnt.';
@@ -506,7 +542,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get import_file_instruction =>
-      'Wähle eine Spiel-Datei (.tallee), die aus einer anderen Tallee-App exportiert wurde, um die Daten zu importieren.';
+      'Wähle eine Spieldatei (.tallee), die aus einer anderen Tallee-App exportiert wurde, um die Daten zu importieren.';
 
   @override
   String get import_match => 'Spiel importieren';
@@ -524,7 +560,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get input_token_instruction =>
-      'Gib einen Token ein, den eine andere Person mit Tallee erstellt hat, um das Match zu importieren.';
+      'Gib einen Code ein, den eine andere Person mit Tallee erstellt hat, um das Spiel zu importieren.';
 
   @override
   String get invalid_email => 'Bitte gib eine gültige E-Mail-Adresse ein.';
@@ -542,7 +578,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get invalid_schema => 'Ungültiges Schema';
 
   @override
-  String get invalid_token => 'Ungültiger Token';
+  String get invalid_token => 'Ungültiger Code';
 
   @override
   String get last_180_days => 'Letzte 180 Tage';
@@ -602,7 +638,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get loser_description => 'Wähle eine:n Verlierer:in aus.';
 
   @override
-  String get lowest_score => 'Niedrigste Punkte';
+  String get lowest_score => 'Niedrigste Punktzahl';
 
   @override
   String get lowest_score_description => 'Die niedrigste Punktzahl gewinnt.';
@@ -682,14 +718,14 @@ class AppLocalizationsDe extends AppLocalizations {
   String get no => 'Nein';
 
   @override
-  String get no_data_to_export => 'Keine Daten zum exportieren';
+  String get no_data_to_export => 'Keine Daten zum Exportieren';
 
   @override
   String get no_games => 'Keine Spielvorlagen';
 
   @override
   String get no_games_created_yet =>
-      'Du hast bisher noch keine Spielvorlagen erstellt. Erstelle eine neue Spielvoralge, damit sie hier angezeigt wird.';
+      'Du hast bisher noch keine Spielvorlagen erstellt. Erstelle eine neue Spielvorlage, damit sie hier angezeigt wird.';
 
   @override
   String get no_groups => 'Keine Gruppen';
@@ -706,7 +742,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get no_matches_created_yet =>
-      'Du hast bisher noch keine Spiele erstellt. Erstelle ein neues Spiel damit es hier angezeigt wird.';
+      'Du hast bisher noch keine Spiele erstellt. Erstelle ein neues Spiel, damit es hier angezeigt wird.';
 
   @override
   String get no_matches_played_yet => 'Noch kein Spiel gespielt';
@@ -727,7 +763,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get no_players_created_yet =>
-      'Du hast bisher noch keine Spieler:innen erstellt';
+      'Du hast bisher noch keine Spieler:innen erstellt.';
 
   @override
   String get no_players_found_with_that_name =>
@@ -760,7 +796,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get no_teams_available => 'Keine Teams verfügbar';
 
   @override
-  String get no_type_selected_yet => 'Noch keinen Typ ausgewählt';
+  String get no_type_selected_yet => 'Noch kein Typ ausgewählt';
 
   @override
   String get none => 'Kein';
@@ -770,6 +806,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get not_part_of_any_group => 'Noch keiner Gruppe hinzugefügt';
+
+  @override
+  String get ok => 'OK';
 
   @override
   String get onboarding_groups_teams_desc =>
@@ -787,10 +826,10 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get onboarding_rulesets_desc =>
-      'Erstelle eigene Spielvorlagen und wähle den passenden Regelsatz: Höchste Punktzahl, Leben, Platzierung und mehr.';
+      'Erstelle eigene Spielvorlagen und wähle das passende Regelwerk: Höchste Punktzahl, Leben, Platzierung und mehr.';
 
   @override
-  String get onboarding_rulesets_title => 'Flexible Regelsätze';
+  String get onboarding_rulesets_title => 'Flexible Regelwerke';
 
   @override
   String get onboarding_statistics_desc =>
@@ -808,14 +847,14 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get online_sharing_consent_text =>
-      'Damit andere dein Spiel laden können, müssen die Spieldaten an unseren Server übertragen werden. Der Token ist nur vorübergehend gültig und die Daten werden nach 10 Minuten automatisch gelöscht. Möchtest du das Teilen über unsere Server aktivieren?';
+      'Damit andere dein Spiel laden können, müssen die Spieldaten an unseren Server übertragen werden. Der Code ist nur vorübergehend gültig und die Daten werden nach 10 Minuten automatisch gelöscht. Möchtest du das Teilen über unsere Server aktivieren?';
 
   @override
   String get online_sharing_disabled => 'Online-Teilen ist deaktiviert';
 
   @override
   String get online_sharing_info_text =>
-      'Für das Teilen von Spielen per QR Code oder Token stellt die App eine Verbindung zu externen Servern her. Zum Schutz deiner Daten ist diese Funktion standardmäßig deaktiviert. Alle übertragenen Daten werden nach 10 Minuten automatisch gelöscht. Du kannst Spiele auch lokal als Datei teilen.';
+      'Für das Teilen von Spielen per QR-Code oder Code stellt die App eine Verbindung zu externen Servern her. Zum Schutz deiner Daten ist diese Funktion standardmäßig deaktiviert. Alle übertragenen Daten werden nach 10 Minuten automatisch gelöscht. Du kannst Spiele auch lokal als Datei teilen.';
 
   @override
   String get online_sharing_title => 'Online-Teilen aktivieren';
@@ -894,7 +933,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get qr_code_parsing_error =>
-      'Der gescannte Code enthält keine gültigen Spiel-Daten.';
+      'Der gescannte Code enthält keine gültigen Spieldaten.';
 
   @override
   String get random_color => 'Zufällige Farbe';
@@ -1007,7 +1046,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get send_code_instruction =>
-      'Sende diesen Token an eine Person, die ebenfalls Tallee hat, um das aktuelle Match zu teilen.';
+      'Sende diesen Code an eine Person, die ebenfalls Tallee hat, um das aktuelle Spiel zu teilen.';
 
   @override
   String get send_feedback => 'Feedback senden';
@@ -1016,7 +1055,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get sending => 'Wird gesendet...';
 
   @override
-  String get server_error => 'Interner Server Fehler';
+  String get server_error => 'Interner Serverfehler';
 
   @override
   String get settings => 'Einstellungen';
@@ -1034,7 +1073,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String share_match_text(String code) {
-    return 'Hier sind die Spiel-Daten für unser Spiel! Gib den Code $code in Tallee ein.';
+    return 'Hier sind die Spieldaten für unser Spiel! Gib den Code $code in Tallee ein.';
   }
 
   @override
@@ -1042,7 +1081,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get share_token_format_info =>
-      'Token bestehen aus 6 alphanumerischen Zeichen.';
+      'Codes bestehen aus 6 alphanumerischen Zeichen.';
 
   @override
   String get showcase_create_game_button =>
@@ -1054,7 +1093,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get showcase_create_game_ruleset =>
-      'Standardmäßig ist der Regelsatz „Gewinner“ ausgewählt, den wir für dieses Beispiel verwenden. Für andere Regelsätze tippe auf die Kachel..';
+      'Standardmäßig ist das Regelwerk „Gewinner“ ausgewählt, das wir für dieses Beispiel verwenden. Für andere Regelwerke tippe auf die Kachel.';
 
   @override
   String get showcase_create_match_button =>
@@ -1077,11 +1116,11 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get showcase_match_view_create =>
-      'Lass uns dein erstes Spiel erfassen. Tippe dazu auf die Schaltfläche \"Spiel erstellen\".';
+      'Lass uns dein erstes Spiel erfassen. Tippe dazu auf die Schaltfläche „Spiel erstellen“.';
 
   @override
   String get showcase_nav_game =>
-      'Um ein Spiel zu erstellen zu können, musst du zuerst eine Spielvorlage erstellen. Lass uns damit anfangen, zum Spielvorlagen-Reiter zu wechseln.';
+      'Um ein Spiel erstellen zu können, musst du zuerst eine Spielvorlage erstellen. Lass uns damit anfangen, zum Spielvorlagen-Reiter zu wechseln.';
 
   @override
   String get showcase_nav_match =>
@@ -1096,6 +1135,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get sort => 'Sortieren';
+
+  @override
+  String get sort_by => 'Sortieren nach';
 
   @override
   String get start_onboarding => 'Onboarding starten';
@@ -1120,7 +1162,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get tap_import_to_continue =>
-      'Tippe auf Spiel importieren, um fortzufahren';
+      'Tippe auf „Spiel importieren“, um fortzufahren';
 
   @override
   String get tap_to_browse => 'Tippen zum Durchsuchen';
@@ -1168,7 +1210,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get there_are_no_games_matching_your_search =>
-      'Es gibt keine Spielvorlagen, die deiner Suche entspricht.';
+      'Es gibt keine Spielvorlagen, die deiner Suche entsprechen.';
 
   @override
   String get there_is_no_game_matching_your_search =>
@@ -1207,7 +1249,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get today_at => 'Heute um';
 
   @override
-  String get token_expired => 'Token abgelaufen';
+  String get token_expired => 'Code abgelaufen';
 
   @override
   String top_n(int count) {
@@ -1227,6 +1269,13 @@ class AppLocalizationsDe extends AppLocalizations {
   String get total_wins => 'Siege insgesamt';
 
   @override
+  String get tour_end_hint_content =>
+      'In den Einstellungen kannst du die Tour jederzeit erneut starten.';
+
+  @override
+  String get tour_end_hint_title => 'Nicht ganz mitgekommen?';
+
+  @override
   String get type => 'Typ';
 
   @override
@@ -1237,7 +1286,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get unexpected_error => 'Ein unerwarteter Fehler ist aufgetreten.';
 
   @override
-  String get unknown_exception => 'Unbekannter Fehler (siehe Konsole)';
+  String get unknown_exception => 'Unbekannter Fehler';
 
   @override
   String get unsatisfied => 'Unzufrieden?';
@@ -1281,7 +1330,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get winner_description =>
-      'Wähle einen oder mehrere Gewinner:innen aus.';
+      'Wähle eine:n oder mehrere Gewinner:innen aus.';
 
   @override
   String get winrate => 'Siegquote';
