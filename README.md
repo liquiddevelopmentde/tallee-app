@@ -54,8 +54,15 @@ winning and get meaningful insights into your play history, all offline and on y
 
 ## Development build
 
-The optional `dev` flavor installs alongside the app with a distinct development name, icon, and app ID.
-Run it with `flutter run --flavor dev`.
+The app has a `prod` and a `dev` flavor on Android and iOS.`prod` is the default flavor which is used in production. The
+`dev` flavor installs as a separate app with a different app identifier, icon, name and developer options within the
+app.
+
+To start the app in Dev-Mode, run
+
+```bash
+flutter run --flavor dev
+```
 
 ## Contributing
 

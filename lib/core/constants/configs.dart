@@ -1,4 +1,5 @@
 import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
 import 'package:rate_my_app/rate_my_app.dart';
 import 'package:tallee/core/enums.dart';
 
@@ -11,7 +12,8 @@ AppEnvironment ENVIRONMENT = kDebugMode
 // ignore: non_constant_identifier_names
 bool get IS_PROD_ENV => ENVIRONMENT == AppEnvironment.production;
 // ignore: non_constant_identifier_names
-bool get IS_DEV_ENV => ENVIRONMENT == AppEnvironment.development;
+bool get IS_DEV_ENV =>
+    ENVIRONMENT == AppEnvironment.development || appFlavor == 'dev';
 // ignore: non_constant_identifier_names
 bool get IS_TEST_ENV => ENVIRONMENT == AppEnvironment.testing;
 
