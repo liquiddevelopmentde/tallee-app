@@ -144,6 +144,8 @@ enum StatisticScope { allPlayers, selectedGroups, selectedGames }
 
 enum SortDirection { descending, ascending }
 
+enum SortCriterion { name, date }
+
 enum Timeframe {
   last7Days,
   last30Days,
