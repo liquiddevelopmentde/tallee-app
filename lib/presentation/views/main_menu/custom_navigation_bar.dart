@@ -1,7 +1,6 @@
 import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
-import 'package:new_version_plus/model/version_status.dart';
 import 'package:once/once.dart';
 import 'package:provider/provider.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
@@ -30,6 +29,7 @@ import 'package:tallee/presentation/widgets/buttons/buttons.dart';
 import 'package:tallee/presentation/widgets/custom_showcase_widget.dart';
 import 'package:tallee/presentation/widgets/dialog/custom_alert_dialog.dart';
 import 'package:tallee/presentation/widgets/navbar_item.dart';
+import 'package:tallee/services/app_update_service.dart';
 import 'package:tallee/state/data_refresh_provider.dart';
 import 'package:tallee/state/search_provider.dart';
 import 'package:tallee/state/showcase_provider.dart';
@@ -417,10 +417,10 @@ class _CustomNavigationBarState extends State<CustomNavigationBar>
   Future<void> checkVersionAndUpdate(BuildContext context) async {
     final loc = AppLocalizations.of(context);
 
-    VersionStatus? status;
+    final Uri? storeUrl;
 
     try {
-      status = await newVersionPlus.getVersionStatus();
+      storeUrl = await AppUpdateService.getUpdateUri();
     } catch (error, stacktrace) {
       if (error.isNetworkError) return;
       unawaited(
@@ -433,14 +433,13 @@ class _CustomNavigationBarState extends State<CustomNavigationBar>
           },
         ),
       );
+      return;
     }
 
-    if (status != null && status.canUpdate) {
+    if (storeUrl != null) {
       if (!context.mounted) return;
-
       await showDialog(
         context: context,
-        barrierDismissible: false,
         builder: (BuildContext context) => CustomAlertDialog(
           title: loc.update_available,
           content: Column(
@@ -468,9 +467,11 @@ class _CustomNavigationBarState extends State<CustomNavigationBar>
             CustomDialogAction(
               text: loc.update_now,
               onPressed: () async {
-                final Uri url = Uri.parse(status!.appStoreLink);
-                if (await canLaunchUrl(url)) {
-                  await launchUrl(url, mode: LaunchMode.externalApplication);
+                if (await canLaunchUrl(storeUrl!)) {
+                  await launchUrl(
+                    storeUrl!,
+                    mode: LaunchMode.externalApplication,
+                  );
                 }
               },
             ),
