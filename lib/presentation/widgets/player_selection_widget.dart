@@ -415,7 +415,7 @@ class _PlayerSelectionWidgetState extends State<PlayerSelectionWidget> {
         return _AnimatedReorderItem(
           key: ValueKey(rowKeyFor(unit)),
           index: index,
-          itemExtent: _listItemHeight,
+          itemHeight: _listItemHeight,
           animate: !showsAddPlayerTile,
           child: Padding(
             padding: const EdgeInsets.only(bottom: 10),
@@ -921,13 +921,13 @@ class _AnimatedReorderItem extends StatefulWidget {
   const _AnimatedReorderItem({
     super.key,
     required this.index,
-    required this.itemExtent,
+    required this.itemHeight,
     required this.animate,
     required this.child,
   });
 
   final int index;
-  final double itemExtent;
+  final double itemHeight;
   final bool animate;
   final Widget child;
 
@@ -960,7 +960,7 @@ class _AnimatedReorderItemState extends State<_AnimatedReorderItem>
       final renderBox = context.findRenderObject();
       final itemExtent = renderBox is RenderBox && renderBox.hasSize
           ? renderBox.size.height
-          : widget.itemExtent;
+          : widget.itemHeight;
       _startOffset =
           remainingOffset + (oldWidget.index - widget.index) * itemExtent;
       _controller.forward(from: 0);
