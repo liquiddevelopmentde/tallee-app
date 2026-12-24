@@ -109,7 +109,7 @@ class _PlayerSelectionWidgetState extends State<PlayerSelectionWidget> {
   bool get showsAddPlayerTile => searchBarController.text.trim().isNotEmpty;
 
   /// Approximate height of a player list item
-  static const double _listItemExtent = 55;
+  static const double _listItemHeight = 55;
 
   static const String _addPlayerTileKey = 'add-player-tile';
 
@@ -415,7 +415,7 @@ class _PlayerSelectionWidgetState extends State<PlayerSelectionWidget> {
         return _AnimatedReorderItem(
           key: ValueKey(rowKeyFor(unit)),
           index: index,
-          itemExtent: _listItemExtent,
+          itemExtent: _listItemHeight,
           animate: !showsAddPlayerTile,
           child: Padding(
             padding: const EdgeInsets.only(bottom: 10),
@@ -582,7 +582,6 @@ class _PlayerSelectionWidgetState extends State<PlayerSelectionWidget> {
     if (unit.members.length > 1) return;
     selectPlayer(unit.members.first);
   }
-
 
   void onUnitLongPressed(Team unit) {
     if (unit.members.length > 1) {
