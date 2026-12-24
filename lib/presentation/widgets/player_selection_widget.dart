@@ -105,8 +105,9 @@ class _PlayerSelectionWidgetState extends State<PlayerSelectionWidget> {
 
   final TextEditingController searchBarController = TextEditingController();
 
-  /// Whether the add player tile is shown below the player list.
-  bool get showsAddPlayerTile => searchBarController.text.trim().isNotEmpty;
+  bool get isSearching => searchBarController.text.trim().isNotEmpty;
+
+  bool get showsAddPlayerTile => isSearching;
 
   /// Approximate height of a player list item
   static const double _listItemHeight = 55;
@@ -232,7 +233,11 @@ class _PlayerSelectionWidgetState extends State<PlayerSelectionWidget> {
   );
 
   Widget buildSelectionArea(AppLocalizations loc) {
-    if (suggestedPlayers.isEmpty && showsAddPlayerTile) {
+    final bool hasVisiblePlayers = widget.mode == SelectionMode.single
+        ? suggestedPlayers.isNotEmpty
+        : displayedRows.isNotEmpty;
+
+    if (!hasVisiblePlayers && showsAddPlayerTile) {
       return Column(
         children: [
           buildAddPlayerTile(),
@@ -242,7 +247,7 @@ class _PlayerSelectionWidgetState extends State<PlayerSelectionWidget> {
     }
 
     return Visibility(
-      visible: suggestedPlayers.isNotEmpty,
+      visible: hasVisiblePlayers,
       replacement: getMessageWidget(loc),
       child: widget.mode == SelectionMode.single
           ? buildSingleSelectionList()
@@ -287,6 +292,11 @@ class _PlayerSelectionWidgetState extends State<PlayerSelectionWidget> {
     final List<({Player player, double score})> scoredPlayers = [];
 
     for (final player in allPlayers) {
+      final bool isSelected =
+          widget.mode == SelectionMode.multiple &&
+          selectedPlayers.any((p) => p.id == player.id);
+      if (isSelected) continue;
+
       final score = searchScore(player.name, value);
       if (score >= FUZZY_SEARCH_THRESHOLD) {
         scoredPlayers.add((player: player, score: score));
@@ -487,6 +497,10 @@ class _PlayerSelectionWidgetState extends State<PlayerSelectionWidget> {
         (member) => allPlayers.any((player) => player.id == member.id),
       );
       if (!isPartOfPlayerList) rows.add((unit: unit, isSelected: true));
+    }
+
+    if (isSearching) {
+      return rows.where((row) => !row.isSelected).toList();
     }
 
     if (movedToTopUnitIds.isEmpty) return rows;
