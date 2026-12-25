@@ -373,7 +373,6 @@
   "select_winners": "Gewinner:innen wählen",
   "selected_games": "Ausgewählte Spielvorlagen",
   "selected_groups": "Ausgewählte Gruppen",
-  "selected_players": "Ausgewählte Spieler:innen",
   "selected_players_count": "{count, plural, =1{1 Spieler:in ausgewählt} other{{count} Spieler:innen ausgewählt}}",
   "@selected_players_count": {
     "placeholders": {

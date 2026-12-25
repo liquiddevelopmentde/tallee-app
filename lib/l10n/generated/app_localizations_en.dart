@@ -766,9 +766,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'No players found with that name';
 
   @override
-  String get no_players_selected => 'No players selected';
-
-  @override
   String get no_results => 'No results';
 
   @override

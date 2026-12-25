@@ -1427,12 +1427,6 @@ abstract class AppLocalizations {
   /// **'No players found with that name'**
   String get no_players_found_with_that_name;
 
-  /// No description provided for @no_players_selected.
-  ///
-  /// In en, this message translates to:
-  /// **'No players selected'**
-  String get no_players_selected;
-
   /// No description provided for @no_results.
   ///
   /// In en, this message translates to:
