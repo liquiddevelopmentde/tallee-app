@@ -314,16 +314,20 @@ class _CreateStatisticViewState extends State<CreateStatisticView> {
 
   /// Opens the [ChooseGroupView] to select the groups for the statistic
   Future<void> showGroupSelection() async {
-    final result = await Navigator.of(context).push<List<Group>>(
-      adaptivePageRoute(
-        settings: const RouteSettings(name: RouteNames.chooseGroupView),
-        builder: (BuildContext ctx) => ChooseGroupView(
-          groups: groups,
-          initialGroups: [...selectedGroups],
-          enableMultiSelection: true,
-        ),
+    final route = adaptivePageRoute<List<Group>>(
+      settings: const RouteSettings(name: RouteNames.chooseGroupView),
+      builder: (BuildContext ctx) => ChooseGroupView(
+        groups: groups,
+        initialGroups: [...selectedGroups],
+        enableMultiSelection: true,
       ),
     );
+    final result = await Navigator.of(context).push(route);
+    // Android's FadeForwards pop transition somehow hides the preview update,
+    // so wait until the transition is finished before updating the selection.
+    if (route is MaterialPageRoute<List<Group>>) {
+      await route.completed;
+    }
     if (result == null || !mounted) return;
     setState(() => selectedGroups = result);
   }
