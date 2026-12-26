@@ -3648,18 +3648,18 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.''',
   );
 
-/// flutter_rating_bar 4.0.1
+/// flutter_rating_bar 5.0.0
 const _flutter_rating_bar = Package(
     name: 'flutter_rating_bar',
-    description: 'A simple yet fully customizable ratingbar for flutter which also include a rating bar indicator, supporting any fraction of rating.',
-    homepage: 'https://sarbagyastha.com.np',
+    description: 'Star rating bar for Flutter: half and fractional ratings, any icon, shape or widget, Material 3 Expressive morphing shapes, springs and glow, forms.',
+    homepage: 'https://rating.sarbagyastha.com.np/',
     repository: 'https://github.com/sarbagyastha/flutter_rating_bar',
     authors: [],
-    version: '4.0.1',
+    version: '5.0.0',
     spdxIdentifiers: ['MIT'],
     isMarkdown: false,
     isSdk: false,
-    dependencies: [PackageRef('flutter')],
+    dependencies: [PackageRef('flutter'), PackageRef('material_ui')],
     devDependencies: [PackageRef('flutter_test')],
     license: '''The MIT License (MIT)
 
@@ -7481,17 +7481,17 @@ The above copyright notice and this permission notice shall be included in all c
 THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.''',
   );
 
-/// rate_my_app 2.4.2
+/// rate_my_app 3.0.0
 const _rate_my_app = Package(
     name: 'rate_my_app',
     description: 'Allows to kindly ask users to rate your app if custom conditions are met (eg. install time, number of launches, etc...).',
     homepage: 'https://github.com/Skyost/RateMyApp',
     authors: [],
-    version: '2.4.2',
+    version: '3.0.0',
     spdxIdentifiers: ['MIT'],
     isMarkdown: false,
     isSdk: false,
-    dependencies: [PackageRef('shared_preferences'), PackageRef('flutter_rating_bar'), PackageRef('flutter')],
+    dependencies: [PackageRef('shared_preferences'), PackageRef('flutter_rating_bar'), PackageRef('flutter'), PackageRef('material_ui')],
     devDependencies: [PackageRef('flutter_lints')],
     license: '''MIT License
 
@@ -42238,12 +42238,12 @@ THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.''',
   );
 
-/// tallee 0.3.2+810
+/// tallee 0.3.2+811
 const _tallee = Package(
     name: 'tallee',
     description: 'Tracking App for Card Games',
     authors: [],
-    version: '0.3.2+810',
+    version: '0.3.2+811',
     spdxIdentifiers: [],
     isMarkdown: false,
     isSdk: false,
