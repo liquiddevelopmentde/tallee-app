@@ -99,11 +99,18 @@ class _ChooseGroupViewState extends State<ChooseGroupView> {
 
                 setState(() {
                   groups.insert(0, newGroup);
+                  groups.sort((a, b) => a.name.compareIgnoringCaseTo(b.name));
+                  selectedGroups = [newGroup];
 
                   // Reset search bar
                   controller.clear();
                   focusNode.unfocus();
                   applySearchFilter('');
+                });
+
+                Future.delayed(OPEN_WITH_NAVIGATION_DELAY, () {
+                  if (!context.mounted) return;
+                  Navigator.of(context).pop(newGroup);
                 });
               },
             ),

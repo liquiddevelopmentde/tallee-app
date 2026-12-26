@@ -115,11 +115,18 @@ class _ChooseGameViewState extends State<ChooseGameView> {
 
                 setState(() {
                   games.insert(0, newGame);
+                  games.sort((a, b) => a.name.compareIgnoringCaseTo(b.name));
+                  selectedGames = [newGame];
 
                   // Reset search bar
                   controller.clear();
                   focusNode.unfocus();
                   applySearchFilter('');
+                });
+
+                Future.delayed(OPEN_WITH_NAVIGATION_DELAY, () {
+                  if (!context.mounted) return;
+                  Navigator.of(context).pop(newGame);
                 });
               },
             ),
