@@ -503,10 +503,10 @@ packages:
     dependency: transitive
     description:
       name: flutter_rating_bar
-      sha256: d2af03469eac832c591a1eba47c91ecc871fe5708e69967073c043b2d775ed93
+      sha256: "93bf337db8458abffd1128012a3680988c0da0df6d60e38c2781a5758272e0fa"
       url: "https://pub.dev"
     source: hosted
-    version: "4.0.1"
+    version: "5.0.0"
   flutter_test:
     dependency: "direct dev"
     description: flutter
@@ -1153,10 +1153,10 @@ packages:
     dependency: "direct main"
     description:
       name: rate_my_app
-      sha256: f654bfb6651be16a443bf7fef25d4936871a3589c11658b16baebb6b008331eb
+      sha256: "272417ede416c3a5f21c11f6595d0efff363eb259b5f2df10fca44844516acc4"
       url: "https://pub.dev"
     source: hosted
-    version: "2.4.2"
+    version: "3.0.0"
   recase:
     dependency: transitive
     description:
