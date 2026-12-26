@@ -284,9 +284,4 @@ class _ChooseGameViewState extends State<ChooseGameView> {
       filteredGames = scoredGames.map((e) => e.game).toList();
     });
   }
-
-  /// Re-applies the current filter after the underlying games list changed.
-  void refreshFromSource() {
-    applySearchFilter(controller.text);
-  }
 }
