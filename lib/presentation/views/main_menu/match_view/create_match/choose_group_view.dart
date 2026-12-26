@@ -166,7 +166,7 @@ class _ChooseGroupViewState extends State<ChooseGroupView> {
                       child: EmptyViewMessage(
                         icon: GROUP_ICON,
                         title: loc.no_groups,
-                        message: loc.no_groups_created_yet,
+                        message: loc.no_groups_created_yet_plus,
                       ),
                     )
                   else if (filteredGroups.isEmpty)

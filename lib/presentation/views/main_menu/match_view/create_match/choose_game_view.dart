@@ -171,7 +171,7 @@ class _ChooseGameViewState extends State<ChooseGameView> {
                       child: EmptyViewMessage(
                         icon: GAME_ICON,
                         title: loc.no_games,
-                        message: loc.no_games_created_yet,
+                        message: loc.no_games_created_yet_plus,
                       ),
                     )
                   else if (filteredGames.isEmpty)
