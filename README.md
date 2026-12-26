@@ -12,7 +12,7 @@ An open-source app to track card- and board games, manage players & groups and g
            height="48"
       />
     </a>
-    <a href="https://play.google.com/">
+    <a href="https://play.google.com/store/apps/details?id=de.liquiddev.tallee">
       <img alt="Get it on Google Play" 
            title="Google Play" 
            src="https://raw.githubusercontent.com/pd4d10/git-touch/main/assets/google-play-badge.png" 
@@ -21,9 +21,9 @@ An open-source app to track card- and board games, manage players & groups and g
     </a>
 </p>
 
-![Version](https://img.shields.io/badge/App--Version-0.1.0_Beta-orange)
-![Flutter](https://img.shields.io/badge/Flutter-3.47.2-027DFD?logo=flutter)
-![iOS26](https://img.shields.io/badge/iOS-26-white?logo=apple)
+![Version](https://img.shields.io/badge/App--Version-0.3.2_Beta-orange)
+![Flutter](https://img.shields.io/badge/Flutter-3.50.4-027DFD?logo=flutter)
+![iOS26](https://img.shields.io/badge/iOS-27-white?logo=apple)
 ![Android17](https://img.shields.io/badge/Android-17-3DDC84?logo=android)
 ![Renovate](https://img.shields.io/badge/Maintained_with-Renovate-308BE3?logo=renovate&logoColor=FFFFFF)
 
