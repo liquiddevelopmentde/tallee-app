@@ -19,24 +19,21 @@ import 'package:tallee/state/showcase_provider.dart';
 
 class CreateGameView extends StatefulWidget {
   /// A stateful widget for creating or editing a game.
-  /// - [gameToEdit] An optional game to prefill the fields
+  /// - [gameToEdit]: An optional game to prefill the fields
+  /// - [initialName]: An initial name for the game.
   /// - [canChangeRuleset]: Whether the user can change the ruleset of the game
-  /// - [requiredRuleset]: An optional ruleset used to enforce a specific game
-  /// type. This is used during match sharing to ensure the game is compatible with the shared data.
-  /// - [onGameChanged] Callback to invoke when the game is created or edited
+  /// - [onGameChanged]: Callback to invoke when the game is created or edited
   const CreateGameView({
     super.key,
     this.gameToEdit,
     this.initialName,
     this.canChangeRuleset = true,
-    this.requiredRuleset,
     this.onGameChanged,
   });
 
   final Game? gameToEdit;
   final String? initialName;
   final bool canChangeRuleset;
-  final Ruleset? requiredRuleset;
   final VoidCallback? onGameChanged;
 
   @override
@@ -102,10 +99,6 @@ class _CreateGameViewState extends State<CreateGameView> {
     super.initState();
     db = context.read<AppDatabase>();
     showcaseProvider = context.read<ShowcaseProvider>();
-
-    if (widget.requiredRuleset != null) {
-      selectedRuleset = widget.requiredRuleset!;
-    }
 
     gameNameController.addListener(() => setState(() {}));
     gameDescriptionController.addListener(() => setState(() {}));

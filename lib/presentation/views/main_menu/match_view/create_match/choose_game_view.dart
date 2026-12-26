@@ -56,15 +56,6 @@ class _ChooseGameViewState extends State<ChooseGameView> {
   late List<Game> filteredGames;
   late List<Game> selectedGames;
 
-  Ruleset? get requiredRuleset {
-    if (games.isEmpty) return null;
-
-    final firstRuleset = games.first.ruleset;
-    return games.every((game) => game.ruleset == firstRuleset)
-        ? firstRuleset
-        : null;
-  }
-
   bool get isMultiSelect => widget.enableMultiSelection;
 
   @override
@@ -105,7 +96,6 @@ class _ChooseGameViewState extends State<ChooseGameView> {
                   adaptivePageRoute<({Game? game})>(
                     builder: (_) => CreateGameView(
                       initialName: controller.text.trim(),
-                      requiredRuleset: requiredRuleset,
                       onGameChanged: () => widget.onGamesUpdated?.call(),
                     ),
                   ),
