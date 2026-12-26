@@ -342,9 +342,11 @@ class _CreateMatchViewState extends State<CreateMatchView> {
       db.playerDao.getAllPlayers(),
       db.gameDao.getAllGames(),
     ]).then((result) async {
-      groups = result[0] as List<Group>..sortByLowercaseName((g) => g.name);
-      players = result[1] as List<Player>..sortByLowercaseName((p) => p.name);
-      games = (result[2] as List<Game>)..sortByLowercaseName((g) => g.name);
+      setState(() {
+        groups = result[0] as List<Group>..sortByLowercaseName((g) => g.name);
+        players = result[1] as List<Player>..sortByLowercaseName((p) => p.name);
+        games = (result[2] as List<Game>)..sortByLowercaseName((g) => g.name);
+      });
     });
   }
 
