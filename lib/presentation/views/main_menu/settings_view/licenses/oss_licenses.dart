@@ -4933,13 +4933,13 @@ THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.''',
   );
 
-/// json_schema 5.2.2
+/// json_schema 5.2.3
 const _json_schema = Package(
     name: 'json_schema',
     description: 'JSON Schema implementation in Dart',
     homepage: 'https://github.com/workiva/json_schema',
     authors: [],
-    version: '5.2.2',
+    version: '5.2.3',
     spdxIdentifiers: [],
     isMarkdown: false,
     isSdk: false,
@@ -8120,7 +8120,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.''',
   );
 
-/// sentry 10.8.0
+/// sentry 10.10.0
 const _sentry = Package(
     name: 'sentry',
     description: '''A crash reporting library for Dart that sends crash reports to Sentry.io. This library supports Dart VM and Web. For Flutter consider sentry_flutter instead.
@@ -8128,7 +8128,7 @@ const _sentry = Package(
     homepage: 'https://docs.sentry.io/platforms/dart/',
     repository: 'https://github.com/getsentry/sentry-dart',
     authors: [],
-    version: '10.8.0',
+    version: '10.10.0',
     spdxIdentifiers: ['BSD-3-Clause'],
     isMarkdown: false,
     isSdk: false,
@@ -8163,14 +8163,14 @@ const _sentry = Package(
 // OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.''',
   );
 
-/// sentry_dart_plugin 3.7.0
+/// sentry_dart_plugin 3.9.0
 const _sentry_dart_plugin = Package(
     name: 'sentry_dart_plugin',
     description: 'Uploads debug symbols to Sentry for server-side symbolication.',
     homepage: 'https://docs.sentry.io/platforms/dart/',
     repository: 'https://github.com/getsentry/sentry-dart-plugin',
     authors: [],
-    version: '3.7.0',
+    version: '3.9.0',
     spdxIdentifiers: ['MIT'],
     isMarkdown: false,
     isSdk: false,
@@ -8199,19 +8199,19 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.''',
   );
 
-/// sentry_flutter 10.8.0
+/// sentry_flutter 10.10.0
 const _sentry_flutter = Package(
     name: 'sentry_flutter',
     description: 'Sentry SDK for Flutter. This package aims to support different Flutter targets by relying on the many platforms supported by Sentry with native SDKs.',
     homepage: 'https://docs.sentry.io/platforms/flutter/',
     repository: 'https://github.com/getsentry/sentry-dart',
     authors: [],
-    version: '10.8.0',
+    version: '10.10.0',
     spdxIdentifiers: ['MIT'],
     isMarkdown: false,
     isSdk: false,
     dependencies: [PackageRef('flutter'), PackageRef('flutter_web_plugins'), PackageRef('sentry'), PackageRef('package_info_plus'), PackageRef('meta'), PackageRef('ffi'), PackageRef('web'), PackageRef('jni'), PackageRef('http')],
-    devDependencies: [PackageRef('build_runner'), PackageRef('collection'), PackageRef('fake_async'), PackageRef('flutter_test'), PackageRef('yaml'), PackageRef('flutter_lints'), PackageRef('flutter_localizations'), PackageRef('material_ui'), PackageRef('cupertino_ui'), PackageRef('platform')],
+    devDependencies: [PackageRef('build_runner'), PackageRef('collection'), PackageRef('fake_async'), PackageRef('flutter_test'), PackageRef('yaml'), PackageRef('flutter_lints'), PackageRef('flutter_localizations'), PackageRef('material_ui'), PackageRef('cupertino_ui'), PackageRef('analyzer'), PackageRef('path'), PackageRef('platform')],
     license: '''MIT License
 
 Copyright (c) 2019 Sentry
@@ -42238,12 +42238,12 @@ THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.''',
   );
 
-/// tallee 0.3.2+809
+/// tallee 0.3.2+810
 const _tallee = Package(
     name: 'tallee',
     description: 'Tracking App for Card Games',
     authors: [],
-    version: '0.3.2+809',
+    version: '0.3.2+810',
     spdxIdentifiers: [],
     isMarkdown: false,
     isSdk: false,
