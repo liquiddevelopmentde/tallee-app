@@ -145,6 +145,7 @@ class _MatchResultViewState extends State<MatchResultView> {
     return PopScope(
       onPopInvokedWithResult: (bool didPop, _) {
         if (didPop) {
+          processAutoSave();
           ScaffoldMessenger.of(context).clearSnackBars();
           try {
             ShowcaseView.get().dismiss();
@@ -291,9 +292,9 @@ class _MatchResultViewState extends State<MatchResultView> {
                       onPressed: canSave && hasChangedResult
                           ? () async {
                               final success = await saveResults();
-
                               if (!context.mounted) return;
                               if (success) {
+                                widget.onWinnerChanged?.call();
                                 Navigator.pop(context);
                               } else {
                                 context.showSnackBar(
@@ -350,6 +351,7 @@ class _MatchResultViewState extends State<MatchResultView> {
       lastSavedResult = success ? snapshot : null;
     } while (hasUnsavedChanges && success);
 
+    widget.onWinnerChanged?.call();
     return success;
   }
 
@@ -515,7 +517,6 @@ class _MatchResultViewState extends State<MatchResultView> {
       } else {
         return await db.teamDao.setWinnerTeams(
           matchId: widget.match.id,
-
           winners: selectedTeams.toList(),
         );
       }
