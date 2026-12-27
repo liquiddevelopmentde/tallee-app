@@ -127,7 +127,8 @@ class _AssociateGameViewState extends State<AssociateGameView> {
                       key: ValueKey(associatedGame!.id),
                       onTap: navigateToGameSelection,
                       isHighlighted: true,
-                      borderColor: Colors.green.withAlpha(150),
+                      highlightedBorderColor: context.talleeColors.successColor
+                          .withAlpha(150),
                     ),
             ),
             const SizedBox(height: 2),

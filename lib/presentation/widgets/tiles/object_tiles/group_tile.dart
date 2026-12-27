@@ -13,18 +13,20 @@ class GroupTile extends StatefulWidget {
   /// - [group]: The group data to be displayed.
   /// - [isHighlighted]: Whether the tile should be highlighted.
   /// - [onTap]: Callback function to be executed when the tile is tapped.
+  /// - [highlightedBorderColor]: Optional border color while [isHighlighted] is true.
+  ///   Defaults to the group color.
   const GroupTile({
     super.key,
     required this.group,
     this.isHighlighted = false,
     this.onTap,
-    this.borderColor,
+    this.highlightedBorderColor,
   });
 
   final Group group;
   final bool isHighlighted;
   final VoidCallback? onTap;
-  final Color? borderColor;
+  final Color? highlightedBorderColor;
 
   @override
   State<GroupTile> createState() => _GroupTileState();
@@ -36,6 +38,8 @@ class _GroupTileState extends State<GroupTile> {
     final loc = AppLocalizations.of(context);
     final description = widget.group.description;
     final formattedDate = widget.group.createdAt.toMediumDate(context);
+    final groupColor = widget.group.color.colorValue(context);
+    final borderColor = widget.highlightedBorderColor ?? groupColor;
 
     return GestureDetector(
       onTap: () {
@@ -47,14 +51,16 @@ class _GroupTileState extends State<GroupTile> {
       child: AnimatedContainer(
         margin: AppSpacing.tileMargin,
         padding: AppSpacing.tilePadding,
-        decoration: widget.isHighlighted
-            ? context.highlightedBoxDecoration
-            : context.standardBoxDecoration.copyWith(
-                border: widget.borderColor != null
-                    ? Border.all(color: widget.borderColor!)
-                    : null,
+        decoration: !widget.isHighlighted
+            ? context.standardBoxDecoration
+            : context.highlightedBoxDecoration.copyWith(
+                border: Border.all(
+                  color: borderColor,
+                  width: 2,
+                  strokeAlign: BorderSide.strokeAlignCenter,
+                ),
               ),
-        duration: const Duration(milliseconds: 150),
+        duration: const Duration(milliseconds: 200),
         child: Column(
           spacing: 5,
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -65,10 +71,7 @@ class _GroupTileState extends State<GroupTile> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 // Group icon
-                ColoredIconContainer(
-                  icon: GROUP_ICON,
-                  color: widget.group.color.colorValue(context),
-                ),
+                ColoredIconContainer(icon: GROUP_ICON, color: groupColor),
 
                 // Text content
                 Expanded(

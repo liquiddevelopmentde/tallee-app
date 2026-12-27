@@ -1349,10 +1349,16 @@ abstract class AppLocalizations {
   /// **'You haven\'t created any games yet. Create a new game so it will appear here.'**
   String get no_games_created_yet;
 
+  /// No description provided for @no_games_created_yet_plus.
+  ///
+  /// In en, this message translates to:
+  /// **'You haven\'t created any games yet. Create a new game with the button in the upper right corner so it will appear here.'**
+  String get no_games_created_yet_plus;
+
   /// No description provided for @no_groups.
   ///
   /// In en, this message translates to:
-  /// **'No groups'**
+  /// **'No Groups'**
   String get no_groups;
 
   /// No description provided for @no_groups_created_yet.
@@ -1360,6 +1366,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'You haven\'t created any groups yet. Create a new group so it will appear here.'**
   String get no_groups_created_yet;
+
+  /// No description provided for @no_groups_created_yet_plus.
+  ///
+  /// In en, this message translates to:
+  /// **'You haven\'t created any groups yet. Create a new group with the button in the upper right corner so it will appear here.'**
+  String get no_groups_created_yet_plus;
 
   /// No description provided for @no_license_text_available.
   ///
