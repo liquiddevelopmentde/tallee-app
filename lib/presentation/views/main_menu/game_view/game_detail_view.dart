@@ -158,7 +158,7 @@ class _GameDetailViewState extends State<GameDetailView> {
                 onPressed: () async {
                   final result = await Navigator.push(
                     context,
-                    adaptivePageRoute<({Game? updatedGame})>(
+                    adaptivePageRoute<({Game? game})>(
                       settings: const RouteSettings(
                         name: RouteNames.editGameView,
                       ),
@@ -169,7 +169,7 @@ class _GameDetailViewState extends State<GameDetailView> {
                       ),
                     ),
                   );
-                  final updatedGame = result?.updatedGame;
+                  final updatedGame = result?.game;
                   if (updatedGame != null && mounted) {
                     setState(() => game = updatedGame);
                     widget.onGameUpdated?.call();
