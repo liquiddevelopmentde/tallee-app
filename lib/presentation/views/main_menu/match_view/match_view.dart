@@ -4,6 +4,7 @@ import 'dart:math';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:rate_my_app/rate_my_app.dart';
+import 'package:sentry_flutter/sentry_flutter.dart';
 import 'package:showcaseview/showcaseview.dart';
 import 'package:tallee/core/common.dart';
 import 'package:tallee/core/constants/configs.dart';
@@ -64,6 +65,8 @@ class _MatchViewState extends State<MatchView> {
   late final ShowcaseProvider showcaseProvider;
 
   TextEditingController searchBarController = TextEditingController();
+
+  bool showSkeleton = true;
 
   /// Loaded matches from the database, initially filled with skeleton matches
   List<Match> allMatches = List.generate(
@@ -208,7 +211,7 @@ class _MatchViewState extends State<MatchView> {
               // Content
               Expanded(
                 child: AppSkeleton(
-                  enabled: isLoading,
+                  enabled: showSkeleton && isLoading,
                   child: Column(
                     children: [
                       // Matches in db
@@ -301,8 +304,10 @@ class _MatchViewState extends State<MatchView> {
                                       MediaQuery.sizeOf(context).width *
                                       AppSpacing.contentWidthFactor,
                                   onTap: () async {
-                                    if (displayedMatches[index].endedAt !=
-                                        null) {
+                                    if (isLoading) return;
+
+                                    final match = displayedMatches[index];
+                                    if (!match.hasEnded) {
                                       Navigator.push(
                                         context,
                                         adaptivePageRoute(
@@ -310,8 +315,10 @@ class _MatchViewState extends State<MatchView> {
                                             name: RouteNames.matchDetailView,
                                           ),
                                           builder: (context) => MatchDetailView(
-                                            match: displayedMatches[index],
-                                            onMatchUpdate: loadMatches,
+                                            match: match,
+                                            onMatchUpdate: () => loadMatches(
+                                              showSkeleton: false,
+                                            ),
                                           ),
                                         ),
                                       );
@@ -324,7 +331,7 @@ class _MatchViewState extends State<MatchView> {
                                             name: RouteNames.matchResultView,
                                           ),
                                           builder: (context) => MatchResultView(
-                                            match: displayedMatches[index],
+                                            match: match,
                                             onWinnerChanged: () => loadMatches(
                                               showSkeleton: false,
                                             ),
@@ -599,26 +606,34 @@ class _MatchViewState extends State<MatchView> {
 
   /// Loads the matches from the database and sorts them by creation date.
   void loadMatches({bool showSkeleton = true}) {
-    if (showSkeleton) setState(() => isLoading = true);
+    this.showSkeleton = showSkeleton;
+    setState(() => isLoading = true);
 
     Future.wait([
-      db.matchDao.getAllMatches(includeDeletedPlayer: true),
-      Future.delayed(MINIMUM_SKELETON_DURATION),
-    ]).then((results) {
-      if (!mounted) return;
+          db.matchDao.getAllMatches(includeDeletedPlayer: true),
+          if (showSkeleton) Future.delayed(MINIMUM_SKELETON_DURATION),
+        ])
+        .then((results) {
+          if (!mounted) return;
 
-      final loadedMatches = results[0] as List<Match>;
-      setState(() {
-        allMatches = [...loadedMatches]
-          ..sort((a, b) => b.createdAt.compareTo(a.createdAt));
-        filteredMatches = [...allMatches];
+          final loadedMatches = results[0] as List<Match>;
+          setState(() {
+            allMatches = [...loadedMatches]
+              ..sort((a, b) => b.createdAt.compareTo(a.createdAt));
+            filteredMatches = [...allMatches];
 
-        searchBarController.text.isNotEmpty || selectedFilter != MatchFilter.all
-            ? applyFilter(selectedFilter)
-            : displayedMatches = [...allMatches];
+            searchBarController.text.isNotEmpty ||
+                    selectedFilter != MatchFilter.all
+                ? applyFilter(selectedFilter)
+                : displayedMatches = [...allMatches];
 
-        if (showSkeleton) setState(() => isLoading = false);
-      });
-    });
+            isLoading = false;
+          });
+        })
+        .catchError((e, trace) {
+          Sentry.captureException(e, stackTrace: trace);
+          if (!mounted) return;
+          setState(() => isLoading = false);
+        });
   }
 }
