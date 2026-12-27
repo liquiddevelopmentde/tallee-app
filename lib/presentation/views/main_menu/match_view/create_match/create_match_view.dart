@@ -342,9 +342,11 @@ class _CreateMatchViewState extends State<CreateMatchView> {
       db.playerDao.getAllPlayers(),
       db.gameDao.getAllGames(),
     ]).then((result) async {
-      groups = result[0] as List<Group>..sortByLowercaseName((g) => g.name);
-      players = result[1] as List<Player>..sortByLowercaseName((p) => p.name);
-      games = (result[2] as List<Game>)..sortByLowercaseName((g) => g.name);
+      setState(() {
+        groups = result[0] as List<Group>..sortByLowercaseName((g) => g.name);
+        players = result[1] as List<Player>..sortByLowercaseName((p) => p.name);
+        games = (result[2] as List<Game>)..sortByLowercaseName((g) => g.name);
+      });
     });
   }
 
@@ -381,6 +383,8 @@ class _CreateMatchViewState extends State<CreateMatchView> {
         builder: (context) => ChooseGameView(
           games: games,
           initialSelectedGames: [?this.selectedGame],
+          allowCreation: true,
+          onGamesUpdated: loadData,
         ),
       ),
     );
@@ -392,8 +396,12 @@ class _CreateMatchViewState extends State<CreateMatchView> {
     final newGroup = await Navigator.of(context).push<Group?>(
       adaptivePageRoute(
         settings: const RouteSettings(name: RouteNames.chooseGroupView),
-        builder: (context) =>
-            ChooseGroupView(groups: groups, initialGroups: [?oldGroup]),
+        builder: (context) => ChooseGroupView(
+          groups: groups,
+          initialSelectedGroups: [?oldGroup],
+          allowCreation: true,
+          onGroupsUpdated: loadData,
+        ),
       ),
     );
 

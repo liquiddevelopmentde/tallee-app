@@ -725,7 +725,11 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get no_games_created_yet =>
-      'Du hast bisher noch keine Spielvorlagen erstellt. Erstelle eine neue Spielvorlage, damit sie hier angezeigt wird.';
+      'Du hast bisher noch keine Spielvorlagen erstellt. Erstelle eine neue Spielvoralge, damit sie hier angezeigt wird.';
+
+  @override
+  String get no_games_created_yet_plus =>
+      'Du hast bisher noch keine Spielvorlagen erstellt. Erstelle eine neue Spielvorlage über den Button oben rechts, damit sie hier angezeigt wird.';
 
   @override
   String get no_groups => 'Keine Gruppen';
@@ -733,6 +737,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get no_groups_created_yet =>
       'Du hast bisher noch keine Gruppen erstellt. Erstelle eine neue Gruppe, damit sie hier angezeigt wird.';
+
+  @override
+  String get no_groups_created_yet_plus =>
+      'Du hast bisher noch keine Gruppen erstellt. Erstelle eine neue Gruppe über den Button oben rechts, damit sie hier angezeigt wird.';
 
   @override
   String get no_license_text_available => 'Kein Lizenztext verfügbar';

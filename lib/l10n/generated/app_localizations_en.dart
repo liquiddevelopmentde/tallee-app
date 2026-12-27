@@ -722,11 +722,19 @@ class AppLocalizationsEn extends AppLocalizations {
       'You haven\'t created any games yet. Create a new game so it will appear here.';
 
   @override
-  String get no_groups => 'No groups';
+  String get no_games_created_yet_plus =>
+      'You haven\'t created any games yet. Create a new game with the button in the upper right corner so it will appear here.';
+
+  @override
+  String get no_groups => 'No Groups';
 
   @override
   String get no_groups_created_yet =>
       'You haven\'t created any groups yet. Create a new group so it will appear here.';
+
+  @override
+  String get no_groups_created_yet_plus =>
+      'You haven\'t created any groups yet. Create a new group with the button in the upper right corner so it will appear here.';
 
   @override
   String get no_license_text_available => 'No license text available';
