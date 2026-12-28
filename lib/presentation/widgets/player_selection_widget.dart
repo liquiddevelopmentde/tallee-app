@@ -230,7 +230,7 @@ class _PlayerSelectionWidgetState extends State<PlayerSelectionWidget> {
     controller: searchBarController,
     constraints: const BoxConstraints(maxHeight: 45, minHeight: 45),
     hintText: loc.search_for_players,
-    onChanged: applySearchValue,
+    onChanged: applySearch,
   );
 
   Widget buildSelectionArea(AppLocalizations loc) {
@@ -285,8 +285,8 @@ class _PlayerSelectionWidgetState extends State<PlayerSelectionWidget> {
     ),
   );
 
-  void applySearchValue(String value) {
-    final query = value.trim();
+  void applySearch(String query) {
+    query = query.trim();
     if (query.isEmpty) {
       setState(updateSuggestedPlayers);
       return;
