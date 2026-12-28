@@ -4,8 +4,8 @@ import 'package:tallee/core/extensions/extensions.dart';
 import 'package:tallee/core/haptics.dart';
 import 'package:tallee/core/theme/app_colors.dart';
 import 'package:tallee/l10n/generated/app_localizations.dart';
-import 'package:tallee/presentation/views/main_menu/group_view/group_view.dart';
-import 'package:tallee/presentation/views/main_menu/group_view/player_view.dart';
+import 'package:tallee/presentation/views/main_menu/player_group_view/group_view/group_view.dart';
+import 'package:tallee/presentation/views/main_menu/player_group_view/player_view/player_view.dart';
 
 class PlayerGroupView extends StatefulWidget {
   /// Shows the players and the groups in two tabs.

@@ -11,7 +11,7 @@ import 'package:tallee/presentation/views/main_menu/match_view/create_match/crea
 import 'package:tallee/presentation/views/main_menu/match_view/match_detail/match_profile_body.dart';
 import 'package:tallee/presentation/views/main_menu/match_view/match_result/match_result_view.dart';
 import 'package:tallee/presentation/views/main_menu/match_view/match_share/match_share_view.dart';
-import 'package:tallee/presentation/views/main_menu/player_view/player_detail_view.dart';
+import 'package:tallee/presentation/views/main_menu/player_group_view/player_view/player_detail_view.dart';
 import 'package:tallee/presentation/widgets/dialog/custom_alert_dialog.dart';
 import 'package:tallee/presentation/widgets/pull_down_menu/pull_down_menu_button.dart';
 

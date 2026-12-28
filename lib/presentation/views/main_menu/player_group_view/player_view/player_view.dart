@@ -14,7 +14,7 @@ import 'package:tallee/presentation/utils/name_display.dart';
 import 'package:tallee/presentation/utils/navigation/adaptive_page_route.dart';
 import 'package:tallee/presentation/utils/navigation/route_names.dart';
 import 'package:tallee/presentation/utils/search_bar_scroll_listener.dart';
-import 'package:tallee/presentation/views/main_menu/player_view/player_detail_view.dart';
+import 'package:tallee/presentation/views/main_menu/player_group_view/player_view/player_detail_view.dart';
 import 'package:tallee/presentation/widgets/app_skeleton.dart';
 import 'package:tallee/presentation/widgets/colored_icon_container.dart';
 import 'package:tallee/presentation/widgets/empty_message.dart';
