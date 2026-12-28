@@ -685,15 +685,25 @@ class _PlayerSelectionWidgetState extends State<PlayerSelectionWidget> {
 
   void handleParingSelection(Team unit) {
     if (unit.members.length > 1) return;
-    if (selectedUnitFor(unit.members.first) == null) return;
+
+    final existingUnit = selectedUnitFor(unit.members.first);
+    final newUnit = existingUnit == null
+        ? Team(name: '', members: [unit.members.first])
+        : null;
 
     Haptics.selectionClick();
     setState(() {
-      if (!pairingSelection.remove(unit.id)) {
-        pairingSelection.add(unit.id);
+      if (existingUnit == null) {
+        // Long pressing an *unselected* player selects it and starts pairing.
+        selectedUnits.insert(0, newUnit!);
+        pairingSelection.add(newUnit.id);
+      } else if (!pairingSelection.remove(existingUnit.id)) {
+        pairingSelection.add(existingUnit.id);
       }
       if (pairingSelection.length == 2) autoMergePairingSelection();
     });
+
+    if (newUnit != null) moveUnitToTopAfterDelay(newUnit.id);
     widget.onMultipleChanged?.call(selectedPlayers, selectedUnits);
   }
 
