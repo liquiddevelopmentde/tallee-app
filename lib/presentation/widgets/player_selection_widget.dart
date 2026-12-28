@@ -10,6 +10,7 @@ import 'package:tallee/data/models/models.dart';
 import 'package:tallee/l10n/generated/app_localizations.dart';
 import 'package:tallee/presentation/utils/name_display.dart';
 import 'package:tallee/presentation/widgets/app_skeleton.dart';
+import 'package:tallee/presentation/widgets/buttons/buttons.dart';
 import 'package:tallee/presentation/widgets/text_input/custom_search_bar.dart';
 import 'package:tallee/presentation/widgets/tiles/match_result_view/custom_radio_list_tile.dart';
 import 'package:tallee/presentation/widgets/tiles/player_checkbox_tile.dart';
@@ -266,18 +267,19 @@ class _PlayerSelectionWidgetState extends State<PlayerSelectionWidget> {
           ),
         ),
         if (selectedPlayerCount > 0)
-          TextButton(
-            style: TextButton.styleFrom(
+          CustomTextButton(
+            text: loc.deselect_all,
+            buttonStyle: TextButton.styleFrom(
               padding: EdgeInsets.zero,
               minimumSize: Size.zero,
               tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-              foregroundColor: AppColors.primaryColor,
+            ),
+            style: const TextStyle(
+              fontSize: 13,
+              fontWeight: FontWeight.w600,
+              color: AppColors.primaryColor,
             ),
             onPressed: deselectAll,
-            child: Text(
-              loc.deselect_all,
-              style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600),
-            ),
           ),
       ],
     ),
@@ -651,7 +653,6 @@ class _PlayerSelectionWidgetState extends State<PlayerSelectionWidget> {
     final previousUnits = [...selectedUnits];
     final previousMovedToTopIds = [...movedToTopUnitIds];
 
-    Haptics.lightImpact();
     setState(() {
       selectedUnits.clear();
       movedToTopUnitIds.clear();
