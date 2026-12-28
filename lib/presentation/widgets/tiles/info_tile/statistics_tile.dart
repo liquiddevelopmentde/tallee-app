@@ -132,16 +132,18 @@ class _StatisticsTileState extends State<StatisticsTile> {
                             color: context.talleeColors.hintColor,
                             size: 20,
                           ),
-                          Text(
-                            getSubtitleText(
-                              selectedGames!.map((g) => g.name).toList(),
+                          Flexible(
+                            child: Text(
+                              getSubtitleText(
+                                selectedGames!.map((g) => g.name).toList(),
+                              ),
+                              style: TextStyle(
+                                fontSize: 14,
+                                fontWeight: FontWeight.bold,
+                                color: context.talleeColors.hintColor,
+                              ),
+                              overflow: TextOverflow.ellipsis,
                             ),
-                            style: TextStyle(
-                              fontSize: 14,
-                              fontWeight: FontWeight.bold,
-                              color: context.talleeColors.hintColor,
-                            ),
-                            overflow: TextOverflow.ellipsis,
                           ),
                         ],
                       ),
@@ -155,16 +157,18 @@ class _StatisticsTileState extends State<StatisticsTile> {
                             GROUP_ICON,
                             color: context.talleeColors.hintColor,
                           ),
-                          Text(
-                            getSubtitleText(
-                              selectedGroups!.map((g) => g.name).toList(),
+                          Flexible(
+                            child: Text(
+                              getSubtitleText(
+                                selectedGroups!.map((g) => g.name).toList(),
+                              ),
+                              style: TextStyle(
+                                fontSize: 14,
+                                fontWeight: FontWeight.bold,
+                                color: context.talleeColors.hintColor,
+                              ),
+                              overflow: TextOverflow.ellipsis,
                             ),
-                            style: TextStyle(
-                              fontSize: 14,
-                              fontWeight: FontWeight.bold,
-                              color: context.talleeColors.hintColor,
-                            ),
-                            overflow: TextOverflow.ellipsis,
                           ),
                         ],
                       ),
