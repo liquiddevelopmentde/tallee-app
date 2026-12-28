@@ -37,12 +37,6 @@ class PlayerCheckboxTile extends StatelessWidget {
   final bool highlighted;
   final bool showLinkIcon;
 
-  bool get isDeleted =>
-      unit.members.isNotEmpty &&
-      (unit.isPair
-          ? unit.members.every((player) => player.deleted)
-          : unit.members.first.deleted);
-
   @override
   Widget build(BuildContext context) => GestureDetector(
     onTap: onTileTap,
@@ -66,12 +60,6 @@ class PlayerCheckboxTile extends StatelessWidget {
               padding: const EdgeInsets.symmetric(vertical: 12.5),
               child: Row(
                 children: [
-                  if (isDeleted)
-                    Icon(
-                      Icons.delete_outline,
-                      size: 16,
-                      color: context.talleeColors.hintColor,
-                    ),
                   if (unit.members.isNotEmpty)
                     Flexible(
                       child: buildUnitNameWidget(
@@ -87,9 +75,6 @@ class PlayerCheckboxTile extends StatelessWidget {
                           fontWeight: FontWeight.w500,
                           color: context.talleeColors.textColor.withAlpha(100),
                         ),
-                        muted: unit.members
-                            .map((player) => player.deleted)
-                            .toList(),
                       ),
                     ),
                   if (showLinkIcon) ...[
