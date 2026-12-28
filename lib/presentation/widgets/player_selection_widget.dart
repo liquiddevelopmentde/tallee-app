@@ -177,7 +177,7 @@ class _PlayerSelectionWidgetState extends State<PlayerSelectionWidget> {
         setState(() {
           selectedUnits = [...widget.initialSelectedUnits!];
           pinAllSelectedUnits();
-          updateSuggestedPlayers();
+          resetSuggestedPlayers();
         });
       }
 
@@ -289,7 +289,7 @@ class _PlayerSelectionWidgetState extends State<PlayerSelectionWidget> {
   void applySearch(String query) {
     query = query.trim();
     if (query.isEmpty) {
-      setState(updateSuggestedPlayers);
+      setState(resetSuggestedPlayers);
       return;
     }
 
@@ -827,7 +827,7 @@ class _PlayerSelectionWidgetState extends State<PlayerSelectionWidget> {
       }
     }
     pinAllSelectedUnits();
-    updateSuggestedPlayers();
+    resetSuggestedPlayers();
   }
 
   Future<void> addNewPlayerFromSearch({required BuildContext context}) async {
@@ -902,11 +902,11 @@ class _PlayerSelectionWidgetState extends State<PlayerSelectionWidget> {
 
     setState(() {
       searchBarController.clear();
-      updateSuggestedPlayers();
+      resetSuggestedPlayers();
     });
   }
 
-  void updateSuggestedPlayers() {
+  void resetSuggestedPlayers() {
     suggestedPlayers = [...allPlayers];
   }
 
