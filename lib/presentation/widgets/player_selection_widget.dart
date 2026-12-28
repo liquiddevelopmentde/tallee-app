@@ -9,6 +9,7 @@ import 'package:tallee/data/db/database.dart';
 import 'package:tallee/data/models/models.dart';
 import 'package:tallee/l10n/generated/app_localizations.dart';
 import 'package:tallee/presentation/utils/name_display.dart';
+import 'package:tallee/presentation/widgets/animated_reorder_item.dart';
 import 'package:tallee/presentation/widgets/app_skeleton.dart';
 import 'package:tallee/presentation/widgets/buttons/buttons.dart';
 import 'package:tallee/presentation/widgets/text_input/custom_search_bar.dart';
@@ -425,7 +426,7 @@ class _PlayerSelectionWidgetState extends State<PlayerSelectionWidget> {
         final isPair = unit.members.length > 1;
         final isPairingSelected = pairingSelection.contains(unit.id);
 
-        return _AnimatedReorderItem(
+        return AnimatedReorderItem(
           key: ValueKey(rowKeyFor(unit)),
           index: index,
           itemHeight: _listItemHeight,
@@ -939,75 +940,4 @@ class _PlayerSelectionWidgetState extends State<PlayerSelectionWidget> {
       message: loc.no_players_found_with_that_name,
     );
   }
-}
-
-/// Animates a list item that changed its index, so it slides from its old
-/// position to the new one.
-class _AnimatedReorderItem extends StatefulWidget {
-  const _AnimatedReorderItem({
-    super.key,
-    required this.index,
-    required this.itemHeight,
-    required this.animate,
-    required this.child,
-  });
-
-  final int index;
-  final double itemHeight;
-  final bool animate;
-  final Widget child;
-
-  @override
-  State<_AnimatedReorderItem> createState() => _AnimatedReorderItemState();
-}
-
-class _AnimatedReorderItemState extends State<_AnimatedReorderItem>
-    with SingleTickerProviderStateMixin {
-  late final AnimationController _controller = AnimationController(
-    vsync: this,
-    duration: const Duration(milliseconds: 300),
-  );
-  late final Animation<double> _animation = CurvedAnimation(
-    parent: _controller,
-    curve: Curves.easeOutCubic,
-  );
-
-  double _startOffset = 0;
-
-  @override
-  void didUpdateWidget(covariant _AnimatedReorderItem oldWidget) {
-    super.didUpdateWidget(oldWidget);
-
-    if (widget.animate &&
-        oldWidget.animate &&
-        oldWidget.index != widget.index) {
-      // Continue from the current visual position if moved before previous animation finished
-      final remainingOffset = _startOffset * (1 - _animation.value);
-      final renderBox = context.findRenderObject();
-      final itemExtent = renderBox is RenderBox && renderBox.hasSize
-          ? renderBox.size.height
-          : widget.itemHeight;
-      _startOffset =
-          remainingOffset + (oldWidget.index - widget.index) * itemExtent;
-      _controller.forward(from: 0);
-    }
-  }
-
-  @override
-  void dispose() {
-    _controller.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) => AnimatedBuilder(
-    animation: _animation,
-    builder: (context, child) => Transform.translate(
-      offset: Offset(0, _startOffset * (1 - _animation.value)),
-      // prevent tap on moving tile
-      transformHitTests: false,
-      child: child,
-    ),
-    child: widget.child,
-  );
 }
