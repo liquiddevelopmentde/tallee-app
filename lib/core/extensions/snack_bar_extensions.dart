@@ -50,7 +50,12 @@ extension _CustomSnackBarMessenger on ScaffoldMessengerState {
           message: message,
           actionIcon: actionIcon,
           actionLabel: actionLabel,
-          onActionTap: onActionTap,
+          onActionTap: onActionTap == null
+              ? null
+              : () {
+                  onActionTap();
+                  hideCurrentSnackBar();
+                },
         ),
       );
   }
