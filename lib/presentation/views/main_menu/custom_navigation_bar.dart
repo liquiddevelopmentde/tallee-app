@@ -17,6 +17,7 @@ import 'package:tallee/presentation/utils/navigation/adaptive_page_route.dart';
 import 'package:tallee/presentation/utils/navigation/adaptive_sheet_route.dart';
 import 'package:tallee/presentation/utils/navigation/route_names.dart';
 import 'package:tallee/presentation/views/main_menu/game_view/game_view.dart';
+import 'package:tallee/presentation/views/main_menu/group_view/player_group_view.dart';
 import 'package:tallee/presentation/views/main_menu/group_view/group_view.dart';
 import 'package:tallee/presentation/views/main_menu/match_view/match_receive/match_receive_view.dart';
 import 'package:tallee/presentation/views/main_menu/match_view/match_view.dart';
@@ -145,7 +146,7 @@ class _CustomNavigationBarState extends State<CustomNavigationBar>
       ),
       KeyedSubtree(
         key: ValueKey('groups_${tabKeyCount}_$refreshRevision'),
-        child: const GroupView(),
+        child: const PlayerGroupView(),
       ),
       KeyedSubtree(
         key: ValueKey('games_${tabKeyCount}_$refreshRevision'),
@@ -276,7 +277,7 @@ class _CustomNavigationBarState extends State<CustomNavigationBar>
                 index: 1,
                 isSelected: currentIndex == 1,
                 icon: GROUP_ICON,
-                label: loc.groups,
+                label: loc.players,
                 onTabTapped: onTabTapped,
               ),
               CustomShowcaseWidget(
@@ -383,7 +384,7 @@ class _CustomNavigationBarState extends State<CustomNavigationBar>
       case 0:
         return loc.matches;
       case 1:
-        return loc.groups;
+        return loc.players;
       case 2:
         return loc.games;
       case 3:
