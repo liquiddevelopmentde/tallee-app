@@ -217,6 +217,7 @@ class _ChooseGameViewState extends State<ChooseGameView> {
 
   /// Applies the search filter to the games list based on [query].
   void applySearchFilter(String query) {
+    query = query.trim();
     if (query.isEmpty) {
       setState(() {
         filteredGames = List<Game>.from(games);

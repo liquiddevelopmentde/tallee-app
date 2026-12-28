@@ -434,6 +434,7 @@ class _MatchViewState extends State<MatchView> {
   }
 
   void applySearch(String query) {
+    query = query.trim();
     setState(() {
       if (query.isEmpty) {
         displayedMatches = [...filteredMatches];

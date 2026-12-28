@@ -282,6 +282,7 @@ class _GameViewState extends State<GameView> with RouteAware {
 
   void applySearch(String query) {
     if (!mounted) return;
+    query = query.trim();
     setState(() {
       if (query.isEmpty) {
         displayedGames = [...allGames];

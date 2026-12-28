@@ -187,6 +187,7 @@ class _ChooseGroupViewState extends State<ChooseGroupView> {
 
   /// Filters the groups based on the search [query].
   void filterGroups(String query) {
+    query = query.trim();
     setState(() {
       if (query.isEmpty) {
         filteredGroups.clear();

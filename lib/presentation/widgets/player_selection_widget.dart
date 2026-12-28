@@ -284,7 +284,8 @@ class _PlayerSelectionWidgetState extends State<PlayerSelectionWidget> {
   );
 
   void applySearchValue(String value) {
-    if (value.isEmpty) {
+    final query = value.trim();
+    if (query.isEmpty) {
       setState(updateSuggestedPlayers);
       return;
     }
@@ -297,7 +298,7 @@ class _PlayerSelectionWidgetState extends State<PlayerSelectionWidget> {
           selectedPlayers.any((p) => p.id == player.id);
       if (isSelected) continue;
 
-      final score = searchScore(player.name, value);
+      final score = searchScore(player.name, query);
       if (score >= FUZZY_SEARCH_THRESHOLD) {
         scoredPlayers.add((player: player, score: score));
       }

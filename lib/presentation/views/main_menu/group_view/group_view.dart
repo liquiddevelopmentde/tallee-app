@@ -256,6 +256,7 @@ class _GroupViewState extends State<GroupView> {
   /// Filters the groups based on the search [query].
   void applySearch(String query) {
     if (!mounted) return;
+    query = query.trim();
     setState(() {
       if (query.isEmpty) {
         displayedGroups = [...allGroups];
