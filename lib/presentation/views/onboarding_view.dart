@@ -53,7 +53,7 @@ class _OnboardingViewState extends State<OnboardingView> {
       OnboardingPageData(
         title: loc.onboarding_welcome_title,
         description: loc.onboarding_welcome_desc,
-        imagePath: 'assets/App-Icon-Rounded.png',
+        imagePath: 'assets/app-logo-1000.webp',
       ),
       OnboardingPageData(
         title: loc.onboarding_rulesets_title,
