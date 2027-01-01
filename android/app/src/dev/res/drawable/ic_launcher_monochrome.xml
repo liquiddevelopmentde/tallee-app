@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+        android:width="108dp"
+        android:height="108dp"
+        android:viewportWidth="251"
+        android:viewportHeight="180">
+    <group android:scaleX="0.46"
+           android:scaleY="0.32988048"
+           android:translateX="67.77"
+           android:translateY="60.310757">
+        <group android:translateY="135.36">
+            <path android:pathData="M5.04,0L5.04,-96.048L31.68,-96.048Q45.216,-96.048,55.8,-93.024Q66.384,-90,73.656,-83.952Q80.928,-77.904,84.744,-68.904Q88.56,-59.904,88.56,-48.096Q88.56,-36.288,84.744,-27.288Q80.928,-18.288,73.656,-12.24Q66.384,-6.192,55.8,-3.096Q45.216,0,31.68,0ZM35.712,-27.36Q46.512,-27.36,52.416,-32.472Q58.32,-37.584,58.32,-48.096Q58.32,-58.608,52.416,-63.648Q46.512,-68.688,35.712,-68.688Z"
+                  android:fillColor="#000000"/>
+            <path android:pathData="M96.04,-96.048L152.632,-96.048L152.632,-70.848L126.712,-70.848L126.712,-60.192L152.2,-60.192L152.2,-36.288L126.712,-36.288L126.712,-25.2L153.64,-25.2L153.64,0L96.04,0Z"
+                  android:fillColor="#000000"/>
+            <path android:pathData="M187.672,-96.048L203.944,-54.288L220.36,-96.048L253.912,-96.048L216.472,0L191.56,0L154.12,-96.048Z"
+                  android:fillColor="#000000"/>
+        </group>
+    </group>
+</vector>
