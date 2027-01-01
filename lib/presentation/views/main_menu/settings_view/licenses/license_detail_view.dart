@@ -110,6 +110,7 @@ class LicenseDetailView extends StatelessWidget {
                   padding: const EdgeInsets.symmetric(horizontal: 32.0),
                   child: SelectableText(
                     package.description,
+                    scrollPhysics: const ScrollPhysics.neverScrollable(),
                     textAlign: TextAlign.center,
                     style: TextStyle(
                       fontSize: 12,
@@ -131,6 +132,7 @@ class LicenseDetailView extends StatelessWidget {
                 child: (package.license != null && package.license!.isNotEmpty)
                     ? SelectableText(
                         package.license!,
+                        scrollPhysics: const ScrollPhysics.neverScrollable(),
                         style: TextStyle(
                           fontSize: 12,
                           color: context.talleeColors.textColor,
