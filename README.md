@@ -1,5 +1,5 @@
 <p align="center">
-    <img alt="Tallee Logo" src="/artefacts/app-logo.png" width="200"/>
+    <img alt="Tallee Logo" src="/artefacts/app-logo-250.webp"/>
     <h2 align="center">Tallee</h2>
 </p>
 <p align="center">
