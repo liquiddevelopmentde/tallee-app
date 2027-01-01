@@ -3573,17 +3573,17 @@ const _flutter_localizations = Package(
     devDependencies: [PackageRef('flutter_test')],
   );
 
-/// flutter_markdown_plus 1.2.0
+/// flutter_markdown_plus 2.0.2
 const _flutter_markdown_plus = Package(
     name: 'flutter_markdown_plus',
-    description: 'A Markdown renderer for Flutter. Create rich text output, including text styles, tables, links, and more, from plain text data formatted with simple Markdown tags.',
+    description: 'Render Markdown in Flutter: GitHub Flavored Markdown with tables, task lists, code blocks, links, images, text selection, theming and custom widget builders.',
     repository: 'https://github.com/foresightmobile/flutter_markdown_plus',
     authors: [],
-    version: '1.2.0',
+    version: '2.0.2',
     spdxIdentifiers: ['BSD-3-Clause'],
     isMarkdown: false,
     isSdk: false,
-    dependencies: [PackageRef('flutter'), PackageRef('markdown'), PackageRef('meta'), PackageRef('path')],
+    dependencies: [PackageRef('cupertino_ui'), PackageRef('flutter'), PackageRef('markdown'), PackageRef('material_ui'), PackageRef('meta'), PackageRef('path')],
     devDependencies: [PackageRef('flutter_lints'), PackageRef('flutter_test'), PackageRef('leak_tracker_flutter_testing')],
     license: '''Copyright 2013 The Flutter Authors. All rights reserved.
 
@@ -42238,12 +42238,12 @@ THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.''',
   );
 
-/// tallee 0.3.2+815
+/// tallee 0.3.2+816
 const _tallee = Package(
     name: 'tallee',
     description: 'Tracking App for Card Games',
     authors: [],
-    version: '0.3.2+815',
+    version: '0.3.2+816',
     spdxIdentifiers: [],
     isMarkdown: false,
     isSdk: false,
